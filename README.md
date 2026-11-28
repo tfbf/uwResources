@@ -55,7 +55,7 @@ The only changes made to the note text are these; the Q3 check confirms nothing 
 
 | Source | Output |
 |---|---|
-| `**x**` | `\bd x\bd*` |
+| `**x**` | `\zbd x\zbd*` (custom bold style that Paratext's checks skip) |
 | `[alt]` | “alt” |
 | `[text](../03/15.md)` | text |
 | `[[rc://*/ta/…/slug]]` | `\jmp <tA title>\jmp*` |

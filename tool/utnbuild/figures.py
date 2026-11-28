@@ -65,6 +65,21 @@ def plain(md, titles):
     s = re.sub(r'\[([^\[\]]+)\]', r'“\1”', s)
     return re.sub(r'\s+', ' ', s).strip()
 
+def trim_gloss(gloss, topic, rules):
+    """drop leading/trailing function words (rules/issue_terms.toml); never braces, never everything"""
+    lead, trail = set(rules.get('gloss_trim_leading', [])), set(rules.get('gloss_trim_trailing', []))
+    keep_the = topic in set(rules.get('gloss_keep_the', []))
+    toks = gloss.split()
+    word = lambda t: re.sub(r'[,.;:!?“”‘’"()]', '', t).lower()
+    trimmable = lambda t, s: '{' not in t and '}' not in t and t != '…' and word(t) in s
+    out = list(toks)
+    while out and trimmable(out[0], lead) and not (keep_the and word(out[0]) == 'the'): out.pop(0)
+    while out and trimmable(out[-1], trail): out.pop()
+    while out and out[0] == '…': out.pop(0)
+    while out and out[-1] == '…': out.pop()
+    res = ' '.join(out).strip(' ,;:')
+    return res or gloss
+
 GRAMMAR = {'figs-abstractnouns', 'figs-activepassive', 'figs-possession', 'figs-doublenegatives', 'figs-nominaladj',
            'figs-genericnoun', 'grammar-collectivenouns'}
 
@@ -100,7 +115,7 @@ def collect(ctx, books, rules):
             t['refs'].add(ref); t['notes'] += 1
             r = resolve(n.quote, n.occ, n.verses, src['orig'], src['ult'], src['ust'], n.chapter,
                         src['ult_bridges'], src['ust_bridges'])
-            if r.ok and not r.general: t['glosses'][r.gl_phrase] += 1
+            if r.ok and not r.general: t['glosses'][trim_gloss(r.gl_phrase, topic, rules)] += 1
     report['terms'] = len(terms); report['notes without lemma key (own term)'] = len(unkeyed)
     return terms, report, unkeyed
 

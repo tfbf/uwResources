@@ -28,6 +28,14 @@ function_words = [
   "G15650", "G37780", "G14730", "G47710", "H0589", "H0859", "H2088",
 ]
 
+# Gloss = the most frequent ULT phrase among a term's notes, trimmed of leading/trailing function words
+# ("to the face of" -> "face", "your fathers" -> "fathers"). Words in {braces} are never trimmed.
+gloss_trim_leading = ["to", "the", "a", "an", "your", "his", "her", "their", "our", "my", "its", "from", "in", "into",
+                      "of", "with", "for", "by", "on", "at", "and", "upon", "unto", "this", "that", "these", "those"]
+gloss_trim_trailing = ["of", "to", "the", "a", "an", "and", "in", "into", "from", "with", "for", "by", "on", "at"]
+# topics where a leading "the" is part of the figure (nominal adjective: "the wicked" = wicked people)
+gloss_keep_the = ["figs-nominaladj"]
+
 # Grouping overrides, applied after the lemma key is computed. Each needs a reason; unused overrides fail the build.
 # [[merge]]  into = "metonymy_H6440_H3068"   keys = ["metonymy_H6440_H3068_H0430"]   reason = "…"
 # [[split]]  key = "metaphor_G37080"   by_note_ids = { "metaphor_G37080_understand" = ["ab12", "cd34"] }   reason = "…"

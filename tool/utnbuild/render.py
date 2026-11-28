@@ -45,7 +45,7 @@ def _interlinear(cells, lang, ult, ust, max_cols):
         for c in cols:
             # UST often aligns a whole group: show it once, ″ = same as the cell to the left
             ust_txt.append('″' if c.ust and c.ust == prev else ust.text(c.ust)); prev = c.ust
-        row = lambda lab, items: '\\tr \\tc1 \\it ' + lab + '\\it* ' + ' '.join(f'\\tc{k + 2} {x}' for k, x in enumerate(items))
+        row = lambda lab, items: '\\tr \\tc1 \\zlb ' + lab + '\\zlb* ' + ' '.join(f'\\tc{k + 2} {x}' for k, x in enumerate(items))
         out.append(row(label, [f'\\zol {c.orig}\\zol*' for c in cols]))
         out.append(row('Translit.', [f'\\ztl {" ".join(translit(w, lang) for w in c.orig.split())}\\ztl*' for c in cols]))
         out.append(row('ULT', [f'\\zgl {ult.text(c.ult)}\\zgl*' for c in cols]))

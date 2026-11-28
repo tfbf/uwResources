@@ -239,7 +239,7 @@ class Mutations(unittest.TestCase):
         self.assertCaught(self.usfm.replace('Godʼs', 'God’s', 1), 'Q7')
 
     def test_interlinear_row_missing(self):
-        line = next(l for l in self.usfm.split('\n') if l.startswith('\\tr \\tc1 \\it UST'))
+        line = next(l for l in self.usfm.split('\n') if l.startswith('\\tr \\tc1 \\zlb UST'))
         self.assertCaught(self.usfm.replace(line + '\n', '', 1), 'Q16')
 
 class Unsupported(unittest.TestCase):

@@ -1,7 +1,7 @@
 """Translation Notes TSV rows and Markdown -> USFM conversion.
 
 Documented transforms (guardrail Q3 checks that nothing else changes in the text):
-  T1  **x**                         -> \\bd x\\bd*
+  T1  **x**                         -> \\zbd x\\zbd*   (custom bold style, not checked as project-language text)
   T2  [x] (alternate translation)   -> “x”
   T3  [text](../03/15.md)           -> text            (internal tN link; link target dropped)
   T4  [[rc://*/ta/man/translate/s]] -> \\jmp <tA title>\\jmp*  (link-href to come when tA is in Paratext)
@@ -94,7 +94,7 @@ def inline(s, titles, nested=False):
         return f'{jmp[0]}{t}{jmp[1]}' if t else m.group(0)          # unresolved stays visible -> Q6/Q9 fail
     s = re.sub(r'\[\[(rc://[^\]]+)\]\]', rc, s)                       # T4
     s = re.sub(r'\[([^\[\]]+)\]\((?:\.\./)+[^)]*\.md\)', r'\1', s)    # T3
-    s = re.sub(r'\*\*(.+?)\*\*', r'\\bd \1\\bd*', s)                  # T1
+    s = re.sub(r'\*\*(.+?)\*\*', r'\\zbd \1\\zbd*', s)                # T1 (\zbd: bold, not checked as vernacular)
     s = re.sub(r'(?<!\[)\[([^\[\]]+)\](?!\()', r'“\1”', s)           # T2
     return s
 

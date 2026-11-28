@@ -15,7 +15,7 @@ plus the source TSV rows. Every check returns a list of failures; warnings are l
 import re, unicodedata
 
 B = '\\'
-CHAR_MARKERS = ['bd', 'it', 'jmp', 'zid', 'zol', 'zgl', 'ztl', 'zus', 'tl']
+CHAR_MARKERS = ['bd', 'it', 'jmp', 'zid', 'zol', 'zgl', 'ztl', 'zus', 'tl', 'zlb', 'zbd']
 LEFTOVERS = ['**', '[[', ']]', 'rc://', '](', '\\n', '<br', '<b>', '</', '&nbsp;', B + 'ts' + B + '*', '\u2060']
 
 def known_markers(*sty_texts):
@@ -170,14 +170,14 @@ def validate_book(book, usfm, notes, info, titles, known, vrs_chapters, max_cell
 
         # ---------- Q16 interlinear rows ----------
         if isinstance(n.verse, int):
-            rows = [l for l in block.split('\n') if re.match(r'\\tr \\tc1 \\it (Greek|Hebrew ←|Translit\.|ULT|UST)\\it\*', l)]
+            rows = [l for l in block.split('\n') if re.match(r'\\tr \\tc1 \\zlb (Greek|Hebrew ←|Translit\.|ULT|UST)\\zlb\*', l)]
             if inf and inf['ok'] and not inf.get('general'):
                 if len(rows) == 0 or len(rows) % 4:
                     fail.append(f'Q16 {book} {n.id}: interlinear has {len(rows)} rows (expected blocks of 4)')
                 for b0 in range(0, len(rows) - len(rows) % 4, 4):
                     widths = {len(re.findall(r'\\tc\d+ ', r)) for r in rows[b0:b0 + 4]}
                     if len(widths) != 1: fail.append(f'Q16 {book} {n.id}: interlinear rows differ in width {widths}')
-                ust_row = ' '.join(r for r in rows if r.startswith('\\tr \\tc1 \\it UST'))
+                ust_row = ' '.join(r for r in rows if r.startswith('\\tr \\tc1 \\zlb UST'))
                 if ust_row and not re.search(r'\\zus (?!—\\zus\*)', ust_row):
                     warn.append(f'Q17 {book} {n.id} {n.ref}: no UST words for this quote')
 
