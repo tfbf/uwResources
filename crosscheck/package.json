@@ -1,0 +1,3 @@
+{ "name": "utn-crosscheck", "private": true, "type": "module",
+  "description": "Q8 differential test: compare utnbuild GL quotes with unfoldingWord's tsv-quote-converters",
+  "dependencies": { "tsv-quote-converters": "1.2.0" } }

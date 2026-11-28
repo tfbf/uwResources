@@ -1,0 +1,53 @@
+# Apostrophe rules for en_utn  (applied to the generated USFM, after rendering; deterministic, in this order)
+#
+# Problem: unfoldingWord texts type the apostrophe with U+2019 RIGHT SINGLE QUOTATION MARK (’), which is also
+# the closing single quote. Paratext's checks then report "Closing quote [’ U+2019] found as a word medial
+# character". Paratext expects the apostrophe to be U+02BC MODIFIER LETTER APOSTROPHE (ʼ), which counts as a
+# word-forming character.
+#
+# Characters:  ’ = U+2019 (closing single quote)   ‘ = U+2018 (opening single quote)   ʼ = U+02BC (apostrophe)
+#
+# Rule types
+#   regex    : Python regular expression replacement on text (USFM markers are never touched: they contain no ’)
+#   span     : like regex, but only inside the given character-style spans (e.g. \zol … \zol*)
+#   pairing  : left-to-right scan of each USFM line, tracking open ‘ … ’ pairs
+# Every rule carries `examples` = [input, expected output]; the test suite runs them all.
+
+version = 1
+
+[[exception]]
+# Literal strings decided by a person, applied before all rules. Use only when the rules decide wrongly;
+# give the reason. (none needed for TIT/RUT v92)
+# text = "…"   replace = "…"   reason = "…"
+
+[[rule]]
+id = "APOS-1"
+type = "regex"
+description = "Word-medial: letter ’ letter is always an apostrophe (God’s, don’t, Paul’s)."
+pattern = "(?<=[^\\W\\d_])’(?=[^\\W\\d_])"
+replace = "ʼ"
+examples = [["God’s word", "Godʼs word"], ["don’t", "donʼt"], ["Paul’s Letter", "Paulʼs Letter"]]
+
+[[rule]]
+id = "APOS-2"
+type = "span"
+spans = ["zol", "ztl"]
+description = "Greek elision (κατ’, ἐπ’) and its transliteration (kat’, ep’): the mark is an apostrophe, never a quote."
+pattern = "’"
+replace = "ʼ"
+examples = [["\\zol κατ’\\zol*", "\\zol κατʼ\\zol*"], ["\\ztl ep’\\ztl*", "\\ztl epʼ\\ztl*"],
+            ["\\zgl the faith’\\zgl*", "\\zgl the faith’\\zgl*"]]
+
+[[rule]]
+id = "APOS-3"
+type = "pairing"
+description = """Word-final ’ after a letter (masters’ trust, Titus’ place, ‘You’): a closing quote if an opening ‘ is
+still open on the same USFM line, otherwise an apostrophe. A ’ after punctuation (‘Buy!’ / reapers.’) is always a
+closing quote and closes the innermost open ‘."""
+examples = [["their masters’ trust", "their mastersʼ trust"],
+            ["take Titus’ place", "take Titusʼ place"],
+            ["Forms of ‘You’ — Singular", "Forms of ‘You’ — Singular"],
+            ["saying, ‘Buy!’ in the presence", "saying, ‘Buy!’ in the presence"],
+            ["‘You’ and the brothers’ house", "‘You’ and the brothersʼ house"]]
+# Known limit of APOS-3: a plural possessive INSIDE a single-quoted span ("‘the brothers’ house’") is read as the
+# closing quote. Every APOS-3 decision is listed in the build report for review; fix wrong ones with [[exception]].

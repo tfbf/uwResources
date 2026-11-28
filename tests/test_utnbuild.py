@@ -1,0 +1,215 @@
+"""Regression and guardrail tests.   Run:  python -I -X utf8 -m unittest discover -s tests -v   (from utn/)
+
+1. Golden quotes      : hand-checked GL phrases / interlinear cells (Q8)
+2. Golden translit    : hand-checked transliterations (Q15)
+3. Mutation tests     : damage a valid build in a specific way; the matching guardrail must fail
+4. Unsupported shapes : must be reported, never silently dropped
+"""
+import os, re, sys, tomllib, unittest
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tool'))
+from utnbuild.pipeline import Context
+from utnbuild.quotes import resolve
+from utnbuild.render import render_book
+from utnbuild.validate import validate_book
+from utnbuild.translit import translit
+from utnbuild.notes import read_tsv
+
+CFG = tomllib.load(open(os.path.join(ROOT, 'config', 'en.toml'), 'rb'))
+CTX = Context(CFG, ROOT)
+_cache = {}
+
+def book(b):
+    if b not in _cache: _cache[b] = CTX.book(b)
+    return _cache[b]
+
+def res(b, nid):
+    notes, _, src, _ = book(b)
+    n = next(x for x in notes if x.id == nid)
+    return resolve(n.quote, n.occ, n.verses, src['orig'], src['ult'], src['ust'], n.chapter,
+                   src['ult_bridges'], src['ust_bridges'])
+
+class GoldenQuotes(unittest.TestCase):
+    def check(self, b, nid, gl, cells=None):
+        r = res(b, nid)
+        self.assertTrue(r.ok, r.issues)
+        self.assertEqual(r.gl_phrase, gl)
+        if cells:
+            self.assertEqual([(c.orig, r.ult.text(c.ult)) for c in r.cells], cells)
+        return r
+
+    def test_second_occurrence_of_word_inside_verse(self):          # Θεοῦ is the 2nd in TIT 1:1
+        self.check('TIT', 'xrtm', 'of the chosen people of God',
+                   [('ἐκλεκτῶν', 'of the chosen people'), ('Θεοῦ', 'of God')])
+
+    def test_long_quote(self):
+        self.check('TIT', 'rtc9', 'for the faith of the chosen people of God and knowledge of the truth')
+
+    def test_hyphenated_english(self):
+        self.check('TIT', 'vyuu', 'the non-lying God')
+
+    def test_split_english_alignment_shows_gap(self):
+        r = self.check('TIT', 'xyz9', 'with the certain hope of eternal life')
+        self.assertIn(('ζωῆς', 'of … life'), [(c.orig, r.ult.text(c.ult)) for c in r.cells])
+
+    def test_discontinuous_quote(self):
+        self.check('TIT', 'swi9', 'he revealed his word')
+        self.check('TIT', 'wd6q', 'faithful children')
+
+    def test_occurrence_2(self):
+        # ROM 1:17 "ἐκ πίστεως εἰς πίστιν … ἐκ πίστεως ζήσεται": the 2nd πίστεως is "live by faith" (the 3rd
+        # English "faith"; the middle one translates πίστιν, a different form)
+        r = self.check('ROM', 'e7eu', 'faith')
+        last_faith = len(r.ult.eng) - 1 - r.ult.eng[::-1].index('faith')
+        self.assertEqual(r.cells[0].ult, [last_faith])
+
+    def test_hebrew_with_word_joiner(self):
+        self.check('RUT', 'm9nl', 'in the days of the ruling of the judges',
+                   [('בִּימֵי֙', 'in the days of'), ('שְׁפֹ֣ט', 'the ruling of'), ('הַשֹּׁפְטִ֔ים', 'the judges')])
+
+    def test_verse_range_and_ust_bridge(self):                         # 3JN 1:6-7, UST bridges v6-7
+        r = self.check('3JN', 'jfun', 'whom you will do well to send on worthily of God, for they went out '
+                                      'for the sake of the name, receiving nothing from the Gentiles')
+        verse7 = [c for c in r.cells if c.orig == 'ἐξῆλθον'][0]
+        self.assertNotEqual(r.ust.text(verse7.ust), '—')
+
+    # --- found by the differential test against unfoldingWord's tsv-quote-converters (Q8) ---
+    def test_supplied_words_keep_braces_and_punctuation(self):
+        self.check('TIT', 'y3zb', 'Cretans {are} always liars')
+        self.check('TIT', 'abc1', 'sound in faith, in love, {and} in perseverance')
+
+    def test_phrase_starting_and_ending_inside_braces(self):        # ULT text is literally "God{, is there}?"
+        self.check('ROM', 'ya6m', '{There is} no unrighteousness with God{, is there}')
+
+    def test_segment_starting_inside_brace_span(self):              # ULT "what {is their} acceptance"
+        self.check('ROM', 'ui3i', 'their … {their} acceptance')
+
+    def test_punctuation_across_verses_in_range(self):              # 3JN 1:6 ends with a comma
+        r = res('3JN', 'jfun')
+        self.assertIn('worthily of God, for they went out', r.gl_phrase)
+
+    def test_passage_note_without_quote(self):                      # ROM 3:1-9, Occurrence 0
+        r = res('ROM', 'v788')
+        self.assertTrue(r.ok and r.general)
+
+class GoldenTranslit(unittest.TestCase):
+    GREEK = {'κατὰ': 'kata', 'ἐκλεκτῶν': 'eklektōn', 'Θεοῦ': 'Theou', 'ὁ': 'ho', 'ἀψευδὴς': 'apseudēs',
+             'αἰωνίων': 'aiōniōn', 'ἐπ’': 'ep’', 'αὐτοῦ': 'autou', 'ἁγίῳ': 'hagiǭ', 'ῥῆμα': 'rhēma',
+             'υἱὸς': 'hyios', 'Χριστοῦ': 'Christou', 'ἄγγελος': 'angelos', 'ψυχή': 'psychē', 'ἔλεγχος': 'elenchos'}
+    HEBREW = {'וַיְהִי': 'vayehi', 'שְׁפֹט': 'shefot', 'הַשֹּׁפְטִים': 'hashshofetim', 'בָּאָרֶץ': 'baarets',
+              'אִישׁ': 'ish', 'אֶפְרָתִים': 'efratim', 'רוּחַ': 'ruakh', 'יְהוּדָה': 'yehuda', 'לֶחֶם': 'lekhem',
+              'נָעֳמִי': 'naomi', 'וַיֵּלֶךְ': 'vayyelekh', 'יִשְׂרָאֵל': 'yisrael', 'מִשְׁפָּט': 'mishpat',
+              'שְׁמוּאֵל': 'shemuel', 'דָּבָר': 'davar', 'מַשָּׂא': 'massa'}
+    def test_greek(self):
+        for w, t in self.GREEK.items(): self.assertEqual(translit(w, 'grc'), t, w)
+    def test_hebrew(self):
+        for w, t in self.HEBREW.items(): self.assertEqual(translit(w, 'hbo'), t, w)
+
+class ApostropheRules(unittest.TestCase):
+    """every example in rules/apostrophes.toml must hold, for each rule on its own and for the whole file"""
+    def test_rule_examples(self):
+        from utnbuild.typography import Rules
+        import copy
+        for r in CTX.rules.rules:
+            single = copy.copy(CTX.rules); single.rules = [r]; single.exceptions = []
+            for inp, exp in r['examples']:
+                self.assertEqual(single.apply(inp)[0], exp, f'{r["id"]}: {inp!r}')
+
+    def test_built_text_has_no_medial_closing_quote(self):
+        notes, _, src, vch = book('TIT')
+        usfm, _ = render_book('TIT', notes, src, CTX.titles, CFG, vch, CTX.lock, CTX.rules)
+        self.assertNotRegex(usfm, r'(?<=[^\W\d_])’(?=[^\W\d_])')
+        self.assertIn('Godʼs', usfm)
+        self.assertIn('\\zol κατʼ\\zol*', usfm)
+
+class Mutations(unittest.TestCase):
+    """each mutation of a valid Titus build must be caught by the named guardrail"""
+    @classmethod
+    def setUpClass(cls):
+        cls.notes, _, cls.src, cls.vch = book('TIT')
+        cls.usfm, cls.info = render_book('TIT', cls.notes, cls.src, CTX.titles, CFG, cls.vch, CTX.lock, CTX.rules)
+        cls.info.pop('_typography', None)
+
+    def run_validate(self, text):
+        return validate_book('TIT', text, self.notes, self.info, CTX.titles, CTX.known, self.vch)[0]
+
+    def assertCaught(self, text, code):
+        fails = self.run_validate(text)
+        self.assertTrue(any(f.startswith(code) for f in fails), f'{code} not raised; got {fails[:3]}')
+
+    def test_baseline_is_clean(self):
+        self.assertEqual(self.run_validate(self.usfm), [])
+
+    def test_missing_note(self):
+        t = re.sub(r'\\zqh [^\n]*\\zid xrtm\\zid\*\n(?:(?!\\zqh|\\b|\\m\n)[^\n]*\n)*', '', self.usfm, count=1)
+        self.assertCaught(t.replace('\\zid xrtm\\zid*', ''), 'Q2')
+
+    def test_duplicate_note(self):
+        line = next(l for l in self.usfm.split('\n') if '\\zid xrtm' in l)
+        self.assertCaught(self.usfm.replace(line, line + '\n' + line, 1), 'Q2')
+
+    def test_changed_word(self):
+        self.assertCaught(self.usfm.replace('passive form', 'pasive form', 1), 'Q3')
+
+    def test_dropped_alternate_translation(self):
+        line = next(l for l in self.usfm.split('\n') if l.startswith('\\tr \\tc1 \\bd Alternate'))
+        self.assertCaught(self.usfm.replace(line + '\n', '', 1), 'Q3')
+
+    def test_note_under_wrong_verse(self):
+        lines = self.usfm.split('\n')
+        i = next(k for k, l in enumerate(lines) if '\\zid vyuu' in l)     # a 1:2 note
+        j = next(k for k, l in enumerate(lines) if l.startswith('\\v 1 '))
+        moved = lines[:j + 1] + [lines[i]] + lines[j + 1:i] + lines[i + 1:]
+        self.assertCaught('\n'.join(moved), 'Q4')
+
+    def test_unknown_marker(self):
+        self.assertCaught(self.usfm.replace('\\zqh ', '\\zqx ', 1), 'Q5')
+
+    def test_unbalanced_marker(self):
+        self.assertCaught(self.usfm.replace('\\bd*', '', 3), 'Q5')
+
+    def test_missing_verse(self):
+        self.assertCaught(re.sub(r'\\v 5 [^\n]*\n', '', self.usfm, count=1), 'Q5')
+
+    def test_too_many_table_cells(self):
+        self.assertCaught(self.usfm.replace('\\tc2 \\zol', '\\tc13 \\zol', 1), 'Q5')
+
+    def test_markdown_leftover(self):
+        self.assertCaught(self.usfm.replace('passive form', '**passive** form', 1), 'Q6')
+
+    def test_rc_link_leftover(self):
+        self.assertCaught(self.usfm.replace('passive form', '[[rc://*/ta/man/translate/x]] form', 1), 'Q6')
+
+    def test_invisible_character(self):
+        self.assertCaught(self.usfm.replace('passive form', 'passive⁠ form', 1), 'Q7')
+
+    def test_not_nfc(self):
+        self.assertCaught(self.usfm.replace('Θεοῦ', 'Θεοῦ', 1), 'Q7')
+
+    def test_medial_closing_quote(self):          # the Paratext "word medial" error must be caught
+        self.assertCaught(self.usfm.replace('Godʼs', 'God’s', 1), 'Q7')
+
+    def test_interlinear_row_missing(self):
+        line = next(l for l in self.usfm.split('\n') if l.startswith('\\tr \\tc1 \\it UST'))
+        self.assertCaught(self.usfm.replace(line + '\n', '', 1), 'Q16')
+
+class Unsupported(unittest.TestCase):
+    def test_psalm_title_notes_are_not_silently_dropped(self):
+        notes, _, src, vch = book('PSA')
+        sub = [n for n in notes if n.chapter == 3]
+        usfm, info = render_book('PSA', sub, src, CTX.titles, CFG, vch, CTX.lock)
+        fails = validate_book('PSA', usfm, sub, info, CTX.titles, CTX.known, vch)[0]
+        front_ids = [n.id for n in sub if n.verse == 'front']
+        self.assertTrue(front_ids)
+        self.assertTrue(any(f.startswith('Q2') and front_ids[0] in f for f in fails), fails[:3])
+
+    def test_odd_reference_is_reported(self):
+        import tempfile
+        p = os.path.join(tempfile.mkdtemp(), 'tn_TST.tsv')
+        open(p, 'w', encoding='utf-8').write('Reference\tID\tTags\tSupportReference\tQuote\tOccurrence\tNote\n'
+                                             '1:1,3,5\tabcd\t\t\tx\t1\tnote\n')
+        notes, problems = read_tsv(p, 'TST')
+        self.assertEqual(notes, []); self.assertTrue(problems and 'unsupported reference' in problems[0])
+
+if __name__ == '__main__':
+    unittest.main()

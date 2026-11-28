@@ -1,0 +1,66 @@
+# utn: unfoldingWord Translation Notes for Paratext
+
+Converts unfoldingWord's TSV Translation Notes (en_tn) into the Paratext project **en_utn**. Each note gets:
+
+- its ULT phrase as a heading
+- a 4-row interlinear table: Greek/Hebrew, transliteration, ULT, UST
+- the explanation, with tA references
+- the alternate translations
+
+See `PLAN.md` for the decisions behind this and the full list of quality measures.
+
+## Run (from this folder)
+
+```
+python -I -X utf8 tool/build.py fetch      # download pinned sources (config/en.toml) into sources/, record commits
+python -I -X utf8 tool/build.py build      # render + validate -> build/en/en_utn/ and reports/en/<tag>/build_report.md
+python -I -X utf8 -m unittest discover -s tests      # golden + mutation tests
+python -I -X utf8 tool/crosscheck.py TIT RUT        # compare ULT phrases with unfoldingWord's tsv-quote-converters
+python -I -X utf8 tool/build.py install    # copy a PASSED build into Paratext (Paratext must be closed)
+```
+
+`build --books TIT,RUT` overrides the book list in the config.
+
+To check how a single note resolves, run `python -I -X utf8 tool/inspect_quotes.py ROM e7eu`.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `config/en.toml` | pinned source versions, target project, books |
+| `tool/utnbuild/` | `fetch` · `bible` (USFM and alignment) · `quotes` · `notes` (TSV, Markdown) · `translit` · `render` · `validate` · `pipeline` · `install` |
+| `paratext/custom.sty` | the project's custom styles (source of truth): `\zid \zqh \zol \ztl \zgl \zus` |
+| `sources/` | downloaded releases (read-only) + `lock.json` (commit SHAs) |
+| `build/en/en_utn/` | generated Paratext files; `build/en/install_record.json` = what was installed |
+| `reports/en/<tag>/` | build report; `crosscheck/` holds the differential-test output |
+| `backups/en_utn/<time>/` | project files replaced by each install |
+| `crosscheck/` | Node package pinned to `tsv-quote-converters` 1.2.0 (installed with `--ignore-scripts`) |
+| `design/` | format options and prototypes from the design phase |
+
+## Documented transforms
+
+The only changes made to the note text are these; the Q3 check confirms nothing else changed.
+
+| Source | Output |
+|---|---|
+| `**x**` | `\bd x\bd*` |
+| `[alt]` | “alt” |
+| `[text](../03/15.md)` | text |
+| `[[rc://*/ta/…/slug]]` | `\jmp <tA title>\jmp*` |
+| `[[rc://*/tw/…]]` | `\jmp <tW title>\jmp*` |
+| SupportReference | appended as *(See: <tA title>)* |
+| `\n` in a note | new paragraph |
+| `Alternate translation:` (if it appears once) | its own table row |
+
+Original-language words are shown without the invisible morpheme separator U+2060.
+
+**Apostrophes** (`rules/apostrophes.toml`) are applied to the finished text, in a fixed order:
+
+1. Listed exceptions.
+2. **APOS-1**: a word-medial ’ becomes ʼ U+02BC (God’s → Godʼs).
+3. **APOS-2**: ’ inside Greek/Hebrew and transliteration cells becomes ʼ (elision: κατʼ, katʼ).
+4. **APOS-3**: a word-final ’ after a letter becomes a closing quote if an opening ‘ is still open on that line, otherwise ʼ (masters’ → mastersʼ, ‘You’ stays).
+
+Every APOS-3 decision is listed in the build report for review, and wrong ones are fixed by adding an `[[exception]]` to the rule file. Q7 fails the build if any U+2019 is left between letters, which is the error Paratext reports as "Closing quote found as a word medial character". The tests run every example in the rule file.
+
+In the ULT phrase heading, supplied words keep the ULT's `{braces}`, including at a phrase edge. uW's `tsv-quote-converters` drops those edge braces; this difference is intended and the cross-check reports it as `edge-braces`.

@@ -1,0 +1,58 @@
+{
+  "tn": {
+    "repo": "unfoldingWord/en_tn",
+    "tag": "v92",
+    "commit": "dbccdcb3c258d1aefa9ae0d12401e0d05dd9c0c5",
+    "dir": "unfoldingWord_en_tn@v92",
+    "archive_sha256": "363a3fe9174137115dd69cd77f90217b78fe70a450d5e1f7d04cb9045849bee1",
+    "manifest_version": "92"
+  },
+  "ult": {
+    "repo": "unfoldingWord/en_ult",
+    "tag": "v92",
+    "commit": "e26603a14749fc3c2c908c2aa08b4367658ccf6c",
+    "dir": "unfoldingWord_en_ult@v92",
+    "archive_sha256": "07151aafda1e40c372934c482411d3b9fc745935d30ebd587124227ff0a2473e",
+    "manifest_version": "92"
+  },
+  "ust": {
+    "repo": "unfoldingWord/en_ust",
+    "tag": "v92",
+    "commit": "4157b78952915199f044c3d670c2c16d6d4c7b6b",
+    "dir": "unfoldingWord_en_ust@v92",
+    "archive_sha256": "1946ae720f4e82a734cbb5d773128b010aece8f95b113c43eba89acba29cc487",
+    "manifest_version": "92"
+  },
+  "ugnt": {
+    "repo": "unfoldingWord/el-x-koine_ugnt",
+    "tag": "v0.34",
+    "commit": "fc95b2b8aad08bb65ab54628ab685413a1139e97",
+    "dir": "unfoldingWord_el-x-koine_ugnt@v0.34",
+    "archive_sha256": "07318be27d0027146a62363c20ffedd0db695d7680f4b32c8ae8bd3020a29d00",
+    "manifest_version": "0.34"
+  },
+  "uhb": {
+    "repo": "unfoldingWord/hbo_uhb",
+    "tag": "v3.0.0",
+    "commit": "74022f0fed012a3ef169886f595dd98e7b200543",
+    "dir": "unfoldingWord_hbo_uhb@v3.0.0",
+    "archive_sha256": "c4abce7cad1532d9481b289fc3819d8ab0ca01ef41899e205117cd3dc8cac8b5",
+    "manifest_version": "3.0.0"
+  },
+  "ta": {
+    "repo": "unfoldingWord/en_ta",
+    "tag": "v92",
+    "commit": "f6f5c655b09a496b420eadea05bcfa10f5944c18",
+    "dir": "unfoldingWord_en_ta@v92",
+    "archive_sha256": "1f9f488f5057d5779e43a27caaabc6b60fe841c732dcda06ca1a9f0690d7bb59",
+    "manifest_version": "92"
+  },
+  "tw": {
+    "repo": "unfoldingWord/en_tw",
+    "tag": "v92",
+    "commit": "974d9efb41658da7682ca8590cba86f7567c771f",
+    "dir": "unfoldingWord_en_tw@v92",
+    "archive_sha256": "54bbf431f98e04b59616934d5c77031f80a9796f062a8f403b0704a1a831f182",
+    "manifest_version": "92"
+  }
+}

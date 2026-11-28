@@ -1,0 +1,5 @@
+# text files: LF in the repository
+* text=auto eol=lf
+# Paratext files are stored exactly as Paratext writes them (CRLF); never convert
+*.SFM -text
+*.sfm -text

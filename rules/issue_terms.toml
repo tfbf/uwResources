@@ -1,0 +1,33 @@
+# Figures of Speech term lists (Paratext Biblical Terms format), built from en_tn SupportReference.
+#
+# One term = one specific figure = (tA topic, lemma key). The lemma key is the Strong's numbers of the
+# Greek/Hebrew words selected by the note's Quote + Occurrence, with Hebrew prefix codes (c: b: d: l: m: k: …)
+# and the function words below removed. Lists follow Paratext's own Major/All model:
+#   Major Figures of Speech = terms found in 2+ verses (whole Bible);  All Figures of Speech = every term.
+# A term has the same Id in both lists, so renderings survive a switch between them.
+
+version = 1
+major_min_verses = 2
+
+# tA topics in scope, taken from tA translate/toc.yaml sections
+# "Figures of Speech", "Biblical Imagery", and the word-level topics of "Grammar".
+topics = [
+  "figs-apostrophe", "figs-aside", "figs-doublet", "figs-euphemism", "figs-hendiadys", "figs-hyperbole", "figs-idiom",
+  "figs-irony", "figs-litany", "figs-litotes", "figs-merism", "figs-metaphor", "figs-metonymy", "figs-parallelism",
+  "figs-personification", "figs-pastforfuture", "figs-rquestion", "figs-simile", "figs-synecdoche",
+  "figs-exmetaphor",
+  "figs-abstractnouns", "figs-activepassive", "figs-possession", "figs-doublenegatives", "figs-nominaladj",
+  "figs-genericnoun", "grammar-collectivenouns",
+]
+
+# Strong's numbers ignored when forming the lemma key (articles, conjunctions, particles, common prepositions)
+function_words = [
+  "G35880", "G25320", "G11610", "G10630", "G37540", "G08460", "G17220", "G15190", "G37560", "G15370",
+  "H0853", "H0834", "H3588", "H0413", "H5921", "H4480", "H1931", "H3605",
+  # pronouns / demonstratives (ἐκεῖνος, οὗτος, ἐγώ, σύ; אֲנִי, אַתָּה, זֶה)
+  "G15650", "G37780", "G14730", "G47710", "H0589", "H0859", "H2088",
+]
+
+# Grouping overrides, applied after the lemma key is computed. Each needs a reason; unused overrides fail the build.
+# [[merge]]  into = "metonymy_H6440_H3068"   keys = ["metonymy_H6440_H3068_H0430"]   reason = "…"
+# [[split]]  key = "metaphor_G37080"   by_note_ids = { "metaphor_G37080_understand" = ["ab12", "cd34"] }   reason = "…"
