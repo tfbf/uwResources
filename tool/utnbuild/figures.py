@@ -65,11 +65,20 @@ def plain(md, titles):
     s = re.sub(r'\[([^\[\]]+)\]', r'“\1”', s)
     return re.sub(r'\s+', ' ', s).strip()
 
+GRAMMAR = {'figs-abstractnouns', 'figs-activepassive', 'figs-possession', 'figs-doublenegatives', 'figs-nominaladj',
+           'figs-genericnoun', 'grammar-collectivenouns'}
+
+def section_of(topic):
+    if topic == 'figs-exmetaphor': return 'Biblical Imagery'
+    return 'Grammar' if topic in GRAMMAR else 'Figures of Speech'
+
+# ---------------------------------------------------------------- collecting terms
+
 def collect(ctx, books, rules):
-    """terms: Id -> dict(topic, nums, lemmas, lang, refs:set, glosses:Counter, first_note, books)"""
+    """terms keyed by (topic, strongs) where strongs = 'H6440 H3068' (or 'note:BOOK:ID' if the quote has no
+    usable lemma). Each: dict(topic, nums, lemmas, lang, refs:set, glosses:Counter, notes)"""
     scope, func = set(rules['topics']), set(rules['function_words'])
-    terms, report = {}, collections.Counter()
-    unkeyed = []
+    terms, report, unkeyed = {}, collections.Counter(), []
     for b in books:
         notes, _, src, _ = ctx.book(b)
         lang = 'hebrew' if BOOKNUM[b] < 40 else 'greek'
@@ -80,43 +89,119 @@ def collect(ctx, books, rules):
             report['notes in scope'] += 1
             vt = ''.join(src['orig'].get((n.chapter, v), '') for v in n.verses)
             k = lemma_key(n.quote, n.occ, vt, func) if n.quote else None
-            if k:
-                tid = topic_short(topic) + '_' + '_'.join(k[0])
-                lemmas = k[1]
+            if k: key, nums, lemmas = (topic, ' '.join(k[0])), k[0], k[1]
             else:
-                tid = f'{topic_short(topic)}_note_{b.lower()}_{n.id}'; lemmas = []; unkeyed.append((b, n.ref, n.id))
-            t = terms.setdefault(tid, dict(topic=topic, nums=k[0] if k else (), lemmas=lemmas, lang=lang, refs=set(),
-                                          glosses=collections.Counter(), first=None, notes=0))
+                key, nums, lemmas = (topic, f'note:{b}:{n.id}'), (), []
+                unkeyed.append(f'{b} {n.ref} {n.id}')
+            t = terms.setdefault(key, dict(topic=topic, nums=nums, lemmas=lemmas, lang=lang, refs=set(),
+                                           glosses=collections.Counter(), notes=0))
             ref = f'{BOOKNUM[b]:03d}{n.chapter:03d}{n.verse:03d}'
             if ref in t['refs']: report['duplicate in same verse'] += 1
             t['refs'].add(ref); t['notes'] += 1
             r = resolve(n.quote, n.occ, n.verses, src['orig'], src['ult'], src['ust'], n.chapter,
                         src['ult_bridges'], src['ust_bridges'])
             if r.ok and not r.general: t['glosses'][r.gl_phrase] += 1
-            if t['first'] is None: t['first'] = n
     report['terms'] = len(terms); report['notes without lemma key (own term)'] = len(unkeyed)
     return terms, report, unkeyed
 
-def to_xml(terms, ctx, variant):
-    """variant 'A': Category empty, Domain = topic title.  'B': Category = topic title, Domain = tA section."""
+# ---------------------------------------------------------------- the ID registry (rules/term_ids.tsv)
+#
+# A permanent table: (topic, strongs) -> Id. Paratext stores a team's renderings under the term Id, so an Id,
+# once given, never changes and is never reused. Rules for NEW figures (first build, or new in a later release):
+#   - base = the lemma(s) in Greek/Hebrew script ("בַּיִת", "מָצָא חֵן עַיִן")
+#   - a base used by only one figure (now and in the registry) gets the bare base as Id: "ἀγάπη"
+#   - otherwise figures get base-1, base-2, … (SIL Biblical Terms style), numbered in tA topic order then
+#     Strong's numbers; a bare Id already in the registry counts as number 1, so new ones continue at -2
+#   - figures that disappear from a release are marked 'retired' (Id kept, never reused); if they come back,
+#     they get their old Id again
+
+REG_COLS = ['id', 'topic', 'strongs', 'lemmas', 'assigned_in', 'status']
+
+def load_registry(path):
+    rows = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            lines = f.read().split('\n')
+        assert lines[0].split('\t') == REG_COLS, f'{path}: unexpected header'
+        for ln in lines[1:]:
+            if not ln.strip(): continue
+            r = dict(zip(REG_COLS, ln.split('\t')))
+            rows[(r['topic'], r['strongs'])] = r
+    return rows
+
+def save_registry(path, rows):
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\t'.join(REG_COLS) + '\n')
+        for r in sorted(rows.values(), key=lambda r: (r['id'])):
+            f.write('\t'.join(r[c] for c in REG_COLS) + '\n')
+
+def _base(key, t):
+    if t['lemmas']: return ' '.join(t['lemmas'])
+    _, b, nid = key[1].split(':')                    # no usable lemma: an ASCII id from the note itself
+    return f'{topic_short(key[0])}-{b.lower()}-{nid}'
+
+def assign_ids(terms, registry, tag, topic_order):
+    """returns (ids: key->Id, new: [rows], retired: [rows], problems: [str]); updates `registry` in place"""
+    problems, new_rows, retired = [], [], []
+    before = {k: r['id'] for k, r in registry.items()}
+    # bases and numbers already taken in the registry
+    taken = collections.defaultdict(set)              # base -> {0 (bare), 1, 2, …}
+    for (topic, strongs), r in registry.items():
+        m = re.fullmatch(r'(.*)-(\d+)', r['id'])
+        if m and m.group(1) == r['lemmas']: taken[r['lemmas']].add(int(m.group(2)))
+        else: taken[r['id']].add(0)
+    fresh = collections.defaultdict(list)             # base -> [keys]
+    for key, t in terms.items():
+        if key in registry:
+            if registry[key]['status'] != 'active': registry[key]['status'] = 'active'
+        else:
+            fresh[_base(key, t)].append(key)
+    order = {s: i for i, s in enumerate(topic_order)}
+    for base in sorted(fresh):
+        keys = sorted(fresh[base], key=lambda k: (order.get(k[0], 999), k[1]))
+        used = taken[base]
+        if not used and len(keys) == 1:
+            ids = [base]
+        else:
+            start = max(used | ({1} if 0 in used else set()) | {0}) + 1
+            ids = [f'{base}-{start + i}' for i in range(len(keys))]
+        for key, tid in zip(keys, ids):
+            row = dict(id=tid, topic=key[0], strongs=key[1], lemmas=base if terms[key]['lemmas'] else '',
+                       assigned_in=tag, status='active')
+            registry[key] = row; new_rows.append(row)
+            used.add(0 if tid == base else int(tid.rsplit('-', 1)[1]))
+    for key, r in registry.items():
+        if key not in terms and r['status'] == 'active':
+            r['status'] = 'retired'; retired.append(r)
+    # guardrails: existing Ids unchanged, all Ids unique
+    for k, old in before.items():
+        if registry[k]['id'] != old: problems.append(f'REG: Id of {k} changed {old} -> {registry[k]["id"]}')
+    seen = collections.Counter(r['id'] for r in registry.values())
+    problems += [f'REG: Id used twice: {i}' for i, c in seen.items() if c > 1]
+    return {k: registry[k]['id'] for k in terms}, new_rows, retired, problems
+
+# ---------------------------------------------------------------- Paratext XML
+
+def subtitle(ctx, topic):
+    p = os.path.join(ctx.S('ta'), 'translate', topic, 'sub-title.md')
+    if not os.path.exists(p): return ''
+    with open(p, encoding='utf-8') as f: return f.read().strip()
+
+def to_xml(terms, ids, ctx, min_verses=1):
+    """Category = tA topic title, Domain = tA section (variant B, tested 2026-11-28)."""
     out = ['<?xml version="1.0" encoding="utf-8"?>', '<BiblicalTermsList>']
-    for tid in sorted(terms):
-        t = terms[tid]
+    for key in sorted(terms, key=lambda k: ids[k]):
+        t = terms[key]
+        if len(t['refs']) < min_verses: continue
         title = ctx.titles.ta(t['topic']) or t['topic']
         gloss = t['glosses'].most_common(1)[0][0] if t['glosses'] else title
-        paras, alt = split_note(t['first'].note)
-        definition = plain(' '.join(paras), ctx.titles) + (' Alternate translation: ' + plain(alt, ctx.titles) if alt else '')
-        definition += f' (tA: {title})'
-        section = 'Figures of Speech' if t['topic'].startswith('figs-') and t['topic'] not in (
-            'figs-abstractnouns', 'figs-activepassive', 'figs-possession', 'figs-doublenegatives', 'figs-nominaladj',
-            'figs-genericnoun') else 'Grammar'
-        if t['topic'] == 'figs-exmetaphor': section = 'Biblical Imagery'
-        translit_txt = ' '.join(translit(l, 'hbo' if t['lang'] == 'hebrew' else 'grc') for l in t['lemmas']) or tid
-        out.append(f'  <Term Id="{escape(tid)}">')
+        definition = f'{title}: {subtitle(ctx, t["topic"])}'.rstrip(': ')
+        tl = ' '.join(translit(l, 'hbo' if t['lang'] == 'hebrew' else 'grc') for l in t['lemmas']) or ids[key]
+        out.append(f'  <Term Id="{escape(ids[key], {chr(34): "&quot;"})}">')
         if len(t['nums']) == 1: out.append(f'    <Strong>{paratext_strong(t["nums"][0])}</Strong>')
-        out.append(f'    <Transliteration>{escape(translit_txt)}</Transliteration>')
-        out.append(f'    <Category>{escape(title) if variant == "B" else ""}</Category>')
-        out.append(f'    <Domain>{escape(title if variant == "A" else section)}</Domain>')
+        out.append(f'    <Transliteration>{escape(tl)}</Transliteration>')
+        out.append(f'    <Category>{escape(title)}</Category>')
+        out.append(f'    <Domain>{section_of(t["topic"])}</Domain>')
         out.append(f'    <Language>{t["lang"]}</Language>')
         out.append(f'    <Definition>{escape(definition)}</Definition>')
         out.append(f'    <Gloss>{escape(gloss)}</Gloss>')
@@ -126,3 +211,4 @@ def to_xml(terms, ctx, variant):
         out.append('  </Term>')
     out.append('</BiblicalTermsList>')
     return '\n'.join(out) + '\n'
+

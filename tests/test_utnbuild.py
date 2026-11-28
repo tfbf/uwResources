@@ -122,6 +122,55 @@ class ApostropheRules(unittest.TestCase):
         self.assertIn('Godʼs', usfm)
         self.assertIn('\\zol κατʼ\\zol*', usfm)
 
+class TermIdRegistry(unittest.TestCase):
+    """rules/term_ids.tsv semantics: an Id, once given, never changes and is never reused"""
+    @staticmethod
+    def term(lemmas):
+        return dict(lemmas=lemmas, refs={'001001001'}, notes=1)
+
+    def assign(self, terms, reg):
+        from utnbuild import figures
+        order = ['figs-metonymy', 'figs-metaphor', 'figs-idiom']
+        return figures.assign_ids(terms, reg, 'vT', order)
+
+    def test_unique_word_gets_bare_id_shared_word_gets_numbers_in_topic_order(self):
+        reg = {}
+        ids, new, _, probs = self.assign({('figs-metaphor', 'H1004'): self.term(['בַּיִת']),
+                                          ('figs-metonymy', 'H1004'): self.term(['בַּיִת']),
+                                          ('figs-idiom', 'H1323'): self.term(['בַּת'])}, reg)
+        self.assertEqual(probs, [])
+        self.assertEqual(ids[('figs-metonymy', 'H1004')], 'בַּיִת-1')   # metonymy comes first in topic order
+        self.assertEqual(ids[('figs-metaphor', 'H1004')], 'בַּיִת-2')
+        self.assertEqual(ids[('figs-idiom', 'H1323')], 'בַּת')
+
+    def test_existing_ids_never_change_when_a_new_figure_arrives(self):
+        reg = {}
+        self.assign({('figs-idiom', 'H1323'): self.term(['בַּת'])}, reg)                   # release 1: bare
+        ids, new, _, probs = self.assign({('figs-idiom', 'H1323'): self.term(['בַּת']),
+                                          ('figs-metaphor', 'H1323'): self.term(['בַּת'])}, reg)   # release 2
+        self.assertEqual(probs, [])
+        self.assertEqual(ids[('figs-idiom', 'H1323')], 'בַּת')        # unchanged
+        self.assertEqual(ids[('figs-metaphor', 'H1323')], 'בַּת-2')   # bare counts as 1
+
+    def test_removed_figure_is_retired_and_gets_its_id_back(self):
+        reg = {}
+        self.assign({('figs-metonymy', 'H1004'): self.term(['בַּיִת']),
+                     ('figs-metaphor', 'H1004'): self.term(['בַּיִת'])}, reg)
+        _, _, retired, _ = self.assign({('figs-metonymy', 'H1004'): self.term(['בַּיִת'])}, reg)
+        self.assertEqual([r['id'] for r in retired], ['בַּיִת-2'])
+        ids, new, _, _ = self.assign({('figs-metonymy', 'H1004'): self.term(['בַּיִת']),
+                                      ('figs-idiom', 'H1004'): self.term(['בַּיִת']),
+                                      ('figs-metaphor', 'H1004'): self.term(['בַּיִת'])}, reg)
+        self.assertEqual(ids[('figs-metaphor', 'H1004')], 'בַּיִת-2')  # same Id as before
+        self.assertEqual(ids[('figs-idiom', 'H1004')], 'בַּיִת-3')     # -2 is never reused
+
+    def test_tampered_registry_is_caught(self):
+        reg = {}
+        self.assign({('figs-idiom', 'H1323'): self.term(['בַּת']), ('figs-idiom', 'H1324'): self.term(['בַּת'])}, reg)
+        reg[('figs-idiom', 'H1324')]['id'] = 'בַּת-1'                  # two figures with one Id
+        _, _, _, probs = self.assign({('figs-idiom', 'H1323'): self.term(['בַּת'])}, reg)
+        self.assertTrue(any('used twice' in p for p in probs))
+
 class Mutations(unittest.TestCase):
     """each mutation of a valid Titus build must be caught by the named guardrail"""
     @classmethod
