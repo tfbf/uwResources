@@ -377,6 +377,28 @@ The build report lists every entry with 5+ verses for review.
 - one entry per tN note: 83k entries, and repeated figures would never be grouped
 - Paratext project notes: they clutter the Notes list and can't be tracked well
 
+## 7d. TODO: tW and tA as Paratext dictionaries (like KTOT), Benjamin 2026-11-28
+
+**Goal:** offer tW (and possibly tA) as Paratext *dictionary* resources, like **KTOT** (Key Terms of the OT). Paratext can open dictionaries from XML. tA would need shorter entry keys than its article slugs and titles.
+
+**Known on this machine:**
+- Dictionaries live in `My Paratext 9 Projects\_Dictionaries\`: `KTOTSLD.p8z`, `FAUNA.p8z`, `FLORA.p8z`, `REALIA.p8z`, `LN.p8z`, `BDBA.p8z` (`SDBH.INI` = view language).
+- Package layout is visible but **encrypted**:
+  - KTOTSLD: `KTOTSLD.DTS`, `KTOTSLD.css`, `Settings.xml`, `figures/*.jpg`
+  - FAUNA/REALIA: `*.DB` + `*.DTS` + css + images
+  - We do not try to read encrypted content.
+- MARBLE dictionaries (`_Resources\SDBG/SDBH/DCLEX.mdv1z`) contain `*.XML`, also encrypted.
+- Paratext's Major list links terms into dictionaries through the term `<Link>` field: `fauna:` (315 terms), `flora:` (171), `realia:` (813).
+  - If a custom dictionary can be registered under its own prefix, the Figures of Speech and utw term lists could link each term to its tW or tA entry. **That is the payoff to look for.**
+
+**Research questions:**
+1. Which format does Paratext's XML dictionary reader accept, and where is it documented? Check Paratext help ("dictionary", "lexicon", "Enhanced Resources"), SIL/UBS docs, and the paratext.org forums.
+2. How is a dictionary installed (folder, `Settings.xml`, ini), and can it be distributed without registry or licensing?
+3. Can a term-list `<Link>` point into a custom dictionary, and with what prefix syntax?
+4. Entry keys: tW uses short slugs (`faith`, `covenantfaith`). tA needs short keys, e.g. the slug without its prefix (`metaphor`, `abstractnouns`) or the title.
+5. Markdown → the dictionary's markup (headings, lists, bold, links between entries); reuse `notes.py` + the apostrophe rules.
+6. Compare with the auxiliary-project approach (en_uta / en_utw as XX books): which one translators can reach more easily from Biblical Terms and from en_utn.
+
 ## 8. Keeping utn distinct from TNN/TND
 
 If we borrow the readability of Translator's Notes, `en_utn` still has to be clearly recognisable as unfoldingWord material:
