@@ -171,6 +171,68 @@ class TermIdRegistry(unittest.TestCase):
         _, _, _, probs = self.assign({('figs-idiom', 'H1323'): self.term(['בַּת'])}, reg)
         self.assertTrue(any('used twice' in p for p in probs))
 
+class Articles(unittest.TestCase):
+    """tA/tW article conversion, chapter registry and its guardrails"""
+    @staticmethod
+    def conv():
+        from utnbuild import articles
+        reg = {('ta', 'translate/figs-metaphor'): dict(collection='ta', key='translate/figs-metaphor', book='XXA',
+                                                       chapter='7', assigned_in='v', status='active')}
+        links = articles.Links(reg, CFG, {('ta', 'translate/figs-metaphor'): 'Metaphor'})
+        return articles.Converter(links, 'ta', 'translate', 'x', [])
+
+    def test_literal_backslash_never_becomes_a_marker(self):
+        out = self.conv().inline('each chapter is marked like this ‘‘\\c 1’’')
+        self.assertNotIn('\\c 1', out); self.assertIn('＼c 1', out)
+
+    def test_bold_around_link_nests_correctly(self):
+        out = self.conv().inline('**[Metaphor](../figs-metaphor/01.md)** — text')
+        self.assertEqual(out, '\\zbd \\+jmp Metaphor|link-href="XXA 7:1"\\+jmp*\\zbd* — text')
+
+    def test_flattened_table_is_rebuilt(self):
+        lines = self.conv().blocks('| a | b | | --- | --- | | four | fourth | | ten | tenth |\n')
+        self.assertEqual(lines, ['\\tr \\th1 a \\th2 b', '\\tr \\tc1 four \\tc2 fourth', '\\tr \\tc1 ten \\tc2 tenth'])
+
+    def test_chapter_registry_is_append_only(self):
+        from utnbuild import articles
+        A = lambda s: articles.Article('ta', 'translate', s, s, '', '')
+        reg = {}
+        articles.assign_chapters([A('a'), A('b'), A('c')], {'translate': 'XXA'}, reg, 'ta', 'v1')
+        new, retired, probs = articles.assign_chapters([A('a'), A('new'), A('c')], {'translate': 'XXA'}, reg, 'ta', 'v2')
+        ch = {k[1]: int(r['chapter']) for k, r in reg.items()}
+        self.assertEqual((ch['translate/a'], ch['translate/b'], ch['translate/c'], ch['translate/new']), (1, 2, 3, 4))
+        self.assertEqual([r['key'] for r in retired], ['translate/b'])
+        self.assertEqual(probs, [])
+
+    def _books(self):
+        from utnbuild import articles
+        arts = [articles.Article('ta', 'translate', 'one', 'One', 'What?', 'Body text with **bold**.'),
+                articles.Article('ta', 'translate', 'two', 'Two', 'Why?', 'See [One](../one/01.md).')]
+        reg = {}
+        articles.assign_chapters(arts, {'translate': 'XXA'}, reg, 'ta', 'v')
+        links = articles.Links(reg, CFG, {(a.coll, a.key): a.title for a in arts})
+        books, probs = articles.render_books(arts, reg, links, {'title': 'T', 'book_titles': {'XXA': 'B'}}, 'ta', 'v', 'src', {})
+        return arts, reg, books
+
+    def validate_articles(self, books, arts, reg):
+        from utnbuild import articles_validate
+        return articles_validate.validate(books, arts, reg, 'ta', CTX.known, {'ta': 'en_uta', 'tw': 'en_utw'}, CTX.titles.rc)[0]
+
+    def test_article_book_baseline_is_clean(self):
+        arts, reg, books = self._books()
+        self.assertEqual(self.validate_articles(books, arts, reg), [])
+
+    def test_article_mutations_are_caught(self):
+        arts, reg, books = self._books()
+        b = books['XXA']
+        cases = {'QA1': b.replace('\\zid ta:translate/two\\zid*', ''),                   # article lost
+                 'QA2': b.replace('XXA 1:1', 'XXA 9:1'),                                   # link to a missing chapter
+                 'QA3': b.replace('Body text', 'Body txt'),                                 # wording changed
+                 'Q5': b.replace('Body text', 'Body \\c 3 text')}                           # USFM sample leaked as marker
+        for code, text in cases.items():
+            fails = self.validate_articles({'XXA': text}, arts, reg)
+            self.assertTrue(any(f.startswith(code) for f in fails), f'{code} not raised: {fails[:3]}')
+
 class Mutations(unittest.TestCase):
     """each mutation of a valid Titus build must be caught by the named guardrail"""
     @classmethod

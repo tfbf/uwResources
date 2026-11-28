@@ -75,3 +75,47 @@ def install(cfg, root, lang):
     print(f'Backup of replaced files: {bak}')
     print('Next: open Paratext, run Basic Checks (Markers, Chapter/Verse numbers, Characters), review, then Send/Receive.')
     return True
+
+
+def install_files(root, proj_dir, build_dir, state):
+    """Install a validated article build (en_uta / en_utw). Same guardrails as install():
+    Paratext closed, build PASSED and unchanged since validation, no manual edits overwritten (install record),
+    custom.sty keeps every existing marker, backup first, BooksPresent switched on for the installed books."""
+    proj = os.path.basename(os.path.normpath(proj_dir))
+    record_p = os.path.join(build_dir, 'install_record.json')
+    record = json.load(open(record_p, encoding='utf-8')) if os.path.exists(record_p) else {}
+    if paratext_running(): print('REFUSED: close Paratext first.'); return False
+    if not state['passed']: print('REFUSED: the last build did not pass validation.'); return False
+    for fn, meta in state['files'].items():
+        with open(os.path.join(build_dir, fn), 'rb') as f: text = f.read().decode('utf-8').replace('\r\n', '\n')
+        if hashlib.sha256(text.encode('utf-8')).hexdigest() != meta['sha']:
+            print(f'REFUSED: {fn} differs from the validated build; rebuild first.'); return False
+        target = os.path.join(proj_dir, fn)
+        if os.path.exists(target) and record.get(fn) != _sha(target):
+            print(f'REFUSED: {fn} in {proj} was changed after the last install (manual edits?).'); return False
+    new_sty = open(os.path.join(build_dir, 'custom.sty'), encoding='utf-8').read()
+    cur_sty_p = os.path.join(proj_dir, 'custom.sty')
+    if os.path.exists(cur_sty_p):
+        have = set(re.findall(r'(?m)^\\Marker (\S+)', open(cur_sty_p, encoding='utf-8-sig').read()))
+        if have - set(re.findall(r'(?m)^\\Marker (\S+)', new_sty)):
+            print('REFUSED: new custom.sty would drop markers'); return False
+    bak = os.path.join(root, 'backups', proj, datetime.datetime.now().strftime('%Y%m%d-%H%M%S'))
+    os.makedirs(bak)
+    for fn in list(state['files']) + ['custom.sty', 'Settings.xml']:
+        if os.path.exists(os.path.join(proj_dir, fn)): shutil.copy2(os.path.join(proj_dir, fn), bak)
+    for fn in list(state['files']) + ['custom.sty']:
+        shutil.copyfile(os.path.join(build_dir, fn), os.path.join(proj_dir, fn))
+        record[fn] = _sha(os.path.join(proj_dir, fn))
+    sp = os.path.join(proj_dir, 'Settings.xml')
+    raw = open(sp, 'rb').read(); bom = raw.startswith(b'\xef\xbb\xbf'); s = raw.decode('utf-8-sig')
+    m = re.search(r'<BooksPresent>([01]+)</BooksPresent>', s)
+    bits = list(m.group(1)) if m else ['0'] * 123
+    for fn in state['files']:
+        n = int(fn[:2]); bits[(n if n < 41 else n - 1) - 1] = '1'
+    bp = '<BooksPresent>' + ''.join(bits) + '</BooksPresent>'
+    s = s.replace(m.group(0), bp) if m else s.replace('</ScriptureText>', '  ' + bp + '\r\n</ScriptureText>')
+    open(sp, 'wb').write((b'\xef\xbb\xbf' if bom else b'') + s.encode('utf-8'))
+    json.dump(record, open(record_p, 'w', encoding='utf-8'), indent=1)
+    print(f'Installed {", ".join(state["files"])} + custom.sty into {proj_dir}')
+    print(f'Backup: {bak}')
+    return True

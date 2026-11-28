@@ -42,6 +42,11 @@ class Context:
         self.custom = open(os.path.join(root, 'paratext', 'custom.sty'), encoding='utf-8').read()
         self.known = known_markers(open(os.path.join(pt_root, 'usfm.sty'), encoding='utf-8-sig').read(), self.custom)
         self.rules = typography.load(root)
+        reg_p = os.path.join(root, 'rules', 'article_chapters.tsv')
+        if os.path.exists(reg_p) and 'ta' in cfg:                    # links into en_uta / en_utw
+            from . import articles
+            self.titles.set_registry(articles.load_registry(reg_p),
+                                     {'ta': cfg['ta']['project'], 'tw': cfg['tw']['project']})
 
     def S(self, key):
         return os.path.join(self.root, 'sources', self.lock[key]['dir'])

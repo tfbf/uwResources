@@ -86,12 +86,35 @@ class Titles:
     def support(self, sref):
         return self.rc(sref) if sref else None
 
+    # links into en_uta / en_utw through the chapter registry (rules/article_chapters.tsv)
+    def set_registry(self, registry, projects):
+        self.registry, self.projects = registry, projects       # projects: {'ta': 'en_uta', 'tw': 'en_utw'}
+
+    def href(self, link):
+        reg = getattr(self, 'registry', None)
+        if not reg: return None
+        m = re.fullmatch(r'rc://[^/]*/ta/man/([^/]+)/([^/\]]+)', link)
+        key = ('ta', f'{m.group(1)}/{m.group(2)}') if m else None
+        if not key:
+            m = re.fullmatch(r'rc://[^/]*/tw/dict/bible/([^/]+)/([^/\]]+)', link)
+            key = ('tw', f'{m.group(1)}/{m.group(2)}') if m else None
+        r = reg.get(key) if key else None
+        if not r or r['status'] != 'active': return None
+        return f'prj:{self.projects[key[0]]} {r["book"]} {r["chapter"]}:1'
+
+    def jmp(self, link, nested=False):
+        """\\jmp <title>|link-href="prj:en_uta XXA n:1"\\jmp* (no link-href if the article is not in the registry)"""
+        t = self.rc(link)
+        if not t: return None
+        h = self.href(link)
+        p = '\\+' if nested else '\\'
+        return f'{p}jmp {t}' + (f'|link-href="{h}"' if h else '') + f'{p}jmp*'
+
 def inline(s, titles, nested=False):
     """inline Markdown -> USFM character markup"""
-    jmp = ('\\+jmp ', '\\+jmp*') if nested else ('\\jmp ', '\\jmp*')
     def rc(m):
-        t = titles.rc(m.group(1))
-        return f'{jmp[0]}{t}{jmp[1]}' if t else m.group(0)          # unresolved stays visible -> Q6/Q9 fail
+        j = titles.jmp(m.group(1), nested)
+        return j if j else m.group(0)                                  # unresolved stays visible -> Q6/Q9 fail
     s = re.sub(r'\[\[(rc://[^\]]+)\]\]', rc, s)                       # T4
     s = re.sub(r'\[([^\[\]]+)\]\((?:\.\./)+[^)]*\.md\)', r'\1', s)    # T3
     s = re.sub(r'\*\*(.+?)\*\*', r'\\zbd \1\\zbd*', s)                # T1 (\zbd: bold, not checked as vernacular)

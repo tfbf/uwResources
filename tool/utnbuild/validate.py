@@ -26,6 +26,7 @@ def known_markers(*sty_texts):
 
 def _plain_usfm(s):
     s = s.replace('ʼ', '’')          # apostrophe rules (rules/apostrophes.toml) are not text changes
+    s = re.sub(r'\|link-href="[^"]*"', '', s)   # link targets are not text
     s = re.sub(r'\\zid [^\\]*\\zid\*', '', s)
     s = re.sub(r'\\\+?[a-z0-9]+\*?', ' ', s)
     return s
@@ -52,34 +53,41 @@ ALLOWED_RANGES = [(0x20, 0x7E), (0xA0, 0x24F), (0x2B0, 0x36F), (0x370, 0x3FF), (
                   (0x00AE, 0x00AE)]
 INVISIBLE = {0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0x2060, 0xFEFF, 0x00AD}
 
+def check_lines(book, usfm, known, max_cells=12, leftovers=None, extra_chars=()):
+    """Q5 (markers, balance, tables) · Q6 (leftovers) · Q7 (NFC, apostrophes, characters), line by line"""
+    fail = []
+    for i, line in enumerate(usfm.split('\n'), 1):
+        for m in re.findall(r'\\\+?([a-z0-9]+(?:-[a-z0-9]+)?)\*?', line):
+            if m not in known: fail.append(f'Q5 {book} line {i}: unknown marker \\{m}')
+        for cm in CHAR_MARKERS:
+            o = len(re.findall(r'\\\+?%s[ |]' % cm, line)); c = len(re.findall(r'\\\+?%s\*' % cm, line))
+            if o != c: fail.append(f'Q5 {book} line {i}: unbalanced \\{cm} ({o} open, {c} close)')
+        if line.startswith(B + 'tr '):
+            for kind in ('tc', 'th'):
+                cols = [int(x) for x in re.findall(r'\\%s(\d+) ' % kind, line)]
+                if cols != list(range(1, len(cols) + 1)): fail.append(f'Q5 {book} line {i}: table cells not contiguous {cols}')
+                if cols and max(cols) > max_cells: fail.append(f'Q5 {book} line {i}: {max(cols)} table cells (max {max_cells})')
+        for bad in (leftovers if leftovers is not None else LEFTOVERS):
+            if bad in line: fail.append(f'Q6 {book} line {i}: leftover {bad!r}')
+        if unicodedata.normalize('NFC', line) != line: fail.append(f'Q7 {book} line {i}: not NFC')
+        if re.search(r'(?<=[^\W\d_])’(?=[^\W\d_])', line):
+            fail.append(f'Q7 {book} line {i}: U+2019 used as word-medial apostrophe (should be U+02BC)')
+        for ch in line:
+            cp = ord(ch)
+            if cp in INVISIBLE: fail.append(f'Q7 {book} line {i}: invisible character U+{cp:04X}'); break
+            if ch not in extra_chars and not any(a <= cp <= b for a, b in ALLOWED_RANGES):
+                fail.append(f'Q7 {book} line {i}: unexpected character U+{cp:04X} {unicodedata.name(ch, "?")}'); break
+    return fail
+
 def validate_book(book, usfm, notes, info, titles, known, vrs_chapters, max_cells=12):
     fail, warn = [], []
     lines = usfm.split('\n')
 
     # ---------- Q5 / Q6 / Q7 per line ----------
+    fail += check_lines(book, usfm, known, max_cells)
     for i, line in enumerate(lines, 1):
-        for m in re.findall(r'\\\+?([a-z0-9]+(?:-[a-z0-9]+)?)\*?', line):
-            if m not in known: fail.append(f'Q5 {book} line {i}: unknown marker \\{m}')
-        for cm in CHAR_MARKERS:
-            o = len(re.findall(r'\\\+?%s ' % cm, line)); c = len(re.findall(r'\\\+?%s\*' % cm, line))
-            if o != c: fail.append(f'Q5 {book} line {i}: unbalanced \\{cm} ({o} open, {c} close)')
-        if line.startswith(B + 'tr '):
-            cols = [int(x) for x in re.findall(r'\\tc(\d+) ', line)]
-            if cols != list(range(1, len(cols) + 1)): fail.append(f'Q5 {book} line {i}: table cells not contiguous {cols}')
-            if cols and max(cols) > max_cells: fail.append(f'Q5 {book} line {i}: {max(cols)} table cells (max {max_cells})')
-        for bad in LEFTOVERS:
-            if bad in line: fail.append(f'Q6 {book} line {i}: leftover {bad!r}')
-        if unicodedata.normalize('NFC', line) != line: fail.append(f'Q7 {book} line {i}: not NFC')
-        # Paratext: "Closing quote [’ U+2019] found as a word medial character" -> must be U+02BC
-        if re.search(r'(?<=[^\W\d_])’(?=[^\W\d_])', line):
-            fail.append(f'Q7 {book} line {i}: U+2019 used as word-medial apostrophe (should be U+02BC)')
         if re.search(r'\\(zol|ztl) [^\\]*’', line):
             fail.append(f'Q7 {book} line {i}: U+2019 in Greek/Hebrew or transliteration cell (elision should be U+02BC)')
-        for ch in line:
-            cp = ord(ch)
-            if cp in INVISIBLE: fail.append(f'Q7 {book} line {i}: invisible character U+{cp:04X}'); break
-            if not any(a <= cp <= b for a, b in ALLOWED_RANGES):
-                fail.append(f'Q7 {book} line {i}: unexpected character U+{cp:04X} {unicodedata.name(ch, "?")}'); break
 
     # ---------- re-parse structure ----------
     ch, v = 'front', None
@@ -184,4 +192,15 @@ def validate_book(book, usfm, notes, info, titles, known, vrs_chapters, max_cell
     # ---------- Q9 ----------
     for m in sorted(titles.missing):
         fail.append(f'Q9 {book}: no title found for {m}')
+
+    # ---------- QL: links into en_uta / en_utw resolve to an active chapter of the registry ----------
+    reg = getattr(titles, 'registry', None)
+    if reg:
+        active = {(titles.projects[c], r['book'], int(r['chapter'])) for (c, _), r in reg.items() if r['status'] == 'active'}
+        for href in re.findall(r'link-href="([^"]*)"', usfm):
+            m = re.fullmatch(r'prj:(\S+) (XX[A-G]) (\d+):1', href)
+            if not m or (m.group(1), m.group(2), int(m.group(3))) not in active:
+                fail.append(f'QL {book}: link {href} does not point to an active article')
+        if re.search(r'\\\+?jmp [^|\\]*\\\+?jmp\*', usfm):
+            warn.append(f'QL {book}: some tA/tW references have no link (article not in the registry)')
     return fail, warn

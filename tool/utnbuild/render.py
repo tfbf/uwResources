@@ -67,8 +67,8 @@ def _verse_note(n, res, lang, titles, max_cols):
         # unresolved quote: show the original-language quote itself (reported by the validator)
         out.append(f'\\zqh \\zol {nfc(n.quote).replace(chr(0x2060), "")}\\zol* \\zid {n.id}\\zid*')
     paras, alt = split_note(n.note)
-    see = titles.support(n.sref)
-    see_txt = f' \\it (See: \\+jmp {see}\\+jmp*)\\it*' if see else ''
+    see_jmp = titles.jmp(n.sref, nested=True) if n.sref else None
+    see_txt = f' \\it (See: {see_jmp})\\it*' if see_jmp else ''
     if not paras:
         out.append('\\m' + see_txt)
     for i, p in enumerate(paras):

@@ -20,6 +20,15 @@ python -I -X utf8 tool/build.py install    # copy a PASSED build into Paratext (
 python -I -X utf8 tool/build_fos.py        # Major/All Figures of Speech term lists -> build/en/termlists/
 ```
 
+**tA in Paratext (`en_uta`, auxiliary of en_utn).** Build it with `python -I -X utf8 tool/build_ta.py`, then `tool/build_ta.py install` (Paratext closed).
+- Books: XXA = Translation Manual, XXB = Checking Manual, XXC = Introduction and Process Manuals.
+- Each article is one chapter. Each book starts with a linked table of contents in tA's own order.
+- Links use chapter references (`prj:en_uta XXA 158:1`), because Paratext 9.5/9.6 don't support anchors.
+- **`rules/article_chapters.tsv`** fixes every tA and tW article's chapter permanently. New articles are appended at the end of their book; removed ones keep a "retired" chapter.
+- **`rules/ta_upstream.toml`** lists known upstream errors (a typo'd link, a missing article). They are corrected or shown as plain text, and reported. Any other broken link fails the build.
+- **Checks:** QA1 (every article exactly once), QA2 (every link lands on an existing chapter), QA3 (wording unchanged), plus the en_utn line checks.
+- **Literal backslashes** in tA text (USFM samples such as `\c 1`) are shown as `＼`, so Paratext never reads them as markers.
+
 To try the term lists on a few books, run `build_fos.py TIT RUT`. That is a dry run and does not change the ID registry.
 
 **Term IDs** (`rules/term_ids.tsv`) work like SIL's lists. A word used as a figure in only one category gets a plain Id (`חֶסֶד`); a word used in several gets numbers (`בַּיִת-1`, `בַּיִת-2`, …), and the Category column tells them apart.

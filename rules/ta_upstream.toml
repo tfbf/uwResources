@@ -1,0 +1,10 @@
+# Known problems in the upstream tA/tW release, handled deterministically and reported (worth telling uW).
+# Anything NOT listed here that cannot be resolved fails the build.
+
+[aliases]
+# link target -> correct article (typos in upstream links / toc.yaml)
+"ta:translate/writing-apocalypticwriting" = "ta:translate/writing-apocalyptic"   # en_ta v92: toc.yaml + writing-intro link
+
+[missing]
+# articles that upstream links to but that do not exist: the link is shown as plain text
+ta = ["translate/translate-decimal"]   # en_ta v92: dependency of translate-bdistance, -bvolume; recommended by -bweight
