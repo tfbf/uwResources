@@ -17,7 +17,19 @@ python -I -X utf8 tool/build.py build      # render + validate -> build/en/en_ut
 python -I -X utf8 -m unittest discover -s tests      # golden + mutation tests
 python -I -X utf8 tool/crosscheck.py TIT RUT        # compare ULT phrases with unfoldingWord's tsv-quote-converters
 python -I -X utf8 tool/build.py install    # copy a PASSED build into Paratext (Paratext must be closed)
+python -I -X utf8 tool/build_fos.py        # Major/All Figures of Speech term lists -> build/en/termlists/
 ```
+
+To try the term lists on a few books, run `build_fos.py TIT RUT`. That is a dry run and does not change the ID registry.
+
+**Term IDs** (`rules/term_ids.tsv`) work like SIL's lists. A word used as a figure in only one category gets a plain Id (`חֶסֶד`); a word used in several gets numbers (`בַּיִת-1`, `בַּיִת-2`, …), and the Category column tells them apart.
+
+Paratext stores a team's renderings under the term Id, so these rules hold:
+- An Id, once given, never changes and is never reused.
+- A figure that disappears in a later release is marked *retired*.
+- A new figure gets the next free number.
+
+Review the registry's diff in git before committing a new uW release.
 
 `build --books TIT,RUT` overrides the book list in the config.
 
