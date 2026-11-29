@@ -246,6 +246,7 @@ class Converter:
         s = re.sub(r'<([^<>\s]+@[^<>\s]+)>', r'\1', s)
         s = re.sub(r'<(https?://[^<>\s]+)>', r'\1', s)
         s = re.sub(r'\*\*(.+?)\*\*', wrap('zbd'), s)                                            # A1
+        s = re.sub(r'(?<![\w\\])__(?!\s)(.+?)(?<!\s)__(?!\w)', wrap('zbd'), s)                 # A1: __x__ is bold too
         s = re.sub(r'(?<![\w*])\*(?!\s)([^*]+?)(?<!\s)\*(?![\w*])', wrap('it'), s)
         s = re.sub(r'(?<![\w\\])_(?!\s)([^_]+?)(?<!\s)_(?![\w])', wrap('it'), s)
         # a space just inside <sup> must move outside: in USFM the space after \sup is a separator, not content
@@ -344,7 +345,10 @@ class Converter:
 def article_chapter(a, chapter, links, problems):
     conv = Converter(links, a.coll, a.group, a.slug, problems)
     out = [f'\\c {chapter}', f'\\s1 {conv.inline(a.title)} \\zid {a.coll}:{a.key}\\zid*']
-    first = f'\\it This page answers the question: {conv.inline(a.subtitle)}\\it*' if a.subtitle else ''
+    if a.coll == 'tw':                                   # A8: tW has no question line; show its category
+        first = '\\it ' + {'kt': 'Key Term', 'names': 'Name', 'other': 'Other Term'}[a.group] + '\\it*'
+    else:
+        first = f'\\it This page answers the question: {conv.inline(a.subtitle)}\\it*' if a.subtitle else ''
     out.append(('\\p \\v 1 ' + first).rstrip())
     def linklist(label, slugs):
         items = []

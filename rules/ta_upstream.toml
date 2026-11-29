@@ -4,7 +4,75 @@
 [aliases]
 # link target -> correct article (typos in upstream links / toc.yaml)
 "ta:translate/writing-apocalypticwriting" = "ta:translate/writing-apocalyptic"   # en_ta v92: toc.yaml + writing-intro link
+"tw:names/Heshbon" = "tw:names/heshbon"                                         # en_tw v92: link with wrong letter case
 
 [missing]
 # articles that upstream links to but that do not exist: the link is shown as plain text
 ta = ["translate/translate-decimal"]   # en_ta v92: dependency of translate-bdistance, -bvolume; recommended by -bweight
+# en_tw v92: "See also" links to tW articles that were removed upstream (also absent from en_tw master)
+tw = ["kt/blood",
+      "kt/boast",
+      "kt/body",
+      "kt/call",
+      "kt/children",
+      "kt/clean",
+      "kt/command",
+      "kt/flesh",
+      "kt/gift",
+      "kt/heart",
+      "kt/life",
+      "kt/pastor",
+      "kt/power",
+      "kt/reveal",
+      "kt/setapart",
+      "kt/son",
+      "kt/true",
+      "kt/vow",
+      "kt/works",
+      "kt/worthy",
+      "names/mediterranean",
+      "other/accuse",
+      "other/amazed",
+      "other/ancestor",
+      "other/ash",
+      "other/basket",
+      "other/breath",
+      "other/burden",
+      "other/confidence",
+      "other/courtyard",
+      "other/criminal",
+      "other/darkness",
+      "other/death",
+      "other/disobey",
+      "other/father",
+      "other/generation",
+      "other/head",
+      "other/heal",
+      "other/house-dwellingstructure",
+      "other/know-information",
+      "other/laborpains",
+      "other/learnedmen",
+      "other/light",
+      "other/obey",
+      "other/oppress",
+      "other/peoplegroup",
+      "other/pierce",
+      "other/prison",
+      "other/profit-earthly",
+      "other/proud-negativesense",
+      "other/raise",
+      "other/rest",
+      "other/stiffnecked",
+      "other/strength",
+      "other/stumblingblock",
+      "other/subject-submission",
+      "other/teach",
+      "other/time",
+      "other/turn"]
+
+[replace]
+# exact text corrections in upstream articles: {key = "coll:group/slug", old = "...", new = "...", reason = "..."}
+# a correction whose `old` text is not found fails the build (so stale corrections cannot linger)
+fixes = [
+  { key = "tw:kt/promise", old = "children.”Â�", new = "children.”", reason = "en_tw v92: mojibake of a non-breaking space" },
+]

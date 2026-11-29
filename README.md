@@ -20,6 +20,13 @@ python -I -X utf8 tool/build.py install    # copy a PASSED build into Paratext (
 python -I -X utf8 tool/build_fos.py        # Major/All Figures of Speech term lists -> build/en/termlists/
 ```
 
+**tW in Paratext (`en_utw`, auxiliary of en_utn).** Build it with `python -I -X utf8 tool/build_tw.py`, then `tool/build_tw.py install`.
+- Books: XXA = Key Terms (190), XXB = Names (355), XXC = Other Terms (408).
+- Each book's contents list is alphabetical by letter.
+- Bible references are plain text. tA links go to en_uta, and links between tW articles stay inside en_utw.
+- `tool/build_ta.py` and `tool/build_tw.py` are shortcuts for `tool/build_articles.py ta|tw`.
+- `rules/ta_upstream.toml` also lists upstream tW problems: 59 removed articles that are still linked, a letter-case typo, and one corrupted character.
+
 **tA in Paratext (`en_uta`, auxiliary of en_utn).** Build it with `python -I -X utf8 tool/build_ta.py`, then `tool/build_ta.py install` (Paratext closed).
 - Books: XXA = Translation Manual, XXB = Checking Manual, XXC = Introduction and Process Manuals.
 - Each article is one chapter. Each book starts with a linked table of contents in tA's own order.
