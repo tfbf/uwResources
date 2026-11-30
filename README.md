@@ -48,7 +48,7 @@ python -I -X utf8 tool/build_fos.py        # Major/All Figures of Speech term li
 - **Checks:** T1 (every question exactly once), T2 (wording unchanged), T3 (at the right verse, with the right range label), T4 (Reference exists in the versification), T5 (chapters and verses complete), T6 (TSV order kept), plus the en_utn line checks.
 - `build_tq.py TIT RUT` is a dry run and can't be installed.
 
-**ULT and UST as plain Bibles (`en_ult` and `ust`, standard projects).** Build with `python -I -X utf8 tool/build_bibles.py ult|ust`, then `… ult|ust install`.
+**ULT and UST as plain Bibles (`en_ult` and `en_ust`, standard projects).** Build with `python -I -X utf8 tool/build_bibles.py ult|ust`, then `… ult|ust install`.
 - Only the alignment layer is removed (`\zaln-s/e`, `\w …|x-…\w*`, `\ts\*`). Headings, footnotes, Psalm titles, poetry, `{supplied words}` and verse bridges are kept. The ULT front matter becomes `A0FRT`.
 - The only text change is APOS-1 (word-medial ’ → ʼ).
 - **Checks:** B1 (plain text identical to the source, word boundaries included), B2 (same chapters and verses), B3 (no alignment leftovers), B4 (balanced footnotes and character styles), plus known markers, NFC, characters and eng.vrs coverage. As in en_utn, 2CO 13 has 13 verses against eng.vrs 14.

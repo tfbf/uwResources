@@ -46,9 +46,9 @@ file_suffix = "en_ult.SFM"
 title       = "unfoldingWord® Literal Text"
 
 [bibles.ust]
-project     = "ust"             # the Paratext project's short name
-paratext    = "C:/My Paratext 9 Projects/ust"
-file_suffix = "ust.SFM"
+project     = "en_ust"
+paratext    = "C:/My Paratext 9 Projects/en_ust"
+file_suffix = "en_ust.SFM"
 title       = "unfoldingWord® Simplified Text"
 
 [build]
