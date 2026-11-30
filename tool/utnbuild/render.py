@@ -28,7 +28,8 @@ def _intro(note, titles, book_level):
                 line += f' \\zid {note.id}\\zid*'; first = False
             out.append(line)
         elif kind == 'item':
-            out.append(f'\\{"ili1" if book_level else "li1"} {text}')
+            lvl = min(level, 2) if book_level else level           # usfm.sty: \ili1-2, \li1-4
+            out.append(f'\\{"ili" if book_level else "li"}{lvl} {text}')
         else:
             out.append(f'\\{"ip" if book_level else "p"} {text}')
     if first:                                   # intro without any heading: still carry its ID
@@ -59,7 +60,9 @@ def _verse_note(n, res, lang, titles, max_cols):
         out.append(f'\\zqh Note on {span} \\zid {n.id}\\zid*')
     elif res.ok:
         head = res.gl_phrase
-        if n.verse_end != n.verse:
+        if len(n.verses) > 1 and n.verses != list(range(n.verses[0], n.verses[-1] + 1)):
+            head += f' ({n.chapter}:{",".join(str(v) for v in n.verses)})'          # "5:1,3,8,12"
+        elif n.verse_end not in (None, n.verse):
             head += f' ({n.chapter}:{n.verse}–{n.verse_end})'
         out.append(f'\\zqh {head} \\zid {n.id}\\zid*')
         out += _interlinear(res.cells, lang, res.ult, res.ust, max_cols)
@@ -103,8 +106,17 @@ def render_book(book, notes, src, titles, cfg, vrs_chapters, lock, rules=None):
         ch_notes = by_ch.get(ch, [])
         for n in [x for x in ch_notes if x.verse == 'intro']:
             out += _intro(n, titles, book_level=False)
-        for n in [x for x in ch_notes if x.verse == 'front']:
-            info[n.id] = dict(ok=False, issues=['c:front notes (Psalm titles) are not supported yet'])
+        front = [x for x in ch_notes if x.verse == 'front']
+        if front:                                   # Psalm title: its ULT line and notes, before \v 1
+            ult_raw = src['ult'].get((ch, 0))
+            out += (['\\b'] if out[-1] != f'\\c {ch}' else []) + \
+                   [f'\\m \\bd ULT {ch} (title)\\bd* {plain_verse(ult_raw) if ult_raw else ""}'.rstrip(), '\\b']
+            for k, n in enumerate(front):
+                if k: out.append('\\b')
+                res = resolve(n.quote, n.occ, n.verses, src['orig'], src['ult'], src['ust'], ch,
+                              src['ult_bridges'], src['ust_bridges'])
+                info[n.id] = dict(ok=res.ok, issues=res.issues, gl=res.gl_phrase, ref=n.ref, general=res.general)
+                out += _verse_note(n, res, lang, titles, max_cols)
         by_v = {}
         for n in ch_notes:
             if isinstance(n.verse, int): by_v.setdefault(n.verse, []).append(n)

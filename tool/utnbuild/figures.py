@@ -4,7 +4,7 @@ Conventions follow Paratext's own topic lists (Numbers.xml, InclusiveExclusiveWe
 ASCII snake_case Ids, plain Gloss, 9-digit verse references BBBCCCVVV (canonical book number)."""
 import collections, os, re, tomllib
 from xml.sax.saxutils import escape
-from .bible import norm, nfc
+from .bible import norm, nfc, QUOTE_SPLIT
 from .notes import split_note
 from .quotes import resolve
 from .translit import translit
@@ -31,7 +31,7 @@ def lemma_key(quote, occ, vtext, func):
     """(strong numbers tuple, lemma display list) of the quote words, function words removed; None if unresolvable"""
     toks = WORD.findall(vtext)
     keys = [norm(w) for w, _ in toks]
-    parts = [[norm(w) for w in re.split(r'[\s־]+', p) if norm(w)] for p in quote.split('&')]
+    parts = [[norm(w) for w in QUOTE_SPLIT.split(p) if norm(w)] for p in quote.split('&')]
     try: occ = max(1, int(occ))
     except ValueError: return None
     idx, pos = [], 0

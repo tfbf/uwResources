@@ -28,7 +28,9 @@ def _plain_usfm(s):
     s = s.replace('ʼ', '’')          # apostrophe rules (rules/apostrophes.toml) are not text changes
     s = re.sub(r'\|link-href="[^"]*"', '', s)   # link targets are not text
     s = re.sub(r'\\zid [^\\]*\\zid\*', '', s)
-    s = re.sub(r'\\\+?[a-z0-9]+\*?', ' ', s)
+    s = re.sub(r'(?m)^\\[a-z]+\d* ?', ' ', s)                  # paragraph markers start a new paragraph: a space
+    s = re.sub(r'\\\+?[a-z]+\d*\*', '', s)                      # closing character markers add nothing
+    s = re.sub(r'\\\+?[a-z]+\d* ?', '', s)                      # opening markers + their separator space
     return s
 
 def _norm_ws(s):
@@ -40,8 +42,11 @@ def _norm_ws(s):
 
 def _plain_md(md, titles):
     """independent Markdown -> plain text (must equal the USFM plain text of the note)"""
-    s = md.replace('\\n', ' ')
+    s = re.sub(r'(^|\\n)\s*[*+-]\s+', r'\1', md)                    # outline bullets (kept numbers stay, as in USFM)
+    s = s.replace('\\n', ' ')
     s = re.sub(r'\[\[(rc://[^\]]+)\]\]', lambda m: titles.rc(m.group(1)) or m.group(0), s)
+    s = re.sub(r'\[([^\[\]]+)\]\((https?://[^)]+)\)',
+               lambda m: m.group(2) if m.group(1).strip() == m.group(2) else f'{m.group(1)} ({m.group(2)})', s)
     s = re.sub(r'\[([^\[\]]+)\]\([^)]*\)', r'\1', s)
     s = s.replace('**', '')
     s = re.sub(r'\[([^\[\]]+)\]', r'“\1”', s)
@@ -69,6 +74,7 @@ def check_lines(book, usfm, known, max_cells=12, leftovers=None, extra_chars=())
                 if cols and max(cols) > max_cells: fail.append(f'Q5 {book} line {i}: {max(cols)} table cells (max {max_cells})')
         for bad in (leftovers if leftovers is not None else LEFTOVERS):
             if bad in line: fail.append(f'Q6 {book} line {i}: leftover {bad!r}')
+        if re.search(r'\\(?![+a-z])', line): fail.append(f'Q6 {book} line {i}: stray backslash')
         if unicodedata.normalize('NFC', line) != line: fail.append(f'Q7 {book} line {i}: not NFC')
         if re.search(r'(?<=[^\W\d_])’(?=[^\W\d_])', line):
             fail.append(f'Q7 {book} line {i}: U+2019 used as word-medial apostrophe (should be U+02BC)')
@@ -79,7 +85,13 @@ def check_lines(book, usfm, known, max_cells=12, leftovers=None, extra_chars=())
                 fail.append(f'Q7 {book} line {i}: unexpected character U+{cp:04X} {unicodedata.name(ch, "?")}'); break
     return fail
 
-def validate_book(book, usfm, notes, info, titles, known, vrs_chapters, max_cells=12):
+def is_vn(n):
+    """verse note (incl. Psalm-title 'front' notes), as opposed to an introduction"""
+    return isinstance(n.verse, int) or n.verse == 'front'
+
+def validate_book(book, usfm, notes, info, titles, known, vrs_chapters, max_cells=12, known_unresolved=frozenset()):
+    """known_unresolved: note IDs whose quote is known not to match the original text upstream
+    (rules/tn_upstream.toml, e.g. Ketiv/Qere); they are warnings, and listed IDs that DO resolve fail as stale"""
     fail, warn = [], []
     lines = usfm.split('\n')
 
@@ -108,6 +120,8 @@ def validate_book(book, usfm, notes, info, titles, known, vrs_chapters, max_cell
             close(); cur_id = None
             v = int(mv.group(1)); verses_seen[ch].append(v); continue
         if line.startswith(B + 'ipi ' + B + 'it Source:'):      # attribution line ends the book intro
+            close(); cur_id = None; continue
+        if line.startswith(B + 'm ' + B + 'bd ULT ') and '(title)' in line:   # Psalm title line ends the chapter intro
             close(); cur_id = None; continue
         mz = re.search(r'\\zid (\S+)\\zid\*', line)
         if mz:
@@ -139,7 +153,7 @@ def validate_book(book, usfm, notes, info, titles, known, vrs_chapters, max_cell
         if n.id not in found: continue
         fch, fv, pos, block = found[n.id]
         exp_ch = n.chapter
-        exp_v = 'intro' if n.verse == 'intro' else n.verse
+        exp_v = 'intro' if n.verse in ('intro', 'front') else n.verse      # Psalm-title notes sit before  1
         if n.chapter == 'front': exp_ch, exp_v = 'front', None
         if (fch, fv) != (exp_ch, exp_v):
             fail.append(f'Q4 {book} {n.id}: at {fch}:{fv}, TSV says {n.ref}')
@@ -149,7 +163,7 @@ def validate_book(book, usfm, notes, info, titles, known, vrs_chapters, max_cell
         last_pos[key] = pos
 
         # ---------- Q3 text fidelity ----------
-        if isinstance(n.verse, int):
+        if is_vn(n):
             body = [l for l in block.split('\n') if l.startswith(B + 'm') or l.startswith(B + 'tr ' + B + 'tc1 ' + B + 'bd Alternate')]
             u = _norm_ws(_plain_usfm('\n'.join(body)))
             see = titles.support(n.sref)
@@ -171,13 +185,17 @@ def validate_book(book, usfm, notes, info, titles, known, vrs_chapters, max_cell
 
         # ---------- Q8 ----------
         inf = info.get(n.id)
-        if isinstance(n.verse, int) and inf:
-            if not inf['ok']: fail.append(f'Q8 {book} {n.id} {n.ref}: quote not resolved: {"; ".join(inf["issues"])}')
+        if is_vn(n) and inf:
+            if not inf["ok"] and f"{book} {n.id}" in known_unresolved:
+                warn.append(f'Q8 {book} {n.id} {n.ref}: known upstream mismatch, quote shown in Hebrew/Greek')
+            elif inf["ok"] and f"{book} {n.id}" in known_unresolved:
+                fail.append(f'Q8 {book} {n.id}: listed in rules/tn_upstream.toml but now resolves (stale entry)')
+            elif not inf['ok']: fail.append(f'Q8 {book} {n.id} {n.ref}: quote not resolved: {"; ".join(inf["issues"])}')
             else:
                 for iss in inf['issues']: warn.append(f'Q8 {book} {n.id} {n.ref}: {iss}')
 
         # ---------- Q16 interlinear rows ----------
-        if isinstance(n.verse, int):
+        if is_vn(n):
             rows = [l for l in block.split('\n') if re.match(r'\\tr \\tc1 \\zlb (Greek|Hebrew ←|Translit\.|ULT|UST)\\zlb\*', l)]
             if inf and inf['ok'] and not inf.get('general'):
                 if len(rows) == 0 or len(rows) % 4:

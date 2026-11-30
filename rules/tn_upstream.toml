@@ -1,0 +1,24 @@
+# Known upstream problems in en_tn notes, handled deterministically and reported.
+# A note listed here is shown with its Hebrew/Greek quote as the heading (no interlinear) and reported as a warning.
+# Any OTHER unresolved quote fails the build, and a listed note that does resolve fails as a stale entry.
+# Diagnosed with tool/diagnose_unresolved.py (en_tn v92, UHB v3.0.0, ULT v92).
+
+[unresolved_quotes]
+# entries are "BOOK id": tN note IDs are unique only within a book
+ids = [
+  # Ketiv/Qere: the tN quote uses the Qere (read) form; UHB's text has the Ketiv (written) form
+  "1SA l2mw",   # 1SA 14:32  הַשָּׁלָ֔ל (UHB: שלל)
+  "1SA mdqe",   # 1SA 21:11  בְּרִבְבֹתָֽיו (UHB: ברבבתו)
+  "1SA qu2h",   # 1SA 21:11  same word
+  "1SA nt07",   # 1SA 21:11  same word
+  "2KI u390",   # 2KI 16:17-18  מוּסַ֨ךְ
+  "2SA pie2",   # 2SA 23:9  הַגִּבֹּרִ֜ים
+  "DEU ky11",   # DEU 22:16-17  הַֽנַּעֲרָ֖ה (UHB: הנער)
+  "EZR jr26",   # EZR 4:12  שַׁכְלִ֔ילוּ (Aramaic)
+  "PRO rity",   # PRO 23:24  וְיוֹלֵ֥ד … יִשְׂמַח (UHB: וישמח)
+  "PRO hfn9",   # PRO 8:35  מֹצְאַי: vowel points differ (Ketiv/Qere)
+  # alignment gaps: the quoted words are in UHB, but ULT v92 has no English aligned to them
+  "2KI lf6y",   # 2KI 16:17
+  "OBA jd47",   # OBA 1:11  שער⁠ו (Ketiv, unaligned)
+  "PSA uw65",   # PSA 39:title  "Jeduthun" (Ketiv form, unaligned)
+]

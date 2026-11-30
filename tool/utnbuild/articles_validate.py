@@ -20,7 +20,7 @@ def _plain_usfm(lines):
     s = s.replace('＼', '\\')                                     # A5, after markers are gone
     return _norm(s)
 
-def _plain_md(md, titles):
+def _plain_md(md, titles, link_text=None):
     s = unicodedata.normalize('NFC', md.replace('\r\n', '\n'))       # output is NFC (Q7); source may not be
     s = re.sub(r'<br\s*/?>', ' ', s)
     s = re.sub(r'\\\[\^(\d+)\\\]', r'[\1]', s)
@@ -28,7 +28,7 @@ def _plain_md(md, titles):
     s = re.sub(r'\[\[(rc://[^\]]+)\]\]', lambda m: titles(m.group(1)) or m.group(0), s)
     s = re.sub(r'!\[([^\]]*)\]\(([^)]*)\)', r'Image: \1 (\2)', s)
     s = re.sub(r'\[([^\[\]]+)\]\((https?://[^)]+)\)', r'\1 (\2)', s)
-    s = re.sub(r'\[([^\[\]]+)\]\([^)]+\)', r'\1', s)
+    s = re.sub(r'\[([^\[\]]+)\]\(([^)]+)\)', lambda m: link_text(m.group(1), m.group(2)) if link_text else m.group(1), s)
     s = re.sub(r'<([^<>\s]+@[^<>\s]+|https?://[^<>\s]+)>', r'\1', s)
     s = re.sub(r'</?(sup|u)>', '', s)
     s = re.sub(r'(?m)^\s*([*+-]|\d+\.)\s+', ' ', s)                  # list markers (before headings: "### 1. Overview")
@@ -47,8 +47,9 @@ def _norm(s):
     s = re.sub(r'([(\[“‘])\s+', r'\1', s)
     return s
 
-def validate(books, arts, registry, coll, known, project_of, rc_title):
-    """books: {book: usfm}; project_of: {'ta': 'en_uta', 'tw': 'en_utw'}; rc_title(link) -> title"""
+def validate(books, arts, registry, coll, known, project_of, rc_title, link_text_for=None):
+    """books: {book: usfm}; project_of: {'ta': 'en_uta', 'tw': 'en_utw'}; rc_title(link) -> title;
+    link_text_for(article) -> fn(text, target) giving the displayed link text (transform A9)"""
     fail, warn = [], []
     chapters = {}                                                   # book -> set(chapter)
     zids, blocks = {}, {}
@@ -98,7 +99,7 @@ def validate(books, arts, registry, coll, known, project_of, rc_title):
         if k not in blocks: continue
         body = [l for l in blocks[k] if not l.startswith('\\p \\v 1') and not re.match(
             r'\\p \\it (In order to understand this topic|Next we recommend you learn about)', l)]
-        u, s = _plain_usfm(body), _plain_md(a.body, rc_title)
+        u, s = _plain_usfm(body), _plain_md(a.body, rc_title, link_text_for(a) if link_text_for else None)
         if u != s:
             j = next((i for i in range(min(len(u), len(s))) if u[i] != s[i]), min(len(u), len(s)))
             fail.append(f'QA3 {k}: text differs at {j}: usfm …{u[max(0, j - 40):j + 40]!r} vs md …{s[max(0, j - 40):j + 40]!r}')

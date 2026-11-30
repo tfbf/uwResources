@@ -8,7 +8,10 @@ import re, unicodedata
 
 WORD_JOINER = '\u2060'
 # separators used to split/compare original-language words (keep ’ elision mark inside Greek words)
-_SEP = re.compile(r'[\s,.;:·;!?“”"()\[\]—–\-׃־׀\u2060]+')
+_SEP = re.compile(r'[\s,.;:·;!?“”"()\[\]—–\-׃־׀\u2060…]+')
+# separators between quote words: spaces, maqaf, and punctuation glued between two words in a tN quote
+# ("Θεοῦ.καθὼς" MRK 1:1-4, "βασίλισσα…" REV 18:7)
+QUOTE_SPLIT = re.compile(r'[\s־.…]+')
 
 def nfc(s):
     return unicodedata.normalize('NFC', s)
@@ -24,7 +27,8 @@ def display_orig(w):
 
 def split_verses(text):
     """{(chapter, verse): raw USFM of that verse}. Verse bridges are keyed on their first verse
-    and also recorded in .bridges."""
+    and also recorded in .bridges. Words between \\c and the first \\v (a Psalm title in \\d) are verse 0,
+    which is where tN puts its "c:front" notes."""
     out, bridges = {}, {}
     ch = vs = None
     for part in re.split(r'(\\c \d+|\\v \d+(?:-\d+)?)', text):
@@ -37,6 +41,9 @@ def split_verses(text):
             if mv.group(2): bridges[(ch, vs)] = int(mv.group(2))
         elif ch is not None and vs is not None:
             out[(ch, vs)] += part
+        elif ch is not None and '\\w ' in part:
+            title = part[part.index('\\d'):] if '\\d' in part else part   # drop a section heading (\ms1 Book Two)
+            out[(ch, 0)] = re.sub(r'\\va \d+\\va\*', '', title)       # title; UHB carries the Hebrew number in \va
     return out, bridges
 
 def header(text):
@@ -107,6 +114,7 @@ class Aligned:
 def _clean_between(s):
     s = _ZALN.sub('', s)
     s = re.sub(r'\\f .*?\\f\*|\\x .*?\\x\*', '', s, flags=re.S)
+    s = re.sub(r'\\ts\\\*', ' ', s)                           # chunk marker "\ts\*" between verses
     s = re.sub(r'\\[a-z0-9]+\*?', ' ', s)
     return re.sub(r'\s+', ' ', s)
 
@@ -117,7 +125,7 @@ def plain_verse(vtext):
     t = re.sub(r'\\f .*?\\f\*', '', t, flags=re.S)
     t = re.sub(r'\\x .*?\\x\*', '', t, flags=re.S)
     t = re.sub(r'\\ts\\\*', ' ', t)
-    t = re.sub(r'\\(?:p|m|pi\d?|q\d?|qs\*?|qa|b|s5|d|nb|li\d?|pc|mi|cls|sp)\b\*?', ' ', t)
+    t = re.sub(r'\\(?:pmo|pmc|pmr|pm|pi\d?|pc|p|mi|m|q\d?|qs\*?|qa|b|s5|d|nb|li\d?|cls|sp)(?![a-z0-9])\*?', ' ', t)
     t = re.sub(r'\\(?:add|nd|wj|qs|tl|bk|k|it|bd|em|sc)\*?', '', t)
     t = re.sub(r'\s+', ' ', t).strip()
     t = re.sub(r'\s+([,.;:!?’”)])', r'\1', t)

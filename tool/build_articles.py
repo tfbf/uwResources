@@ -89,7 +89,14 @@ def main(argv):
     books2, _ = articles.render_books(arts, registry, links, ccfg, coll, tag, lock_line, tocs, rules)
 
     project_of = {'ta': cfg['ta']['project'], 'tw': cfg['tw']['project']}
-    fail, warn = articles_validate.validate(books, arts, registry, coll, ctx.known, project_of, ctx.titles.rc)
+    def link_text_for(a):
+        conv = articles.Converter(links, a.coll, a.group, a.slug, [])
+        def f(text, target):
+            r = conv._resolve_target(target)
+            return articles.link_display(links, r, text) if r else text
+        return f
+    fail, warn = articles_validate.validate(books, arts, registry, coll, ctx.known, project_of, ctx.titles.rc,
+                                            link_text_for)
     upstream_issues = sorted(set(p for p in p3 if p.startswith('UPSTREAM ')))
     fail = fix_fail + p1 + p2 + [p for p in p3 if not p.startswith('UPSTREAM ')] + fail
     if books != books2: fail.append('Q10: two builds differ')

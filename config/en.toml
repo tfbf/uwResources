@@ -33,5 +33,5 @@ books       = { kt = "XXA", names = "XXB", other = "XXC" }
 book_titles = { XXA = "Key Terms", XXB = "Names", XXC = "Other Terms" }
 
 [build]
-books = ["TIT", "RUT"]          # pilot
+books = ["ALL"]                 # every book in the pinned en_tn release (v92: 61 books; 1CH 2CH ISA JER EZK unreleased)
 max_interlinear_columns = 7     # original-language words per table block (plus the label column)

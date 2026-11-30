@@ -7,7 +7,7 @@ Occurrence n: the n-th time the first part occurs in the verse(s); -1 = every oc
 and report it); parts after '&' are the next occurrence after the previous part."""
 import re
 from dataclasses import dataclass, field
-from .bible import Aligned, norm, display_orig
+from .bible import Aligned, norm, display_orig, QUOTE_SPLIT
 
 @dataclass
 class Cell:
@@ -26,7 +26,7 @@ class Resolved:
     general: bool = False       # passage note without a quote (Occurrence 0), e.g. ROM 3:1-9
 
 def _quote_parts(quote):
-    return [[norm(w) for w in re.split(r'[\s־]+', p) if norm(w)] for p in quote.split('&')]
+    return [[norm(w) for w in QUOTE_SPLIT.split(p) if norm(w)] for p in quote.split('&')]
 
 def _span(bridges, ch, v):
     for (c, s), e in bridges.items():

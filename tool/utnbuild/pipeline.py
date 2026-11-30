@@ -1,5 +1,5 @@
 """Build: read pinned sources -> render books -> validate -> write build/<lang>/<project>/ + reports/."""
-import hashlib, json, os, re
+import hashlib, json, os, re, tomllib
 from .bible import split_verses, header
 from .notes import read_tsv, Titles
 from .render import render_book
@@ -42,6 +42,10 @@ class Context:
         self.custom = open(os.path.join(root, 'paratext', 'custom.sty'), encoding='utf-8').read()
         self.known = known_markers(open(os.path.join(pt_root, 'usfm.sty'), encoding='utf-8-sig').read(), self.custom)
         self.rules = typography.load(root)
+        with open(os.path.join(root, 'rules', 'ta_upstream.toml'), 'rb') as f:
+            self.titles.set_upstream(tomllib.load(f))
+        tn_up = os.path.join(root, 'rules', 'tn_upstream.toml')
+        self.tn_upstream = tomllib.load(open(tn_up, 'rb')) if os.path.exists(tn_up) else {}
         reg_p = os.path.join(root, 'rules', 'article_chapters.tsv')
         if os.path.exists(reg_p) and 'ta' in cfg:                    # links into en_uta / en_utw
             from . import articles
@@ -77,18 +81,22 @@ def build(cfg, root, lang, books):
         usfm2, _ = render_book(book, notes, src, titles, cfg, vch, lock, ctx.rules)   # Q10 determinism
         typo = info.pop('_typography', [])
         all_typo += [(book,) + d for d in typo]
-        fail, warn = validate_book(book, usfm, notes, info, titles, known, vch)
+        known_unres = frozenset(ctx.tn_upstream.get('unresolved_quotes', {}).get('ids', []))
+        fail, warn = validate_book(book, usfm, notes, info, titles, known, vch, known_unresolved=known_unres)
+        for u in sorted(titles.upstream_used):
+            warn.append(f'UPSTREAM {book}: link to removed article {u} shown as plain text')
+        titles.upstream_used.clear()
         fail = [f'TSV {p}' for p in problems] + fail
         if usfm != usfm2: fail.append(f'Q10 {book}: two builds from the same input differ')
         # Q5 extra: ULT verse coverage equals the project versification
         ult_v = src['ult']
         for c, nv in enumerate(vch, 1):
-            have = sorted(v for (cc, v) in ult_v if cc == c)
+            have = sorted(v for (cc, v) in ult_v if cc == c and v > 0)   # verse 0 = Psalm title
             if have != list(range(1, nv + 1)): warn.append(f'Q5 {book} {c}: ULT verses {have[:3]}…{have[-3:]} vs eng.vrs 1..{nv}')
         fname = f'{paratext_file_num(book)}{book}{cfg["project"]["file_suffix"]}'
         open(os.path.join(out_dir, fname), 'wb').write(usfm.replace('\n', '\r\n').encode('utf-8'))
         resolved = sum(1 for i in info.values() if i.get('ok'))
-        verse_notes = sum(1 for n in notes if isinstance(n.verse, int))
+        verse_notes = sum(1 for n in notes if isinstance(n.verse, int) or n.verse == 'front')
         summary.append(dict(book=book, file=fname, notes=len(notes), verse_notes=verse_notes,
                             intros=len(notes) - verse_notes, quotes_resolved=resolved, failures=len(fail),
                             warnings=len(warn), sha256=hashlib.sha256(usfm.encode('utf-8')).hexdigest()))

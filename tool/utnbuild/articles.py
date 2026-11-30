@@ -17,6 +17,7 @@ Documented transforms (QA3 checks nothing else changes):
   A6 ![alt](url) -> \\pi1 \\it Image: alt\\it* (url)
   A7 headings -> \\s2/\\s3/\\s4 relative to the article's top heading level;  > / > > -> \\pi1 / \\pi2;  lists -> \\li1-3
      (numbered lists renumbered 1, 2, 3 …);  tables -> \\tr \\th… / \\tc…;  <br> -> new paragraph of the same kind
+  A9 link text that is only the target's file name ("abstractnouns") -> the article title ("Abstract Nouns")
   A8 added text: title (\\s1), "This page answers the question: …", "In order to understand this topic, it would be
      good to read: …" (config.yaml dependencies), "Next we recommend you learn about: …" (config.yaml recommended)
 """
@@ -167,7 +168,17 @@ class Links:
 
 # ----------------------------------------------------------------------------- Markdown -> USFM
 
-ESC = {'[': '\uE000', ']': '\uE001', '_': '\uE002', '*': '\uE003', '(': '\uE004', ')': '\uE005', '#': '\uE006', '|': '\uE007'}
+def link_display(links, target_key, text):
+    """A9: link text that is only the target's file name (e.g. 'abstractnouns', 'believe') is shown as the
+    article title ('Abstract Nouns', 'believe, belief, unbelief …'); hand-written link text is kept."""
+    slug = target_key[1].split('/')[-1]
+    norm = lambda x: re.sub(r'[\s_-]', '', x).lower()
+    bare = re.sub(r'^(figs|grammar|translate|writing|guidelines|bita)-', '', slug)   # "abstractnouns" for figs-abstractnouns
+    if norm(text) in (norm(slug), norm(bare)):
+        return links.title(*target_key) or text
+    return text
+
+ESC = {'[':'\uE000', ']': '\uE001', '_': '\uE002', '*': '\uE003', '(': '\uE004', ')': '\uE005', '#': '\uE006', '|': '\uE007'}
 UNESC = {v: k for k, v in ESC.items()}
 STAR = chr(0xE00F)            # placeholder for the '*' of generated USFM closing markers
 
@@ -211,6 +222,8 @@ class Converter:
         r = self._resolve_target(target)
         if not r:
             return None
+        if text is not None:
+            text = link_display(self.links, r, text)                                         # A9
         href = self.links.href(*r, self.coll)
         if self.links.canon(*r) != r:
             self.problems.append(f'UPSTREAM {self.coll} {self.group}/{self.slug}: link {target} corrected to {self.links.canon(*r)[1]}')

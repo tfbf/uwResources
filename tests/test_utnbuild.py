@@ -305,22 +305,26 @@ class Mutations(unittest.TestCase):
         self.assertCaught(self.usfm.replace(line + '\n', '', 1), 'Q16')
 
 class Unsupported(unittest.TestCase):
-    def test_psalm_title_notes_are_not_silently_dropped(self):
+    def test_psalm_title_notes_sit_before_verse_1_and_pass(self):        # tN "3:front" = the Psalm title
         notes, _, src, vch = book('PSA')
         sub = [n for n in notes if n.chapter == 3]
-        usfm, info = render_book('PSA', sub, src, CTX.titles, CFG, vch, CTX.lock)
+        usfm, info = render_book('PSA', sub, src, CTX.titles, CFG, vch, CTX.lock, CTX.rules)
+        info.pop('_typography', None)
         fails = validate_book('PSA', usfm, sub, info, CTX.titles, CTX.known, vch)[0]
         front_ids = [n.id for n in sub if n.verse == 'front']
         self.assertTrue(front_ids)
-        self.assertTrue(any(f.startswith('Q2') and front_ids[0] in f for f in fails), fails[:3])
+        self.assertFalse([f for f in fails if any(i in f for i in front_ids)], fails[:5])
+        ch3 = usfm[usfm.index('\\c 3\n'):]
+        self.assertLess(ch3.index(f'\\zid {front_ids[0]}\\zid*'), ch3.index('\\v 1 '))
+        self.assertTrue(info[front_ids[0]]['ok'])                           # resolved against the UHB title
 
-    def test_odd_reference_is_reported(self):
+    def test_verse_list_reference(self):                                    # "5:1,3,8,12" occurs in PSA
         import tempfile
         p = os.path.join(tempfile.mkdtemp(), 'tn_TST.tsv')
         open(p, 'w', encoding='utf-8').write('Reference\tID\tTags\tSupportReference\tQuote\tOccurrence\tNote\n'
                                              '1:1,3,5\tabcd\t\t\tx\t1\tnote\n')
         notes, problems = read_tsv(p, 'TST')
-        self.assertEqual(notes, []); self.assertTrue(problems and 'unsupported reference' in problems[0])
+        self.assertEqual(problems, []); self.assertEqual((notes[0].verse, notes[0].verses), (1, [1, 3, 5]))
 
 if __name__ == '__main__':
     unittest.main()

@@ -23,6 +23,12 @@ def main():
     elif a.cmd == 'build':
         from utnbuild.pipeline import build
         books = a.books.split(',') if a.books else cfg['build']['books']
+        if books == ['ALL']:
+            from utnbuild.pipeline import BOOKNUM
+            import glob, json
+            lock = json.load(open(os.path.join(sources, 'lock.json'), encoding='utf-8'))
+            tn = os.path.join(sources, lock['tn']['dir'])
+            books = sorted((os.path.basename(p)[3:6] for p in glob.glob(os.path.join(tn, 'tn_*.tsv'))), key=BOOKNUM.get)
         ok = build(cfg, ROOT, lang, books)
         sys.exit(0 if ok else 1)
     elif a.cmd == 'install':

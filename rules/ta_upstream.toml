@@ -10,7 +10,8 @@
 # articles that upstream links to but that do not exist: the link is shown as plain text
 ta = ["translate/translate-decimal"]   # en_ta v92: dependency of translate-bdistance, -bvolume; recommended by -bweight
 # en_tw v92: "See also" links to tW articles that were removed upstream (also absent from en_tw master)
-tw = ["kt/blood",
+tw = ["other/commandments",   # en_tn v92 links to it (PSA, REV, ROM, …); removed from en_tw
+      "kt/blood",
       "kt/boast",
       "kt/body",
       "kt/call",

@@ -20,6 +20,12 @@ python -I -X utf8 tool/build.py install    # copy a PASSED build into Paratext (
 python -I -X utf8 tool/build_fos.py        # Major/All Figures of Speech term lists -> build/en/termlists/
 ```
 
+**Whole Bible (en_tn v92, 61 books; 1CH, 2CH, ISA, JER and EZK are not released yet).**
+- Psalm titles (`3:front`) are verse 0: their ULT line and notes come after the chapter introduction, before `\v 1`.
+- A note on a list of verses (`5:1,3,8,12`) sits at the first verse and resolves across all of them.
+- **`rules/tn_upstream.toml`** lists the 13 notes whose quote does not match UHB (Ketiv/Qere, or no ULT alignment). They are entered as "BOOK id", because note IDs repeat across books. Any other unresolved quote fails the build, and a listed note that does resolve fails as stale.
+- In 2 Corinthians 13 the ULT has 13 verses and English versification has 14. The notes follow the ULT numbering, so 13:14 has no ULT line (reported as Q5).
+
 **tW in Paratext (`en_utw`, auxiliary of en_utn).** Build it with `python -I -X utf8 tool/build_tw.py`, then `tool/build_tw.py install`.
 - Books: XXA = Key Terms (190), XXB = Names (355), XXC = Other Terms (408).
 - Each book's contents list is alphabetical by letter.

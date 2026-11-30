@@ -29,7 +29,7 @@ class Note:
     verse_end: object = None
     verses: list = field(default_factory=list)
 
-REF = re.compile(r'(front|\d+):(intro|front|\d+)(?:-(\d+))?$')
+REF = re.compile(r'(front|\d+):(intro|front|\d+)(?:-(\d+)|((?:,\d+)+))?$')
 
 def read_tsv(path, book):
     with open(path, encoding='utf-8') as f:
@@ -49,12 +49,18 @@ def read_tsv(path, book):
             # e.g. "1:1,3,5" – unsupported reference shape; reported, not silently dropped
             problems.append(f'{book} line {i} {n.id}: unsupported reference {n.ref!r}'); continue
         n.chapter = 'front' if m.group(1) == 'front' else int(m.group(1))
-        if m.group(2) in ('intro', 'front'):
-            n.verse = m.group(2)
+        if m.group(2) == 'intro':
+            n.verse = 'intro'
+        elif m.group(2) == 'front':                 # Psalm title: verse 0 in the texts (see bible.split_verses)
+            n.verse, n.verses = 'front', [0]
         else:
             n.verse = int(m.group(2))
-            n.verse_end = int(m.group(3)) if m.group(3) else n.verse
-            n.verses = list(range(n.verse, n.verse_end + 1))
+            if m.group(4):                          # "5:1,3,8,12": a list of verses; placed at the first
+                n.verses = [n.verse] + [int(x) for x in m.group(4).strip(',').split(',')]
+                n.verse_end = n.verse
+            else:
+                n.verse_end = int(m.group(3)) if m.group(3) else n.verse
+                n.verses = list(range(n.verse, n.verse_end + 1))
         notes.append(n)
     return notes, problems
 
@@ -78,10 +84,21 @@ class Titles:
 
     def rc(self, link):
         m = re.fullmatch(r'rc://[^/]*/ta/man/([^/]+)/([^/\]]+)', link)
-        if m: return self.ta(m.group(2), m.group(1))
+        if m:
+            if ('ta', f'{m.group(1)}/{m.group(2)}') in getattr(self, 'upstream_missing', set()):
+                self.upstream_used.add(f'ta/{m.group(1)}/{m.group(2)}'); return m.group(2)
+            return self.ta(m.group(2), m.group(1))
         m = re.fullmatch(r'rc://[^/]*/tw/dict/bible/([^\]]+)', link)
-        if m: return self.tw(m.group(1))
+        if m:
+            if ('tw', m.group(1)) in getattr(self, 'upstream_missing', set()):     # removed upstream: plain slug
+                self.upstream_used.add(f'tw/{m.group(1)}'); return m.group(1).split('/')[-1]
+            return self.tw(m.group(1))
         self.missing.add(link); return None
+
+    def set_upstream(self, upstream):
+        """rules/ta_upstream.toml [missing]: articles linked upstream but removed; shown as plain text, reported"""
+        self.upstream_missing = {(c, k) for c, ks in upstream.get('missing', {}).items() for k in ks}
+        self.upstream_used = set()
 
     def support(self, sref):
         return self.rc(sref) if sref else None
@@ -116,6 +133,15 @@ def inline(s, titles, nested=False):
         j = titles.jmp(m.group(1), nested)
         return j if j else m.group(0)                                  # unresolved stays visible -> Q6/Q9 fail
     s = re.sub(r'\[\[(rc://[^\]]+)\]\]', rc, s)                       # T4
+    def rc_md(m):                                                      # T4b: [text](rc://*/ta|tw/…) keeps its own text
+        h = titles.href(m.group(2))
+        if titles.rc(m.group(2)) is None: return m.group(1)
+        p = '\\+' if nested else '\\'
+        return f'{p}jmp {m.group(1)}' + (f'|link-href="{h}"' if h else '') + f'{p}jmp*'
+    s = re.sub(r'\[([^\[\]]+)\]\((rc://[^/]*/(?:ta|tw)/[^)]+)\)', rc_md, s)
+    s = re.sub(r'\[([^\[\]]+)\]\(rc://[^)]*\)', r'\1', s)              # T3: other rc links (tN, OBS) -> their text
+    s = re.sub(r'\[([^\[\]]+)\]\((https?://[^)]+)\)',                 # T3b: web links -> "text (url)" / "url"
+               lambda m: m.group(2) if m.group(1).strip() == m.group(2) else f'{m.group(1)} ({m.group(2)})', s)
     s = re.sub(r'\[([^\[\]]+)\]\((?:\.\./)+[^)]*\.md\)', r'\1', s)    # T3
     s = re.sub(r'\*\*(.+?)\*\*', r'\\zbd \1\\zbd*', s)                # T1 (\zbd: bold, not checked as vernacular)
     s = re.sub(r'(?<!\[)\[([^\[\]]+)\](?!\()', r'“\1”', s)           # T2
@@ -136,8 +162,10 @@ def intro_blocks(md, titles):
         if h:
             flush(); blocks.append(('heading', len(h.group(1)), inline(h.group(2), titles)))
         elif li:
+            # outline level from indentation: "1. Opening" -> 1, "    * Greetings" -> 2 (max 3)
+            level = min(3, len(re.match(r'\s*', line.replace('\t', '    ')).group(0)) // 2 + 1)
             flush(); text = (li.group(1) + ' ' if li.group(1)[0].isdigit() else '') + li.group(2)
-            blocks.append(('item', 1, inline(text, titles)))
+            blocks.append(('item', level, inline(text, titles)))
         else:
             para.append(s)
     flush()
@@ -145,6 +173,7 @@ def intro_blocks(md, titles):
 
 def split_note(note_md):
     """(explanation paragraphs, alternate-translation text or None)   T6, T7"""
+    note_md = re.sub(r'^(\\n|\s)+|(\\n|\s)+$', '', note_md)          # stray leading/trailing \n (e.g. ACT 23:1)
     if note_md.count('Alternate translation:') == 1:
         expl, alt = note_md.split('Alternate translation:')
         return [p.strip() for p in expl.split('\\n') if p.strip()], alt.strip()
