@@ -9,6 +9,7 @@ ugnt = { repo = "unfoldingWord/el-x-koine_ugnt",   tag = "v0.34" }   # the versi
 uhb  = { repo = "unfoldingWord/hbo_uhb",           tag = "v3.0.0" }  # the version ULT/UST v92 are aligned to
 ta   = { repo = "unfoldingWord/en_ta",             tag = "v92" }
 tw   = { repo = "unfoldingWord/en_tw",             tag = "v92" }
+tq   = { repo = "unfoldingWord/en_tq",             tag = "v92" }
 
 [project]
 name        = "en_utn"
@@ -31,6 +32,24 @@ file_suffix = "en_utw.SFM"
 title       = "unfoldingWord® Translation Words"
 books       = { kt = "XXA", names = "XXB", other = "XXC" }
 book_titles = { XXA = "Key Terms", XXB = "Names", XXC = "Other Terms" }
+
+[tq]                            # translationQuestions -> Paratext auxiliary project
+project     = "en_utq"
+paratext    = "C:/My Paratext 9 Projects/en_utq"
+file_suffix = "en_utq.SFM"
+title       = "unfoldingWord® Translation Questions"
+
+[bibles.ult]                    # ULT without the alignment layer -> standard project
+project     = "en_ult"
+paratext    = "C:/My Paratext 9 Projects/en_ult"
+file_suffix = "en_ult.SFM"
+title       = "unfoldingWord® Literal Text"
+
+[bibles.ust]
+project     = "ust"             # the Paratext project's short name
+paratext    = "C:/My Paratext 9 Projects/ust"
+file_suffix = "ust.SFM"
+title       = "unfoldingWord® Simplified Text"
 
 [build]
 books = ["ALL"]                 # every book in the pinned en_tn release (v92: 61 books; 1CH 2CH ISA JER EZK unreleased)

@@ -13,6 +13,12 @@ import datetime, hashlib, json, os, re, shutil, subprocess, sys
 def _sha(p):
     with open(p, 'rb') as f: return hashlib.sha256(f.read()).hexdigest()
 
+def book_index(fn):
+    """BooksPresent position (1-based) of a Paratext book file: 01GEN..39MAL -> 1..39, 41MAT.. -> 40.., 94XXA -> 93;
+    A0FRT -> 100 (as Paratext itself recorded it in the ULB project)"""
+    if fn[:2] == 'A0': return 100
+    n = int(fn[:2]); return n if n < 41 else n - 1
+
 def paratext_running():
     out = subprocess.run(['tasklist'], capture_output=True, text=True).stdout.lower()
     return 'paratext' in out
@@ -93,17 +99,19 @@ def install_files(root, proj_dir, build_dir, state):
         target = os.path.join(proj_dir, fn)
         if os.path.exists(target) and record.get(fn) != _sha(target):
             print(f'REFUSED: {fn} in {proj} was changed after the last install (manual edits?).'); return False
-    new_sty = open(os.path.join(build_dir, 'custom.sty'), encoding='utf-8').read()
+    has_sty = os.path.exists(os.path.join(build_dir, 'custom.sty'))   # plain Bibles (en_ult, ust) have none
     cur_sty_p = os.path.join(proj_dir, 'custom.sty')
-    if os.path.exists(cur_sty_p):
+    if has_sty and os.path.exists(cur_sty_p):
+        new_sty = open(os.path.join(build_dir, 'custom.sty'), encoding='utf-8').read()
         have = set(re.findall(r'(?m)^\\Marker (\S+)', open(cur_sty_p, encoding='utf-8-sig').read()))
         if have - set(re.findall(r'(?m)^\\Marker (\S+)', new_sty)):
             print('REFUSED: new custom.sty would drop markers'); return False
+    sty = ['custom.sty'] if has_sty else []
     bak = os.path.join(root, 'backups', proj, datetime.datetime.now().strftime('%Y%m%d-%H%M%S'))
     os.makedirs(bak)
     for fn in list(state['files']) + ['custom.sty', 'Settings.xml']:
         if os.path.exists(os.path.join(proj_dir, fn)): shutil.copy2(os.path.join(proj_dir, fn), bak)
-    for fn in list(state['files']) + ['custom.sty']:
+    for fn in list(state['files']) + sty:
         shutil.copyfile(os.path.join(build_dir, fn), os.path.join(proj_dir, fn))
         record[fn] = _sha(os.path.join(proj_dir, fn))
     sp = os.path.join(proj_dir, 'Settings.xml')
@@ -111,11 +119,11 @@ def install_files(root, proj_dir, build_dir, state):
     m = re.search(r'<BooksPresent>([01]+)</BooksPresent>', s)
     bits = list(m.group(1)) if m else ['0'] * 123
     for fn in state['files']:
-        n = int(fn[:2]); bits[(n if n < 41 else n - 1) - 1] = '1'
+        bits[book_index(fn) - 1] = '1'
     bp = '<BooksPresent>' + ''.join(bits) + '</BooksPresent>'
     s = s.replace(m.group(0), bp) if m else s.replace('</ScriptureText>', '  ' + bp + '\r\n</ScriptureText>')
     open(sp, 'wb').write((b'\xef\xbb\xbf' if bom else b'') + s.encode('utf-8'))
     json.dump(record, open(record_p, 'w', encoding='utf-8'), indent=1)
-    print(f'Installed {", ".join(state["files"])} + custom.sty into {proj_dir}')
+    print(f'Installed {len(state["files"])} files{" + custom.sty" if has_sty else ""} into {proj_dir}')
     print(f'Backup: {bak}')
     return True

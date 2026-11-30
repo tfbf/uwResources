@@ -54,5 +54,13 @@
     "dir": "unfoldingWord_en_tw@v92",
     "archive_sha256": "54bbf431f98e04b59616934d5c77031f80a9796f062a8f403b0704a1a831f182",
     "manifest_version": "92"
+  },
+  "tq": {
+    "repo": "unfoldingWord/en_tq",
+    "tag": "v92",
+    "commit": "ee5d1b99ac4959416d42dd99484f000122f7c22c",
+    "dir": "unfoldingWord_en_tq@v92",
+    "archive_sha256": "f9459dd6ee78bbe0bb78c444004a53e0664a1099ca7a65da2564c92c62378fd3",
+    "manifest_version": "92"
   }
 }
