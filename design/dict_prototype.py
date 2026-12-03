@@ -226,11 +226,33 @@ def xxf_usfm():
         ('h en_ult Psalm title', 'prj:en_ult PSA 3:0'),
         ('i en_ult 2CO 13:14 (not in ULT)', 'prj:en_ult 2CO 13:14'),
         ('j en_ult front matter', 'prj:en_ult FRT 1:0'),
+        # USFM 3 anchors (link-id). Targets: XXF chapter 2 (this project) and en_uta XXE chapter 2 (another project)
+        ('k anchor, this project', '#utd-anchor-here'),
+        ('l anchor, this project named', 'prj:en_utq #utd-anchor-here'),
+        ('m anchor, other project (spec form)', 'prj:en_uta #utd-anchor-there'),
+        ('n anchor, other project, no space', 'prj:en_uta#utd-anchor-there'),
+        ('o anchor wrapping text, other project', 'prj:en_uta #utd-anchor-text'),
+        ('p anchor with book, other project', 'prj:en_uta XXE #utd-anchor-there'),
+        ('q dotted verse form (seen on support.bible)', 'prj:en_ult.TIT.1.5'),
     ]
     out = [f'{B}id XXF Link test for the dictionary prototype (temporary; remove with dict_prototype.py remove)',
            f'{B}usfm 3.0', f'{B}h Link test', f'{B}mt1 Link test', f'{B}c 1', f'{B}p']
     for n, (label, href) in enumerate(links, 1):
         out.append(f'{B}v {n} {label}: {B}jmp {href}|link-href="{href}"{B}jmp*')
+    out += [f'{B}c 2', f'{B}p'] + [f'{B}v {n} (filler, so a jump is visible)' for n in range(1, 30)]
+    out += [f'{B}s1 Anchor target here', f'{B}p', f'{B}v 30 {B}jmp |link-id="utd-anchor-here"{B}jmp*'
+            f'If link k or l worked, the view jumped to this verse (XXF 2:30).']
+    return '\n'.join(out) + '\n'
+
+def xxe_usfm():
+    """temporary target book in en_uta for the cross-project anchor tests (m-p)"""
+    B = chr(92)
+    out = [f'{B}id XXE Anchor targets for the dictionary prototype link test (temporary; remove with dict_prototype.py remove)',
+           f'{B}usfm 3.0', f'{B}h Anchor test', f'{B}mt1 Anchor test', f'{B}c 1', f'{B}p']
+    out += [f'{B}v {n} (filler, so a jump is visible)' for n in range(1, 30)]
+    out += [f'{B}c 2', f'{B}s1 Anchor targets', f'{B}p',
+            f'{B}v 1 {B}jmp |link-id="utd-anchor-there"{B}jmp*Empty anchor (links m, n, p) is at the start of en_uta XXE 2:1.',
+            f'{B}p', f'{B}v 2 {B}jmp this text is the anchor|link-id="utd-anchor-text"{B}jmp* (link o lands on XXE 2:2).']
     return '\n'.join(out) + '\n'
 
 def build():
@@ -258,6 +280,7 @@ def build():
         for fn in FILES_FROM_KTOT: shutil.copyfile(os.path.join(PT, 'KTOTxml', fn), os.path.join(d, fn))
         print(f'{proj}: {len(keys)} entries: {keys}')
     open(os.path.join(OUT, '99XXFen_utq.SFM'), 'w', encoding='utf-8', newline='\r\n').write(xxf_usfm())
+    open(os.path.join(OUT, '98XXEen_uta.SFM'), 'w', encoding='utf-8', newline='\r\n').write(xxe_usfm())
     print('XXF link-test book for en_utq ->', os.path.join(OUT, '99XXFen_utq.SFM'))
 
 def paratext_running():
@@ -285,6 +308,13 @@ def install():
     os.makedirs(bak); shutil.copy2(os.path.join(utq, 'Settings.xml'), bak)
     shutil.copyfile(os.path.join(OUT, fn), os.path.join(utq, fn)); set_bit(os.path.join(utq, 'Settings.xml'), 98, True)
     print('added XXF to en_utq (Settings backup:', bak + ')')
+    uta = os.path.join(PT, 'en_uta'); fe = '98XXEen_uta.SFM'
+    if os.path.exists(os.path.join(uta, fe)) and 'dict_prototype' not in open(os.path.join(uta, fe), encoding='utf-8').read():
+        print('REFUSED: en_uta already has an XXE book that is not the anchor test.'); return 1
+    bak2 = os.path.join(ROOT, 'backups', 'en_uta', datetime.datetime.now().strftime('%Y%m%d-%H%M%S') + '-xxe')
+    os.makedirs(bak2, exist_ok=True); shutil.copy2(os.path.join(uta, 'Settings.xml'), bak2)
+    shutil.copyfile(os.path.join(OUT, fe), os.path.join(uta, fe)); set_bit(os.path.join(uta, 'Settings.xml'), 97, True)
+    print('added XXE to en_uta (Settings backup:', bak2 + ')')
     return 0
 
 def remove():
@@ -298,6 +328,9 @@ def remove():
     utq = os.path.join(PT, 'en_utq'); fn = os.path.join(utq, '99XXFen_utq.SFM')
     if os.path.exists(fn) and 'dict_prototype' in open(fn, encoding='utf-8').read():
         os.remove(fn); set_bit(os.path.join(utq, 'Settings.xml'), 98, False); print('removed XXF from en_utq')
+    uta = os.path.join(PT, 'en_uta'); fe = os.path.join(uta, '98XXEen_uta.SFM')
+    if os.path.exists(fe) and 'dict_prototype' in open(fe, encoding='utf-8').read():
+        os.remove(fe); set_bit(os.path.join(uta, 'Settings.xml'), 97, False); print('removed XXE from en_uta')
     return 0
 
 if __name__ == '__main__':
