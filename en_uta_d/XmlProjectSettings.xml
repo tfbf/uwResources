@@ -1,0 +1,13 @@
+﻿<Settings>
+  <XmlDictionaryFullName>unfoldingWord® Translation Academy (dictionary)</XmlDictionaryFullName>
+  <XmlDictionaryEntryNodeName>entry</XmlDictionaryEntryNodeName>
+  <XmlDictionaryIndexFileName>index.xml</XmlDictionaryIndexFileName>
+  <XmlDictionaryKeyLanguage>English</XmlDictionaryKeyLanguage>
+  <XmlDictionaryName>Translation Academy</XmlDictionaryName>
+  <XmlDictionaryScriptureText>en_ult</XmlDictionaryScriptureText>
+  <XmlNavigationScheme>Dictionary</XmlNavigationScheme>
+  <XmlNavigationQuery>/entries/entry/@lemma</XmlNavigationQuery>
+  <XmlSchemaParents>entries</XmlSchemaParents>
+  <XmlSchemaFileName>utd.rng</XmlSchemaFileName>
+  <XmlSelectElementQuery>/entries/entry[@lemma='{0}']</XmlSelectElementQuery>
+</Settings>

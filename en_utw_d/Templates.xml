@@ -1,0 +1,16 @@
+﻿<TemplateList>
+  <DictionaryTemplate>
+    <entry lemma='{0}'>
+      <form></form>
+      <summary></summary>
+    </entry>
+  </DictionaryTemplate>
+  <ReferenceTemplate>
+    <container>
+      <refs>{$list}</refs>
+    </container>
+    <item>
+      <ref href='{$book}.{$chapter}.{$verse}'>{$book} {$chapter}:{$verse}</ref>
+    </item>
+  </ReferenceTemplate>
+</TemplateList>

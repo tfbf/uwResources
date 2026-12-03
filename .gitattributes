@@ -1,0 +1,3 @@
+# Exported project files are stored byte for byte (CRLF line endings as Paratext writes them)
+en_*/** -text
+en_*/README.md text eol=lf

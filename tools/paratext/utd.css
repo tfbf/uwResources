@@ -1,0 +1,20 @@
+/* Formatted view of the unfoldingWord XML dictionaries (en_uta_d, en_utw_d). Source of truth: tools/paratext/utd.css */
+entries, summary, p, item, example, see, h1, h2, h3, h4, form { font-family: "Charis SIL", "Segoe UI", sans-serif; }
+entry { display: block; margin-bottom: 1.5em; }
+form { display: block; font-size: 18pt; font-weight: bold; color: #1f3a93; border-bottom: 1px solid #c8cde0; margin-bottom: 0.4em; }
+form gloss { display: block; font-size: 10pt; font-weight: normal; font-style: italic; color: #666; }
+summary { display: block; font-size: 12pt; line-height: 1.45; }
+p { display: block; margin: 0.4em 0; }
+see { display: block; margin: 0.6em 0; font-size: 11pt; color: #444; }
+h1, h2, h3, h4 { display: block; font-weight: bold; color: #1f3a93; margin: 0.9em 0 0.3em; }
+h1 { font-size: 15pt; } h2 { font-size: 14pt; } h3 { font-size: 13pt; } h4 { font-size: 12pt; font-style: italic; }
+item { display: block; margin: 0.15em 0 0.15em 1.2em; text-indent: -0.9em; }
+item:before { content: "\2022  "; color: #1f3a93; }
+item[level="2"] { margin-left: 2.4em; } item[level="3"] { margin-left: 3.6em; }
+example { display: block; margin: 0.5em 0 0.5em 1.5em; padding: 0.2em 0.8em; border-left: 3px solid #9fb3e0; background: #f4f6fb; }
+example p[level="2"] { margin-left: 1.5em; } example p[level="3"] { margin-left: 3em; }
+strong { font-weight: bold; } em { font-style: italic; } u { text-decoration: underline; }
+ref { color: #0645ad; text-decoration: underline; cursor: pointer; }
+table { border-collapse: collapse; margin: 0.5em 0; display: table; } tr { display: table-row; }
+td, th { display: table-cell; border: 1px solid #999; padding: 0.15em 0.5em; } th { font-weight: bold; background: #eef1f8; }
+sup { vertical-align: super; font-size: 70%; }
