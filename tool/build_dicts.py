@@ -81,7 +81,16 @@ def main(argv):
     dcfg = cfg['dicts']
     out_of = {c: os.path.join(ROOT, 'build', 'en', dcfg[c]['project']) for c in ('ta', 'tw')}
     if argv[:1] == ['install']:
-        return 0 if all(install(dcfg[c], out_of[c]) for c in ('ta', 'tw')) else 1
+        for c in ('ta', 'tw'):
+            new = not os.path.exists(dcfg[c]['paratext'])
+            if not install(dcfg[c], out_of[c]): return 1
+            # Paratext sets up version control for a new project when it starts. Two new dictionaries at once
+            # failed with "Operating system seems to have locked a file" (Paratext 9.5), so create one per start.
+            if new and c == 'ta' and not os.path.exists(dcfg['tw']['paratext']):
+                print(f'{dcfg[c]["project"]} is new: open Paratext once (so it can set the project up), close it, '
+                      f'and run install again for {dcfg["tw"]["project"]}.')
+                return 0
+        return 0
 
     ctx = Context(cfg, ROOT)
     upstream, ta_arts, tw_arts, ta_probs, tw_probs, fix_fail = load_articles(ctx)
