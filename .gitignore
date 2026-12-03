@@ -1,14 +1,6 @@
-# downloaded releases: re-fetch with `tool/build.py fetch`; lock.json records exactly what was used
-sources/*
-!sources/lock.json
-
-# generated output, install records and safety copies (local to this machine)
-build/
-backups/
-reports/
-
-# Node dependencies for the cross-check (pinned in crosscheck/package.json / package-lock.json)
-crosscheck/node_modules/
-
-__pycache__/
-*.pyc
+# uwResources: TFBF's Paratext conversions of unfoldingWord® resources, one folder per project.
+# Upstream content is never committed: each project pins the releases it uses in its config and
+# downloads them with its fetch command (see utn/README.md). Local clones and archives stay out:
+en_obs/
+en_obs-twl/
+*.zip
