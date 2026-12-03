@@ -15,7 +15,6 @@ from utnbuild import articles, dictionary, typography
 from utnbuild.install import paratext_running, _sha
 from build_articles import load_articles
 
-MARK = 'utnbuild XML dictionary'
 MANAGED = ['XmlProjectSettings.xml', 'ViewSettings.xml', 'Templates.xml', 'DictionaryAddTemplate.xml', 'utd.css', 'index.xml']
 FIRST_ONLY = ['Settings.xml', 'BookNames.xml', 'CommentTags.xml', 'en.ldml']      # Paratext owns these after creation
 
@@ -54,7 +53,7 @@ def settings_xml(d):
             '  <LanguageIsoCode>en:::</LanguageIsoCode>\n  <Version>1.0</Version>\n  <TranslationInfo>XmlDictionary::</TranslationInfo>\n'
             '  <MinParatextVersion>9.2.0.0</MinParatextVersion>\n'
             f'  <FullName>{html.escape(d["full_name"])}</FullName>\n  <Encoding>65001</Encoding>\n  <Editable>F</Editable>\n'
-            f'  <Copyright>unfoldingWord® (CC BY-SA 4.0). {MARK}</Copyright>\n  <NormalizationForm>NFC</NormalizationForm>\n'
+            f'  <Copyright>{html.escape(d["copyright"], quote=False)}</Copyright>\n  <NormalizationForm>NFC</NormalizationForm>\n'
             f'  <Name>{d["project"]}</Name>\n  <Guid>{guid}</Guid>\n'
             f'  <Naming PrePart="" PostPart="{d["project"]}.SFM" BookNameForm="41MAT" />\n</ScriptureText>\n')
 
