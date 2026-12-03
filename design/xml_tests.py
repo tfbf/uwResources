@@ -51,42 +51,51 @@ char.bd, .bd { font-weight: bold; color: #1f3a93; }
 EDIT_EXTRA = "\n/* Edit view */\nbody { background: #fffdf3; }\n"
 
 def xrtest(d):
-    """Titus: each verse has its translation questions (bold) and answers (indented)."""
-    rows = list(csv.reader(open(os.path.join(ROOT, 'sources', LOCK['tq']['dir'], 'tq_TIT.tsv'), encoding='utf-8'),
-                           delimiter='\t', quoting=csv.QUOTE_NONE))[1:]
-    by = {}
-    for r in rows:
-        m = re.match(r'(\d+):(\d+)', r[0])
-        by.setdefault((int(m.group(1)), int(m.group(2))), []).append((r[5], r[6]))
-    vrs = {1: 16, 2: 15, 3: 15}
-    e = lambda s: html.escape(s, quote=False)
-    out = ['<?xml version="1.0" encoding="utf-8"?>', '<usx version="3.0">',
-           '<book code="TIT" style="id">XML project test (BCV) - Translation Questions</book>',
-           '<para style="h">Titus</para>', '<para style="mt1">Titus: Translation Questions (XML test)</para>']
-    for c, nv in vrs.items():
-        out.append(f'<chapter number="{c}" style="c" sid="TIT {c}"/>')
-        for v in range(1, nv + 1):
-            qs = by.get((c, v), [])
-            first = f'<verse number="{v}" style="v" sid="TIT {c}:{v}"/>'
-            if not qs:
-                out.append(f'<para style="m">{first}<verse eid="TIT {c}:{v}"/></para>')
-            for i, (q, a) in enumerate(qs):
-                out.append(f'<para style="p">{first if i == 0 else ""}<char style="bd">{e(q)}</char></para>')
-                out.append(f'<para style="q1">{e(a)}{f"<verse eid=\"TIT {c}:{v}\"/>" if i == len(qs) - 1 else ""}</para>')
-        out.append(f'<chapter eid="TIT {c}"/>')
-    out.append('</usx>')
-    xml = '\n'.join(out) + '\n'
-    from xml.dom import minidom; minidom.parseString(xml.encode('utf-8'))
-    w(d, '57TIT.xml', xml)
-    bits = ['0'] * 123; bits[55] = '1'                                          # TIT = book 56
-    w(d, 'Settings.xml', settings('xrtest', 'XML project test (BCV, Titus questions)', 'XmlResource')
+    """Every book of eng.vrs (Paratext 9.5 crashes in XmlScrTextUtility when the current book is missing):
+    translation questions (bold) and answers (indented) under each verse; books without tQ get empty verses."""
+    sys.path.insert(0, os.path.join(ROOT, 'tool'))
+    from utnbuild.pipeline import BOOKNUM, paratext_file_num, versification
+    bits = ['0'] * 123
+    for book in BOOKNUM:
+        bits[BOOKNUM[book] - 1] = '1'
+        vrs = dict(enumerate(versification(os.path.join(PT, 'eng.vrs'), book), 1))
+        tsv = os.path.join(ROOT, 'sources', LOCK['tq']['dir'], f'tq_{book}.tsv')
+        rows = list(csv.reader(open(tsv, encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE))[1:] if os.path.exists(tsv) else []
+        w(d, f'{paratext_file_num(book)}{book}.xml', usx_book(book, vrs, rows))
+    w(d, 'Settings.xml', settings('xrtest', 'XML project test (BCV, translation questions)', 'XmlResource')
       .replace('</ScriptureText>', '  <BooksPresent>' + ''.join(bits) + '</BooksPresent>' + chr(10) + '</ScriptureText>'))
-    w(d, 'XmlProjectSettings.xml', '\ufeff<Settings>\n  <XmlDictionaryFullName>XML project test (BCV, Titus questions)</XmlDictionaryFullName>\n'
+    w(d, 'XmlProjectSettings.xml', '﻿<Settings>\n  <XmlDictionaryFullName>XML project test (BCV, translation questions)</XmlDictionaryFullName>\n'
       '  <XmlNavigationScheme>BCV</XmlNavigationScheme>\n  <XmlBCVUsx>T</XmlBCVUsx>\n'
       '  <XmlBCVVerseNodeName>verse</XmlBCVVerseNodeName>\n  <XmlBCVVerseIdAttributeName>number</XmlBCVVerseIdAttributeName>\n'
       '</Settings>\n')
     w(d, 'ViewSettings.xml', views('xr.css', 'xr-edit.css'))
     w(d, 'xr.css', USX_CSS); w(d, 'xr-edit.css', USX_CSS + EDIT_EXTRA)
+
+def usx_book(book, vrs, rows):
+    by = {}
+    for r in rows:
+        m = re.match(r'(\d+):(\d+)', r[0])
+        if m: by.setdefault((int(m.group(1)), int(m.group(2))), []).append((r[5], r[6]))
+    e = lambda s: html.escape(s, quote=False)
+    out = ['<?xml version="1.0" encoding="utf-8"?>', '<usx version="3.0">',
+           f'<book code="{book}" style="id">XML project test (BCV) - Translation Questions</book>',
+           f'<para style="h">{book}</para>', f'<para style="mt1">{book}: Translation Questions (XML test)</para>']
+    for c, nv in vrs.items():
+        out.append(f'<chapter number="{c}" style="c" sid="{book} {c}"/>')
+        for v in range(1, nv + 1):
+            qs = by.get((c, v), [])
+            first = f'<verse number="{v}" style="v" sid="{book} {c}:{v}"/>'
+            end = f'<verse eid="{book} {c}:{v}"/>'
+            if not qs:
+                out.append(f'<para style="m">{first}{end}</para>')
+            for i, (q, a) in enumerate(qs):
+                out.append(f'<para style="p">{first if i == 0 else ""}<char style="bd">{e(q)}</char></para>')
+                out.append(f'<para style="q1">{e(a)}{end if i == len(qs) - 1 else ""}</para>')
+        out.append(f'<chapter eid="{book} {c}"/>')
+    out.append('</usx>')
+    xml = '\n'.join(out) + '\n'
+    from xml.dom import minidom; minidom.parseString(xml.encode('utf-8'))
+    return xml
 
 def utwdedit(d):
     src = os.path.join(ROOT, 'build', 'en', 'en_utw_d')
@@ -104,7 +113,7 @@ def w(d, fn, s):
     with open(os.path.join(d, fn), 'w', encoding='utf-8', newline='\r\n') as f: f.write(s)
 
 PROBES = {'xrtest': xrtest, 'utwdedit': utwdedit}
-DATA = {'xrtest': '57TIT.xml', 'utwdedit': 'utwdedit.xml'}
+DATA = {'xrtest': '57TIT.xml', 'utwdedit': 'utwdedit.xml'}           # diff looks at Titus
 
 def build():
     for name, fn in PROBES.items():
