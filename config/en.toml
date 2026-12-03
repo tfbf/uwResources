@@ -60,11 +60,15 @@ project     = "en_uta_d"
 paratext    = "C:/My Paratext 9 Projects/en_uta_d"
 full_name   = "unfoldingWord® Translation Academy (dictionary)"
 short_title = "Translation Academy"
-copyright   = "© unfoldingWord® (unfoldingWord.org). Licensed under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Converted for Paratext from unfoldingWord en_ta (git.door43.org/unfoldingWord)."
+copyright   = """© unfoldingWord® (unfoldingWord.org). Licensed under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Converted for Paratext from unfoldingWord en_ta (git.door43.org/unfoldingWord).
+
+Adapted for Paratext by TFBF volunteers"""
 
 [dicts.tw]
 project     = "en_utw_d"
 paratext    = "C:/My Paratext 9 Projects/en_utw_d"
 full_name   = "unfoldingWord® Translation Words (dictionary)"
 short_title = "Translation Words"
-copyright   = "© unfoldingWord® (unfoldingWord.org). Licensed under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Converted for Paratext from unfoldingWord en_tw (git.door43.org/unfoldingWord)."
+copyright   = """© unfoldingWord® (unfoldingWord.org). Licensed under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Converted for Paratext from unfoldingWord en_tw (git.door43.org/unfoldingWord).
+
+Adapted for Paratext by TFBF volunteers"""
