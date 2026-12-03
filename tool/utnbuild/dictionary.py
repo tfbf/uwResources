@@ -72,12 +72,19 @@ class DictLinks(articles.Links):
 
 class Verses:
     """which verses exist (ULT for plain links, UST for UST-labelled citations) and book names -> codes"""
-    def __init__(self, ult, ust, booknames):
+    def __init__(self, ult, ust, booknames, vrs=None):
         # ult: {book: set((c, v))}; ust: {book: (set((c, v)), {(c, first): last} bridges)}; booknames: {name: code}
+        # vrs: {book: set((c, v))} from English versification, for books the ULT does not have yet. A plain
+        # BOOK.C.V link scrolls whatever Bibles are in the scroll group, so it does not need the ULT to have the book.
         self.ult, self.ust, self.names = ult, ust, booknames
+        self.vrs = vrs or {}
         self.names_re = '|'.join(sorted(map(re.escape, booknames), key=len, reverse=True))
         self.cite = re.compile(r'(?<![\w])(' + self.names_re + r') (\d+):(\d+)([a-z]?)((?:[-–]\d+(?::\d+)?[a-z]?|,\s?\d+[a-z]?)*)'
                                r'(?: (ULT|UST|ESV|ASV|KJV|NIV|NASB|RSV|ULB|UDB|GNT))?(?![\w:])')
+
+    def scroll_verses(self, book):
+        return self.ult.get(book) or self.vrs.get(book, set())
+
     def target(self, book, c, v, version='ULT'):
         """href or None (book or verse not in the text)"""
         c, v = int(c), int(v)
@@ -87,8 +94,7 @@ class Verses:
             for (cc, first), last in bridges.items():                   # a verse inside a UST bridge -> the bridge
                 if cc == c and first <= v <= last: return f'prj:en_ust,{book}.{c}.{first}'
             return f'prj:en_ust,{book}.{c}.{v}' if (c, v) in vs else None
-        vs = self.ult.get(book)
-        return f'{book}.{c}.{v}' if vs and (c, v) in vs else None
+        return f'{book}.{c}.{v}' if (c, v) in self.scroll_verses(book) else None
 
 class DictConverter(articles.Converter):
     """articles.Converter plus verse links: rc://*/tn/help/<book>/<c>/<v> links and plain-text citations"""
@@ -262,7 +268,7 @@ def validate(xml_text, index_text, arts, keys, coll, keys_of_dict, verses, rc_ti
         m = re.fullmatch(r'(prj:en_ust,)?([A-Z0-9]{3})\.(\d+)\.(\d+)', h)
         if m:
             book, c, v = m.group(2), int(m.group(3)), int(m.group(4))
-            vs = verses.ust.get(book, (set(),))[0] if m.group(1) else verses.ult.get(book, set())
+            vs = verses.ust.get(book, (set(),))[0] if m.group(1) else verses.scroll_verses(book)
             if (c, v) not in vs: fail.append(f'QD2 {coll}: link to a verse that does not exist: {h}')
             continue
         if re.match(r'https?://', h): continue

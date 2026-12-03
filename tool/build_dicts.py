@@ -9,7 +9,7 @@ Checks QD1-QD5: see tool/utnbuild/dictionary.py."""
 import collections, datetime, glob, hashlib, html, json, os, re, shutil, sys, tomllib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tool'))
-from utnbuild.pipeline import Context, BOOKNUM, source_file
+from utnbuild.pipeline import Context, BOOKNUM, source_file, versification
 from utnbuild.bible import split_verses, header
 from utnbuild import articles, dictionary, typography
 from utnbuild.install import paratext_running, _sha
@@ -38,7 +38,15 @@ def verses_and_names(ctx):
     # names of books not (yet) in the ULT, so citations of them are recognised (and left as plain text)
     names.update({'Psalm': 'PSA', '1 Chronicles': '1CH', '2 Chronicles': '2CH', 'Isaiah': 'ISA',
                   'Jeremiah': 'JER', 'Ezekiel': 'EZK', 'Song of Solomon': 'SNG'})
-    return dictionary.Verses(ult, ust, names)
+    vrs_path = os.path.join(os.path.dirname(cfg_paratext_root(ctx)), 'eng.vrs')
+    vrs = {}
+    for book in BOOKNUM:
+        if book not in ult:
+            vrs[book] = {(c, v) for c, n in enumerate(versification(vrs_path, book), 1) for v in range(1, n + 1)}
+    return dictionary.Verses(ult, ust, names, vrs)
+
+def cfg_paratext_root(ctx):
+    return ctx.cfg['project']['paratext']
 
 def settings_xml(d):
     guid = hashlib.sha1(('utnbuild-dict:' + d['project']).encode()).hexdigest()

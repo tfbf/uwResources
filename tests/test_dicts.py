@@ -71,6 +71,14 @@ class Convert(unittest.TestCase):
         self.assertIn('See (Isaiah 64:8 ULT)', xml)                                           # unreleased: plain
         self.assertEqual((stats['obs'], stats['no_target'], stats['ust_links']), (1, 1, 1))
 
+    def test_unreleased_book_by_versification(self):
+        v = D.Verses({'ACT': {(6, 7)}, 'LUK': {(13, 32)}}, {}, {'Acts': 'ACT', 'Luke': 'LUK', 'Isaiah': 'ISA'},
+                     vrs={'ISA': {(64, 8)}})
+        xml, stats, _ = build_one('See (Isaiah 64:8 ULT) and (Isaiah 64:99).\n', verses=v)
+        self.assertIn('<ref href="ISA.64.8">Isaiah 64:8 ULT</ref>', xml)        # scrolls any Bible that has Isaiah
+        self.assertIn('(Isaiah 64:99)', xml)                                    # not in versification: plain
+        self.assertEqual(stats['no_target'], 1)
+
     def test_QD1_missing_entry(self):
         xml, _, check = build_one(BODY)
         self.assertTrue(any(f.startswith('QD1') for f in check('<entries></entries>')))
