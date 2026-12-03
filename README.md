@@ -2,9 +2,12 @@
 
 This repository holds unfoldingWord®'s translation helps converted into **Paratext projects** by The Free Bible Foundation (TFBF): the Notes, Academy, Words and Questions, the ULT and UST, and two searchable dictionaries. Translators can read them next to their own text in Paratext, with links that scroll and open the right verse or article.
 
-![The projects in Paratext at 1 Corinthians 13:4](docs/paratext-overview.png)
+![The projects in Paratext at 1 Corinthians 13:5](docs/paratext-overview.png)
 
-*1 Corinthians 13:4 in Paratext. Left: en_ult (top) and en_ust (bottom). Middle: en_utn with the note's Greek interlinear (top) and en_utq's questions (bottom). Right: the Translation Words dictionary at "love, beloved" (top) and the Translation Academy dictionary at "Abstract Nouns" (bottom).*
+*1 Corinthians 13:5 in Paratext.*
+- *Left: en_ult (top) and en_ust (bottom).*
+- *Middle: en_utn, with the note's ULT phrase and its Greek / transliteration / ULT / UST interlinear (top), and en_utq's questions and answers (bottom).*
+- *Right: the Translation Words dictionary at "love, beloved" (top) and the Translation Academy dictionary at "Abstract Nouns" (bottom).*
 
 - **Using the projects in Paratext:** see [For translators and teams](#for-translators-and-teams). You don't need anything from this repository.
 - **Building or updating them:** see [For maintainers](#for-maintainers).
