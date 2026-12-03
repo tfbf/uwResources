@@ -65,7 +65,7 @@ def xrtest(d):
     w(d, 'Settings.xml', settings('xrtest', 'XML project test (BCV, translation questions)', 'XmlResource')
       .replace('</ScriptureText>', '  <BooksPresent>' + ''.join(bits) + '</BooksPresent>' + chr(10) + '</ScriptureText>'))
     w(d, 'XmlProjectSettings.xml', '﻿<Settings>\n  <XmlDictionaryFullName>XML project test (BCV, translation questions)</XmlDictionaryFullName>\n'
-      '  <XmlNavigationScheme>BCV</XmlNavigationScheme>\n  <XmlBCVUsx>T</XmlBCVUsx>\n'
+      '  <XmlNavigationScheme>BCV</XmlNavigationScheme>\n  <XmlBCVIsUsx>T</XmlBCVIsUsx>\n'
       '  <XmlBCVVerseNodeName>verse</XmlBCVVerseNodeName>\n  <XmlBCVVerseIdAttributeName>number</XmlBCVVerseIdAttributeName>\n'
       '</Settings>\n')
     w(d, 'ViewSettings.xml', views('xr.css', 'xr-edit.css'))
