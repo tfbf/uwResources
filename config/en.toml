@@ -54,3 +54,15 @@ title       = "unfoldingWord® Simplified Text"
 [build]
 books = ["ALL"]                 # every book in the pinned en_tn release (v92: 61 books; 1CH 2CH ISA JER EZK unreleased)
 max_interlinear_columns = 7     # original-language words per table block (plus the label column)
+
+[dicts.ta]                      # translationAcademy as a Paratext XML dictionary (browse/search; en_utn links stay on en_uta)
+project     = "en_uta_d"
+paratext    = "C:/My Paratext 9 Projects/en_uta_d"
+full_name   = "unfoldingWord Translation Academy (dictionary)"
+short_title = "Translation Academy"
+
+[dicts.tw]
+project     = "en_utw_d"
+paratext    = "C:/My Paratext 9 Projects/en_utw_d"
+full_name   = "unfoldingWord Translation Words (dictionary)"
+short_title = "Translation Words"

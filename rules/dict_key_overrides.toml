@@ -1,0 +1,55 @@
+# Dictionary entry keys (en_uta_d / en_utw_d) for articles whose automatic key would clash.
+#
+# Automatic key:
+#   tA: the article title ("Metaphor")
+#   tW: the title term that matches the file name ("worship" for kt/worship "prostrate, bow down, worship"),
+#       otherwise the first term of the title ("Abraham" for "Abraham, Abram")
+# Keys are compared without regard to capitals. When two current articles would get the same key, every article
+# in that group is listed here with a qualifier, so no bare key ("bear") can be mistaken for one of them.
+#
+# A key is recorded in rules/dict_keys.tsv the first time it is used and never changes or gets reused after that
+# (links and users' bookmarks point at it). Editing a line here later does not rename an existing entry.
+# Keys must not contain a comma: Paratext links are written prj:<project>,<key>.
+
+[ta]
+"translate/figs-order"     = "Word Order (general)"
+"translate/figs-orderGrk"  = "Word Order (Greek)"
+"translate/figs-orderHeb"  = "Word Order (Hebrew)"
+"translate/translate-source-licensing" = "Copyrights and Licensing of Source Texts"   # title has commas
+"translate/figs-123person" = "First Second or Third Person"                # title has a comma
+
+[tw]
+"other/age"                                    = "age (years lived)"
+"other/age-timeperiod"                         = "age (time period)"
+"other/bear"                                   = "bear (produce or give birth)"
+"other/bear-carryburden"                       = "bear (carry a burden)"
+"other/bear-heldresponsiblefor"                = "bear (be held responsible)"
+"other/bear-witness_testify"                   = "bear witness"
+"other/bearanimal"                             = "bear (animal)"
+"other/beg"                                    = "beg (ask urgently)"
+"other/beg-formoney"                           = "beg (for money)"
+"kt/call-speakloudly"                          = "call (speak loudly)"
+"kt/call-toname"                               = "call (give a name)"
+"kt/call-tosummon"                             = "call (summon)"
+"other/court"                                  = "court (courtyard)"
+"other/court-legal"                            = "court (legal)"
+"other/dishonor"                               = "dishonor (disrespect)"
+"other/dishonor-object"                        = "dishonor (common use)"
+"other/generation-character"                   = "generation (shared character)"
+"other/generation-groupofdescendants"          = "generation (descendants)"
+"other/generation-lifetime"                    = "generation (lifetime)"
+"other/generation-peoplewholiveinsametimeperiod" = "generation (people of one time)"
+"other/hard"                                   = "hard (difficult)"
+"other/hard-unyielding"                        = "hard (unyielding)"
+"other/house"                                  = "house (building)"
+"other/house-descendants_nation"               = "house (descendants)"
+"kt/judge"                                     = "judge (decide)"
+"other/judgeposition"                          = "judge (official)"
+"other/know"                                   = "know (understand)"
+"other/know-relationship"                      = "know (relationship)"
+"other/labor"                                  = "labor (work)"
+"other/labor-birthing"                         = "labor (giving birth)"
+"other/profit"                                 = "profit (material)"
+"other/profit-spiritual"                       = "profit (spiritual)"
+"other/subject"                                = "subject (ruled by)"
+"other/subject-topic"                          = "subject (topic)"

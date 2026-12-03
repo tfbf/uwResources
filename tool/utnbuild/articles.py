@@ -355,8 +355,8 @@ class Converter:
 
 # ----------------------------------------------------------------------------- books
 
-def article_chapter(a, chapter, links, problems):
-    conv = Converter(links, a.coll, a.group, a.slug, problems)
+def article_chapter(a, chapter, links, problems, conv=None):
+    conv = conv or Converter(links, a.coll, a.group, a.slug, problems)        # dictionary.py passes its own
     out = [f'\\c {chapter}', f'\\s1 {conv.inline(a.title)} \\zid {a.coll}:{a.key}\\zid*']
     if a.coll == 'tw':                                   # A8: tW has no question line; show its category
         first = '\\it ' + {'kt': 'Key Term', 'names': 'Name', 'other': 'Other Term'}[a.group] + '\\it*'

@@ -1,0 +1,1196 @@
+collection	article	key	assigned_in	status
+ta	translate/figs-abstractnouns	Abstract Nouns	v92	active
+ta	checking/acceptable	Acceptable Style	v92	active
+ta	checking/church-leader-check	Accuracy Checking by Church Leaders	v92	active
+ta	translate/figs-activepassive	Active or Passive	v92	active
+ta	checking/good	Affirmation of Accuracy and Community Acceptance	v92	active
+ta	checking/alignment-tool	Alignment Checking	v92	active
+ta	translate/translate-alphabet2	Alphabet Development	v92	active
+ta	translate/translate-alphabet	Alphabet/Orthography	v92	active
+ta	translate/translate-alternativereadings	Alternative Readings	v92	active
+ta	translate/figs-apostrophe	Apostrophe	v92	active
+ta	checking/alphabet	Appropriate Alphabet	v92	active
+ta	translate/figs-aside	Aside	v92	active
+ta	translate/figs-explicit	Assumed Knowledge and Implicit Information	v92	active
+ta	checking/vol2-backtranslation	Back Translation	v92	active
+ta	translate/writing-background	Background Information	v92	active
+ta	translate/translate-bdistance	Biblical Distance	v92	active
+ta	translate/biblicalimageryta	Biblical Imagery	v92	active
+ta	translate/bita-animals	Biblical Imagery — Animals	v92	active
+ta	translate/bita-hq	Biblical Imagery — Body Parts and Human Qualities	v92	active
+ta	translate/bita-part2	Biblical Imagery — Common Metonymies	v92	active
+ta	translate/bita-part1	Biblical Imagery — Common Patterns	v92	active
+ta	translate/bita-part3	Biblical Imagery — Cultural Models	v92	active
+ta	translate/figs-exmetaphor	Biblical Imagery — Extended Metaphors	v92	active
+ta	translate/bita-farming	Biblical Imagery — Farming	v92	active
+ta	translate/bita-humanbehavior	Biblical Imagery — Human Behavior	v92	active
+ta	translate/bita-manmade	Biblical Imagery — Man-made Objects	v92	active
+ta	translate/bita-phenom	Biblical Imagery — Natural Phenomena	v92	active
+ta	translate/bita-plants	Biblical Imagery — Plants	v92	active
+ta	translate/translate-bmoney	Biblical Money	v92	active
+ta	translate/translate-bvolume	Biblical Volume	v92	active
+ta	translate/translate-bweight	Biblical Weight	v92	active
+ta	translate/translate-blessing	Blessings	v92	active
+ta	translate/translate-chapverse	Chapter and Verse Numbers	v92	active
+ta	checking/authority-process	Checking Authority and Process	v92	active
+ta	checking/accuracy-check	Checking the Translation for Accuracy	v92	active
+ta	checking/language-community-check	Checking the Translation for Clarity and Naturalness	v92	active
+ta	translate/translate-source-text	Choosing a Source Text	v92	active
+ta	process/platforms	Choosing a Translation Platform	v92	active
+ta	translate/choose-style	Choosing a Translation Style	v92	active
+ta	translate/choose-team	Choosing a Translation Team	v92	active
+ta	translate/translation-difficulty	Choosing What to Translate	v92	active
+ta	checking/clear	Clear Translation	v92	active
+ta	translate/grammar-collectivenouns	Collective Nouns	v92	active
+ta	checking/complete	Complete Translation	v92	active
+ta	checking/verses	Complete Versification	v92	active
+ta	translate/figs-cometaphor	Complex Metaphor	v92	active
+ta	translate/grammar-connect-time-background	Connect — Background Information	v92	active
+ta	translate/grammar-connect-condition-contrary	Connect — Contrary to Fact Conditions	v92	active
+ta	translate/grammar-connect-logic-contrast	Connect — Contrast Relationship	v92	active
+ta	translate/grammar-connect-exceptions	Connect — Exception Clauses	v92	active
+ta	translate/grammar-connect-condition-fact	Connect — Factual Conditions	v92	active
+ta	translate/grammar-connect-logic-goal	Connect — Goal (Purpose) Relationship	v92	active
+ta	translate/grammar-connect-condition-hypothetical	Connect — Hypothetical Conditions	v92	active
+ta	translate/grammar-connect-logic-result	Connect — Reason-and-Result Relationship	v92	active
+ta	translate/grammar-connect-time-sequential	Connect — Sequential Time Relationship	v92	active
+ta	translate/grammar-connect-time-simultaneous	Connect — Simultaneous Time Relationship	v92	active
+ta	translate/resources-connect	Connecting Statement and General Information in the Notes	v92	active
+ta	translate/grammar-connect-words-phrases	Connecting Words and Phrases	v92	active
+ta	checking/punctuation	Consistent Punctuation	v92	active
+ta	checking/spelling	Consistent Spelling	v92	active
+ta	translate/translate-transliterate	Copy or Borrow Words	v92	active
+ta	translate/translate-source-licensing	Copyrights and Licensing of Source Texts	v92	active
+ta	translate/guidelines-accurate	Create Accurate Translations	v92	active
+ta	translate/guidelines-authoritative	Create Authoritative Translations	v92	active
+ta	translate/guidelines-church-approved	Create Church-Approved Translations	v92	active
+ta	translate/guidelines-clear	Create Clear Translations	v92	active
+ta	translate/guidelines-collaborative	Create Collaborative Translations	v92	active
+ta	translate/guidelines-equal	Create Equal Translations	v92	active
+ta	translate/guidelines-faithful	Create Faithful Translations	v92	active
+ta	translate/guidelines-historical	Create Historical Translations	v92	active
+ta	translate/guidelines-natural	Create Natural Translations	v92	active
+ta	translate/guidelines-ongoing	Create Ongoing Translations	v92	active
+ta	translate/figs-crowd	Crowd	v92	active
+ta	translate/writing-decisions	Decisions for Writing Your Language	v92	active
+ta	translate/figs-quotations	Direct and Indirect Quotations	v92	active
+ta	translate/translate-discover	Discover the Meaning of the Text	v92	active
+ta	translate/figs-distinguish	Distinguishing Versus Informing or Reminding	v92	active
+ta	translate/figs-doublenegatives	Double Negatives	v92	active
+ta	translate/figs-doublet	Doublet	v92	active
+ta	translate/figs-ellipsis	Ellipsis	v92	active
+ta	translate/writing-endofstory	End of Story	v92	active
+ta	translate/figs-euphemism	Euphemism	v92	active
+ta	translate/figs-exclamations	Exclamations	v92	active
+ta	translate/figs-exclusive	Exclusive and Inclusive ‘We’	v92	active
+ta	translate/figs-intro	Figures of Speech	v92	active
+ta	translate/file-formats	File Formats	v92	active
+ta	intro/finding-answers	Finding Answers	v92	active
+ta	translate/first-draft	First Draft	v92	active
+ta	translate/figs-123person	First Second or Third Person	v92	active
+ta	translate/writing-foreground	Foreground Information	v92	active
+ta	translate/translate-fandm	Form and Meaning	v92	active
+ta	translate/figs-you	Forms of You	v92	active
+ta	translate/figs-youdual	Forms of ‘You’ — Dual/Plural	v92	active
+ta	translate/figs-youformal	Forms of ‘You’ — Formal or Informal	v92	active
+ta	translate/figs-yousingular	Forms of ‘You’ — Singular	v92	active
+ta	translate/translate-fraction	Fractions	v92	active
+ta	intro/gl-strategy	Gateway Languages Strategy	v92	active
+ta	translate/figs-genericnoun	Generic Noun Phrases	v92	active
+ta	translate/figs-go	Go and Come	v92	active
+ta	translate/figs-grammar	Grammar Topics	v92	active
+ta	checking/vol2-backtranslation-guidelines	Guidelines for Creating a Good Back Translation	v92	active
+ta	translate/translate-hebrewmonths	Hebrew Months	v92	active
+ta	translate/translate-help	Help with Translating	v92	active
+ta	translate/figs-hendiadys	Hendiadys	v92	active
+ta	translate/translate-aim	How to Aim Your Bible Translation	v92	active
+ta	checking/formatting	How to Check for Good Formatting	v92	active
+ta	process/share-content	How to Share Content	v92	active
+ta	translate/translate-names	How to Translate Names	v92	active
+ta	translate/translate-useultust	How to Use the ULT and UST when Translating the Bible	v92	active
+ta	translate/figs-hyperbole	Hyperbole	v92	active
+ta	translate/figs-hypo	Hypothetical Situations	v92	active
+ta	translate/figs-idiom	Idiom	v92	active
+ta	translate/figs-imperative	Imperatives — Other Uses	v92	active
+ta	translate/figs-infostructure	Information Structure	v92	active
+ta	translate/writing-newevent	Introduction of a New Event	v92	active
+ta	translate/writing-participants	Introduction of New and Old Participants	v92	active
+ta	process/intro-share	Introduction to Distribution	v92	active
+ta	process/intro-publishing	Introduction to Publishing	v92	active
+ta	checking/intro-check	Introduction to the Checking Manual	v92	active
+ta	process/process-manual	Introduction to the Process Manual	v92	active
+ta	translate/translate-manual	Introduction to the Translation Manual	v92	active
+ta	checking/intro-checking	Introduction to Translation Checking	v92	active
+ta	intro/ta-intro	Introduction to unfoldingWord® Translation Academy	v92	active
+ta	translate/figs-irony	Irony	v92	active
+ta	translate/translate-tense	Irregular Use of Tenses	v92	active
+ta	checking/vol2-backtranslation-kinds	Kinds of Back Translations	v92	active
+ta	checking/vol2-backtranslation-written	Kinds of Written Back Translations	v92	active
+ta	translate/translate-kinship	Kinship	v92	active
+ta	checking/community-evaluation	Language Community Evaluation Questions	v92	active
+ta	translate/translate-levels	Levels of Meaning	v92	active
+ta	translate/figs-litany	Litany	v92	active
+ta	translate/translate-literal	Literal Translations	v92	active
+ta	translate/figs-litotes	Litotes	v92	active
+ta	translate/translate-key-terms	Making a Key Terms Spreadsheet	v92	active
+ta	translate/figs-explicitinfo	Making Assumed Knowledge and Implicit Information Explicit	v92	active
+ta	translate/translate-dynamic	Meaning-Based Translations	v92	active
+ta	translate/figs-merism	Merism	v92	active
+ta	translate/figs-metaphor	Metaphor	v92	active
+ta	translate/figs-metonymy	Metonymy	v92	active
+ta	translate/translate-more	More about Translation	v92	active
+ta	checking/natural	Natural Translation	v92	active
+ta	translate/figs-nominaladj	Nominal Adjectives	v92	active
+ta	translate/resources-long	Notes for Long ULT Phrases	v92	active
+ta	translate/resources-clarify	Notes that Clarify the UST Translation	v92	active
+ta	translate/resources-eplain	Notes that Explain	v92	active
+ta	translate/resources-alterm	Notes that have Alternate Meanings	v92	active
+ta	translate/resources-fofs	Notes that Identify Figures of Speech	v92	active
+ta	translate/resources-iordquote	Notes that Identify Indirect and Direct Quotes	v92	active
+ta	translate/resources-alter	Notes with Alternate Translations	v92	active
+ta	translate/resources-def	Notes with Definitions	v92	active
+ta	translate/resources-links	Notes with Links	v92	active
+ta	translate/resources-porp	Notes with Probable or Possible Meanings	v92	active
+ta	translate/resources-synequi	Notes with Synonyms and Equivalent Phrases	v92	active
+ta	translate/translate-numbers	Numbers	v92	active
+ta	translate/writing-oathformula	Oath Formulas	v92	active
+ta	intro/open-license	Open License	v92	active
+ta	checking/peer-check	Oral Partner Check	v92	active
+ta	translate/figs-events	Order of Events	v92	active
+ta	translate/translate-ordinal	Ordinal Numbers	v92	active
+ta	translate/translate-manuscripts	Original Manuscripts	v92	active
+ta	checking/other-methods	Other Methods	v92	active
+ta	translate/figs-parables	Parables	v92	active
+ta	translate/figs-parallelism	Parallelism	v92	active
+ta	translate/figs-partsofspeech	Parts of Speech	v92	active
+ta	translate/figs-personification	Personification	v92	active
+ta	translate/writing-poetry	Poetry	v92	active
+ta	translate/writing-politeness	Politeness	v92	active
+ta	translate/figs-possession	Possession	v92	active
+ta	translate/figs-pastforfuture	Predictive Past	v92	active
+ta	translate/translate-problem	Problems with Literal Translations	v92	active
+ta	translate/figs-pronouns	Pronouns	v92	active
+ta	translate/writing-pronouns	Pronouns — When to Use Them	v92	active
+ta	translate/writing-proverbs	Proverbs	v92	active
+ta	checking/publishing	Publishing	v92	active
+ta	checking/level3-approval	Quality Checker Evaluation Form	v92	active
+ta	checking/level3-questions	Questions for Quality Checkers	v92	active
+ta	translate/writing-quotations	Quotations and Quote Margins	v92	active
+ta	translate/figs-quotemarks	Quote Markings	v92	active
+ta	translate/figs-quotesinquotes	Quotes within Quotes	v92	active
+ta	translate/translate-retell	Re-telling the Meaning	v92	active
+ta	translate/figs-reduplication	Reduplication	v92	active
+ta	translate/figs-rpronouns	Reflexive Pronouns	v92	active
+ta	translate/figs-rquestion	Rhetorical Question	v92	active
+ta	checking/headings	Section Headings	v92	active
+ta	checking/self-assessment	Self-Assessment Rubric	v92	active
+ta	translate/figs-sentences	Sentence Structure	v92	active
+ta	translate/figs-sentencetypes	Sentence Types	v92	active
+ta	process/setup-team	Setting Up A Translation Team	v92	active
+ta	process/setup-tc	Setting Up translationCore®	v92	active
+ta	process/setup-ts	Setting Up translationStudio	v92	active
+ta	translate/figs-simile	Simile	v92	active
+ta	translate/figs-simetaphor	Simple Metaphor	v92	active
+ta	translate/figs-youcrowd	Singular Pronouns that refer to Groups	v92	active
+ta	translate/guidelines-sonofgod	Son of God and God the Father	v92	active
+ta	translate/translate-source-version	Source Texts and Version Numbers	v92	active
+ta	intro/statement-of-faith	Statement of Faith	v92	active
+ta	translate/figs-declarative	Statements — Other Uses	v92	active
+ta	checking/vol2-steps	Steps for Quality Checkers	v92	active
+ta	translate/translate-bibleorg	Structure of the Bible	v92	active
+ta	translate/translate-symaction	Symbolic Action	v92	active
+ta	translate/writing-symlanguage	Symbolic Language	v92	active
+ta	translate/writing-apocalyptic	Symbolic Prophecy	v92	active
+ta	translate/figs-synecdoche	Synecdoche	v92	active
+ta	checking/team-oral-chunk-check	Team Oral Chunk Check	v92	active
+ta	translate/translate-terms	Terms to Know	v92	active
+ta	translate/translate-textvariants	Textual Variants	v92	active
+ta	checking/vol2-backtranslation-who	The Back Translator	v92	active
+ta	checking/goal-checking	The Goal of Checking	v92	active
+ta	translate/translate-form	The Importance of Form	v92	active
+ta	translate/translate-original	The Original and Source Languages	v92	active
+ta	checking/vol2-backtranslation-purpose	The Purpose of the Back Translation	v92	active
+ta	translate/guidelines-intro	The Qualities of a Good Translation	v92	active
+ta	translate/translate-process	The Translation Process	v92	active
+ta	intro/uw-intro	The unfoldingWord Project	v92	active
+ta	translate/figs-imperative3p	Third-Person Imperatives	v92	active
+ta	process/prechecking-training	Training Before Checking Begins	v92	active
+ta	process/pretranslation-training	Training Before Translation Begins	v92	active
+ta	translate/translate-tform	Translate for Meaning	v92	active
+ta	translate/translate-unknown	Translate Unknowns	v92	active
+ta	translate/guidelines-sonofgodprinciples	Translating Son and Father	v92	active
+ta	intro/translation-guidelines	Translation Guidelines	v92	active
+ta	process/translation-overview	Translation Overview	v92	active
+ta	checking/trans-note-check	translationNotes Check in tC	v92	active
+ta	checking/important-term-check	translationWords Check in tC	v92	active
+ta	translate/qualifications	Translator Qualifications	v92	active
+ta	checking/vol2-things-to-check	Types of Things to Check	v92	active
+ta	translate/translate-formatsignals	unfoldingWord® Literal Text (ULT) and unfoldingWord® Simplified Text (UST) Formatting Signals	v92	active
+ta	translate/translate-plural	Unusual Uses of the Plural	v92	active
+ta	translate/resources-types	Using the unfoldingWord® Translation Notes	v92	active
+ta	translate/resources-questions	Using unfoldingWord® Translation Questions	v92	active
+ta	translate/resources-words	Using unfoldingWord® Translation Words	v92	active
+ta	translate/figs-verbs	Verbs	v92	active
+ta	translate/translate-versebridge	Verse Bridges	v92	active
+ta	translate/translate-whatis	What is Translation	v92	active
+ta	translate/figs-gendernotations	When Masculine Words Include Women	v92	active
+ta	translate/figs-extrainfo	When to Keep Information Implicit	v92	active
+ta	intro/translate-why	Why We Translate the Bible	v92	active
+ta	translate/translate-wforw	Word for Word Substitution	v92	active
+ta	translate/figs-order	Word Order (general)	v92	active
+ta	translate/figs-orderGrk	Word Order (Greek)	v92	active
+ta	translate/figs-orderHeb	Word Order (Hebrew)	v92	active
+ta	translate/writing-intro	Writing Styles	v92	active
+tw	names/aaron	Aaron	v92	active
+tw	names/abel	Abel	v92	active
+tw	names/abiathar	Abiathar	v92	active
+tw	names/abijah	Abijah	v92	active
+tw	names/abimelech	Abimelech	v92	active
+tw	names/abner	Abner	v92	active
+tw	kt/abomination	abomination	v92	active
+tw	names/abraham	Abraham	v92	active
+tw	names/absalom	Absalom	v92	active
+tw	other/abyss	abyss	v92	active
+tw	other/acacia	acacia	v92	active
+tw	other/acknowledge	acknowledge	v92	active
+tw	names/adam	Adam	v92	active
+tw	other/admonish	admonish	v92	active
+tw	names/adonijah	Adonijah	v92	active
+tw	kt/adoption	adoption	v92	active
+tw	kt/adultery	adultery	v92	active
+tw	other/adversary	adversary	v92	active
+tw	other/afflict	afflict	v92	active
+tw	other/age-timeperiod	age (time period)	v92	active
+tw	other/age	age (years lived)	v92	active
+tw	names/ahab	Ahab	v92	active
+tw	names/ahasuerus	Ahasuerus	v92	active
+tw	names/ahaz	Ahaz	v92	active
+tw	names/ahaziah	Ahaziah	v92	active
+tw	names/ahijah	Ahijah	v92	active
+tw	names/ai	Ai	v92	active
+tw	other/alarm	alarm	v92	active
+tw	kt/almighty	Almighty	v92	active
+tw	other/alms	alms	v92	active
+tw	kt/altar	altar	v92	active
+tw	other/altarofincense	altar of incense	v92	active
+tw	names/amalekite	Amalekite	v92	active
+tw	names/amaziah	Amaziah	v92	active
+tw	kt/amen	amen	v92	active
+tw	names/ammon	Ammon	v92	active
+tw	names/amnon	Amnon	v92	active
+tw	names/amorite	Amorite	v92	active
+tw	names/amos	Amos	v92	active
+tw	names/amoz	Amoz	v92	active
+tw	names/anak	Anak	v92	active
+tw	names/andrew	Andrew	v92	active
+tw	kt/angel	angel	v92	active
+tw	other/anguish	anguish	v92	active
+tw	names/annas	Annas	v92	active
+tw	kt/anoint	anoint	v92	active
+tw	kt/antichrist	antichrist	v92	active
+tw	names/antioch	Antioch	v92	active
+tw	names/apollos	Apollos	v92	active
+tw	kt/apostle	apostle	v92	active
+tw	kt/appoint	appoint	v92	active
+tw	names/aquila	Aquila	v92	active
+tw	names/arabah	Arabah	v92	active
+tw	names/arabia	Arabia	v92	active
+tw	names/aram	Aram	v92	active
+tw	names/ararat	Ararat	v92	active
+tw	other/archer	archer	v92	active
+tw	kt/ark	ark	v92	active
+tw	kt/arkofthecovenant	ark of the covenant	v92	active
+tw	other/armor	armor	v92	active
+tw	other/arrogant	arrogant	v92	active
+tw	names/artaxerxes	Artaxerxes	v92	active
+tw	names/asa	Asa	v92	active
+tw	names/asaph	Asaph	v92	active
+tw	names/ashdod	Ashdod	v92	active
+tw	names/asher	Asher	v92	active
+tw	names/asherim	Asherah	v92	active
+tw	names/ashkelon	Ashkelon	v92	active
+tw	names/asia	Asia	v92	active
+tw	other/assembly	assembly	v92	active
+tw	other/assign	assign	v92	active
+tw	names/assyria	Assyria	v92	active
+tw	other/astrologers	astrologer	v92	active
+tw	names/athaliah	Athaliah	v92	active
+tw	kt/atonement	atonement	v92	active
+tw	kt/atonementlid	atonement lid	v92	active
+tw	kt/authority	authority	v92	active
+tw	other/avenge	avenge	v92	active
+tw	other/awe	awe	v92	active
+tw	other/ax	ax	v92	active
+tw	names/azariah	Azariah	v92	active
+tw	names/baal	Baal	v92	active
+tw	names/baasha	Baasha	v92	active
+tw	names/babel	Babel	v92	active
+tw	names/babylon	Babylon	v92	active
+tw	names/balaam	Balaam	v92	active
+tw	other/banquet	banquet	v92	active
+tw	kt/baptize	baptize	v92	active
+tw	names/barabbas	Barabbas	v92	active
+tw	other/barley	barley	v92	active
+tw	names/barnabas	Barnabas	v92	active
+tw	other/barren	barren	v92	active
+tw	names/bartholomew	Bartholomew	v92	active
+tw	names/baruch	Baruch	v92	active
+tw	names/bashan	Bashan	v92	active
+tw	names/bathsheba	Bathsheba	v92	active
+tw	other/bearanimal	bear (animal)	v92	active
+tw	other/bear-heldresponsiblefor	bear (be held responsible)	v92	active
+tw	other/bear-carryburden	bear (carry a burden)	v92	active
+tw	other/bear	bear (produce or give birth)	v92	active
+tw	other/bear-witness_testify	bear witness	v92	active
+tw	other/beast	beast	v92	active
+tw	names/beelzebul	Beelzebul	v92	active
+tw	names/beersheba	Beersheba	v92	active
+tw	other/beg	beg (ask urgently)	v92	active
+tw	other/beg-formoney	beg (for money)	v92	active
+tw	kt/beget	beget	v92	active
+tw	kt/believe	believe	v92	active
+tw	kt/beloved	beloved	v92	active
+tw	names/benaiah	Benaiah	v92	active
+tw	names/benjamin	Benjamin	v92	active
+tw	names/berea	Berea	v92	active
+tw	names/bethshemesh	Beth Shemesh	v92	active
+tw	names/bethany	Bethany	v92	active
+tw	names/bethel	Bethel	v92	active
+tw	names/bethlehem	Bethlehem	v92	active
+tw	names/bethuel	Bethuel	v92	active
+tw	other/betray	betray	v92	active
+tw	names/bilhah	Bilhah	v92	active
+tw	kt/birthright	birthright	v92	active
+tw	kt/blameless	blameless	v92	active
+tw	kt/blasphemy	blasphemy	v92	active
+tw	other/blemish	blemish	v92	active
+tw	kt/bless	bless	v92	active
+tw	other/bloodshed	bloodshed	v92	active
+tw	other/blotout	blot out	v92	active
+tw	names/boaz	Boaz	v92	active
+tw	kt/bond	bond	v92	active
+tw	other/bookoflife	Book of Life	v92	active
+tw	kt/bornagain	born again	v92	active
+tw	other/bow	bow	v92	active
+tw	other/bowweapon	bow and arrow	v92	active
+tw	other/bread	bread	v92	active
+tw	other/breastplate	breastplate	v92	active
+tw	other/bribe	bribe	v92	active
+tw	other/bride	bride	v92	active
+tw	other/bridegroom	bridegroom	v92	active
+tw	other/bronze	bronze	v92	active
+tw	other/burntoffering	burnt offering	v92	active
+tw	other/bury	bury	v92	active
+tw	names/caesar	Caesar	v92	active
+tw	names/caesarea	Caesarea	v92	active
+tw	names/caiaphas	Caiaphas	v92	active
+tw	names/cain	Cain	v92	active
+tw	names/caleb	Caleb	v92	active
+tw	kt/call-toname	call (give a name)	v92	active
+tw	kt/call-speakloudly	call (speak loudly)	v92	active
+tw	kt/call-tosummon	call (summon)	v92	active
+tw	other/camel	camel	v92	active
+tw	names/cana	Cana	v92	active
+tw	names/canaan	Canaan	v92	active
+tw	names/capernaum	Capernaum	v92	active
+tw	other/captive	captive	v92	active
+tw	names/carmel	Carmel	v92	active
+tw	other/castout	cast out	v92	active
+tw	other/cedar	cedar	v92	active
+tw	other/census	census	v92	active
+tw	kt/centurion	centurion	v92	active
+tw	other/chaff	chaff	v92	active
+tw	names/chaldeans	Chaldea	v92	active
+tw	other/chariot	chariot	v92	active
+tw	names/cherethites	Cherethites	v92	active
+tw	other/cherubim	cherub	v92	active
+tw	other/chief	chief	v92	active
+tw	kt/christ	Christ	v92	active
+tw	kt/christian	Christian	v92	active
+tw	kt/church	church	v92	active
+tw	names/cilicia	Cilicia	v92	active
+tw	kt/circumcise	circumcise	v92	active
+tw	other/citizen	citizen	v92	active
+tw	names/cityofdavid	city of David	v92	active
+tw	other/clan	clan	v92	active
+tw	names/colossae	Colossae	v92	active
+tw	other/commander	commander	v92	active
+tw	other/commit	commit	v92	active
+tw	other/companion	companion	v92	active
+tw	kt/compassion	compassion	v92	active
+tw	other/conceive	conceive	v92	active
+tw	other/concubine	concubine	v92	active
+tw	kt/condemn	condemn	v92	active
+tw	kt/confess	confess	v92	active
+tw	other/confirm	confirm	v92	active
+tw	kt/conscience	conscience	v92	active
+tw	kt/consecrate	consecrate	v92	active
+tw	other/consume	consume	v92	active
+tw	other/contempt	contempt	v92	active
+tw	names/corinth	Corinth	v92	active
+tw	names/cornelius	Cornelius	v92	active
+tw	kt/cornerstone	cornerstone	v92	active
+tw	other/corrupt	corrupt	v92	active
+tw	other/council	council	v92	active
+tw	other/counselor	counselor	v92	active
+tw	other/courage	courage	v92	active
+tw	other/court	court (courtyard)	v92	active
+tw	other/court-legal	court (legal)	v92	active
+tw	kt/covenant	covenant	v92	active
+tw	kt/covenantfaith	covenant faithfulness	v92	active
+tw	other/cow	cow	v92	active
+tw	other/creation	creation	v92	active
+tw	other/creature	creature	v92	active
+tw	names/crete	Crete	v92	active
+tw	kt/cross	cross	v92	active
+tw	other/crown	crown	v92	active
+tw	kt/crucify	crucify	v92	active
+tw	other/cry	cry	v92	active
+tw	other/cupbearer	cupbearer	v92	active
+tw	kt/curse	curse	v92	active
+tw	other/curtain	curtain	v92	active
+tw	names/cush	Cush	v92	active
+tw	other/cypress	cypress	v92	active
+tw	names/cyprus	Cyprus	v92	active
+tw	names/cyrene	Cyrene	v92	active
+tw	names/cyrus	Cyrus	v92	active
+tw	names/damascus	Damascus	v92	active
+tw	names/dan	Dan	v92	active
+tw	names/daniel	Daniel	v92	active
+tw	names/darius	Darius	v92	active
+tw	names/david	David	v92	active
+tw	other/biblicaltimeday	day	v92	active
+tw	kt/judgmentday	day of judgment	v92	active
+tw	kt/dayofthelord	day of the Lord	v92	active
+tw	kt/deacon	deacon	v92	active
+tw	other/deceive	deceive	v92	active
+tw	other/declare	declare	v92	active
+tw	other/decree	decree	v92	active
+tw	other/dedicate	dedicate	v92	active
+tw	other/deer	deer	v92	active
+tw	other/defile	defile	v92	active
+tw	other/delight	delight	v92	active
+tw	names/delilah	Delilah	v92	active
+tw	other/deliver-toharm	deliver	v92	active
+tw	other/deliverer	deliverer	v92	active
+tw	kt/demon	demon	v92	active
+tw	kt/demonpossessed	demon-possessed	v92	active
+tw	other/descendant	descendant	v92	active
+tw	other/desecrate	desecrate	v92	active
+tw	other/desert	desert	v92	active
+tw	other/desolate	desolate	v92	active
+tw	other/destroyer	destroy	v92	active
+tw	other/detestable	detestable	v92	active
+tw	other/devastated	devastate	v92	active
+tw	other/devour	devour	v92	active
+tw	other/discernment	discernment	v92	active
+tw	kt/disciple	disciple	v92	active
+tw	other/discourage	discourage	v92	active
+tw	other/dishonor-object	dishonor (common use)	v92	active
+tw	other/dishonor	dishonor (disrespect)	v92	active
+tw	other/disperse	disperse	v92	active
+tw	other/divination	divination	v92	active
+tw	kt/divine	divine	v92	active
+tw	other/doctrine	doctrine	v92	active
+tw	kt/dominion	dominion	v92	active
+tw	other/donkey	donkey	v92	active
+tw	other/doom	doom	v92	active
+tw	other/doorpost	doorpost	v92	active
+tw	other/dove	dove	v92	active
+tw	other/dream	dream	v92	active
+tw	other/drinkoffering	drink offering	v92	active
+tw	other/drunk	drunk	v92	active
+tw	other/dung	dung	v92	active
+tw	other/eagle	eagle	v92	active
+tw	other/earth	earth	v92	active
+tw	names/eden	Eden	v92	active
+tw	names/edom	Edom	v92	active
+tw	names/egypt	Egypt	v92	active
+tw	names/ekron	Ekron	v92	active
+tw	names/elam	Elam	v92	active
+tw	other/elder	elder	v92	active
+tw	names/eleazar	Eleazar	v92	active
+tw	kt/elect	elect	v92	active
+tw	names/eliakim	Eliakim	v92	active
+tw	names/elijah	Elijah	v92	active
+tw	names/elisha	Elisha	v92	active
+tw	names/elizabeth	Elizabeth	v92	active
+tw	names/engedi	En Gedi	v92	active
+tw	other/encourage	encourage	v92	active
+tw	other/endure	endure	v92	active
+tw	names/enoch	Enoch	v92	active
+tw	other/enslave	enslave	v92	active
+tw	other/envy	envy	v92	active
+tw	names/ephesus	Ephesus	v92	active
+tw	kt/ephod	ephod	v92	active
+tw	names/ephraim	Ephraim	v92	active
+tw	names/ephrathah	Ephrathah	v92	active
+tw	names/esau	Esau	v92	active
+tw	names/esther	Esther	v92	active
+tw	kt/eternity	eternity	v92	active
+tw	names/ethiopia	Ethiopia	v92	active
+tw	kt/eunuch	eunuch	v92	active
+tw	names/euphrates	Euphrates River	v92	active
+tw	kt/evangelism	evangelist	v92	active
+tw	names/eve	Eve	v92	active
+tw	kt/evil	evil	v92	active
+tw	kt/exalt	exalt	v92	active
+tw	kt/exhort	exhort	v92	active
+tw	other/exile	exile	v92	active
+tw	other/exult	exult	v92	active
+tw	names/ezekiel	Ezekiel	v92	active
+tw	names/ezra	Ezra	v92	active
+tw	kt/faith	faith	v92	active
+tw	kt/faithful	faithful	v92	active
+tw	kt/faithless	faithless	v92	active
+tw	kt/falsegod	false god	v92	active
+tw	other/falseprophet	false prophet	v92	active
+tw	other/falsewitness	false witness	v92	active
+tw	other/family	family	v92	active
+tw	other/famine	famine	v92	active
+tw	other/fast	fast	v92	active
+tw	kt/favor	favor	v92	active
+tw	kt/fear	fear	v92	active
+tw	other/feast	feast	v92	active
+tw	kt/fellowship	fellowship	v92	active
+tw	other/fellowshipoffering	fellowship offering	v92	active
+tw	other/festival	festival	v92	active
+tw	other/fig	fig	v92	active
+tw	other/fir	fir	v92	active
+tw	other/firstborn	firstborn	v92	active
+tw	other/firstfruit	firstfruit	v92	active
+tw	other/fisherman	fisherman	v92	active
+tw	other/flock	flock	v92	active
+tw	other/flood	flood	v92	active
+tw	other/flute	flute	v92	active
+tw	kt/foolish	foolish	v92	active
+tw	other/footstool	footstool	v92	active
+tw	other/foreigner	foreigner	v92	active
+tw	other/foreordain	foreknew	v92	active
+tw	kt/forgive	forgive	v92	active
+tw	other/fornication	fornication	v92	active
+tw	other/forsaken	forsaken	v92	active
+tw	other/foundation	foundation	v92	active
+tw	other/fountain	fountain	v92	active
+tw	other/frankincense	frankincense	v92	active
+tw	other/free	free	v92	active
+tw	other/freewilloffering	freewill offering	v92	active
+tw	other/fruit	fruit	v92	active
+tw	kt/fulfill	fulfill	v92	active
+tw	other/furnace	furnace	v92	active
+tw	names/gabriel	Gabriel	v92	active
+tw	names/gad	Gad	v92	active
+tw	names/galatia	Galatia	v92	active
+tw	names/galilee	Galilee	v92	active
+tw	other/gate	gate	v92	active
+tw	names/gath	Gath	v92	active
+tw	names/gaza	Gaza	v92	active
+tw	other/generation-groupofdescendants	generation (descendants)	v92	active
+tw	other/generation-lifetime	generation (lifetime)	v92	active
+tw	other/generation-peoplewholiveinsametimeperiod	generation (people of one time)	v92	active
+tw	other/generation-character	generation (shared character)	v92	active
+tw	kt/gentile	Gentile	v92	active
+tw	names/gerar	Gerar	v92	active
+tw	names/geshur	Geshur	v92	active
+tw	names/gethsemane	Gethsemane	v92	active
+tw	other/giant	giant	v92	active
+tw	names/gibeah	Gibeah	v92	active
+tw	names/gibeon	Gibeon	v92	active
+tw	names/gideon	Gideon	v92	active
+tw	names/gilead	Gilead	v92	active
+tw	names/gilgal	Gilgal	v92	active
+tw	other/gird	gird	v92	active
+tw	names/girgashites	Girgashites	v92	active
+tw	other/glean	glean	v92	active
+tw	kt/glory	glory	v92	active
+tw	other/goat	goat	v92	active
+tw	kt/god	God	v92	active
+tw	kt/godthefather	God the Father	v92	active
+tw	kt/godly	godly	v92	active
+tw	other/gold	gold	v92	active
+tw	names/golgotha	Golgotha	v92	active
+tw	names/goliath	Goliath	v92	active
+tw	names/gomorrah	Gomorrah	v92	active
+tw	kt/good	good	v92	active
+tw	kt/goodnews	good news	v92	active
+tw	names/goshen	Goshen	v92	active
+tw	other/gossip	gossip	v92	active
+tw	other/governor	governor	v92	active
+tw	kt/grace	grace	v92	active
+tw	other/grain	grain	v92	active
+tw	other/grainoffering	grain offering	v92	active
+tw	other/grape	grape	v92	active
+tw	names/greece	Greece	v92	active
+tw	names/greek	Greek	v92	active
+tw	kt/guilt	guilt	v92	active
+tw	other/guiltoffering	guilt offering	v92	active
+tw	names/habakkuk	Habakkuk	v92	active
+tw	kt/hades	Hades	v92	active
+tw	names/hagar	Hagar	v92	active
+tw	names/haggai	Haggai	v92	active
+tw	other/hail	hail	v92	active
+tw	names/ham	Ham	v92	active
+tw	names/hamath	Hamath	v92	active
+tw	names/hamor	Hamor	v92	active
+tw	names/hananiah	Hananiah	v92	active
+tw	other/hang	hang	v92	active
+tw	names/hannah	Hannah	v92	active
+tw	names/haran	Haran	v92	active
+tw	other/hard	hard (difficult)	v92	active
+tw	other/hard-unyielding	hard (unyielding)	v92	active
+tw	other/harp	harp	v92	active
+tw	other/harvest	harvest	v92	active
+tw	other/haughty	haughty	v92	active
+tw	kt/heaven	heaven	v92	active
+tw	kt/hebrew	Hebrew	v92	active
+tw	names/hebron	Hebron	v92	active
+tw	other/heir	heir	v92	active
+tw	kt/hell	hell	v92	active
+tw	names/herodantipas	Herod Antipas	v92	active
+tw	names/herodthegreat	Herod the Great	v92	active
+tw	names/herodias	Herodias	v92	active
+tw	names/heshbon	Heshbon	v92	active
+tw	names/hezekiah	Hezekiah	v92	active
+tw	other/highplaces	high place	v92	active
+tw	kt/highpriest	high priest	v92	active
+tw	names/hilkiah	Hilkiah	v92	active
+tw	names/hittite	Hittite	v92	active
+tw	names/hivite	Hivite	v92	active
+tw	kt/holy	holy	v92	active
+tw	other/holycity	holy city	v92	active
+tw	kt/holyone	Holy One	v92	active
+tw	kt/holyplace	holy place	v92	active
+tw	kt/holyspirit	Holy Spirit	v92	active
+tw	other/honey	honey	v92	active
+tw	kt/honor	honor	v92	active
+tw	kt/hope	hope	v92	active
+tw	other/horn	horn	v92	active
+tw	other/horror	horror	v92	active
+tw	other/horse	horse	v92	active
+tw	other/horsemen	horseman	v92	active
+tw	names/hosea	Hosea	v92	active
+tw	names/hoshea	Hoshea	v92	active
+tw	other/biblicaltimehour	hour	v92	active
+tw	other/house	house (building)	v92	active
+tw	other/house-descendants_nation	house (descendants)	v92	active
+tw	names/houseofdavid	house of David	v92	active
+tw	kt/houseofgod	house of God	v92	active
+tw	other/household	household	v92	active
+tw	kt/humble	humble	v92	active
+tw	kt/hypocrite	hypocrite	v92	active
+tw	kt/iamyahweh	I am Yahweh	v92	active
+tw	names/iconium	Iconium	v92	active
+tw	other/image	image	v92	active
+tw	kt/imageofgod	image of God	v92	active
+tw	kt/inchrist	in Christ	v92	active
+tw	other/incense	incense	v92	active
+tw	kt/inherit	inherit	v92	active
+tw	kt/iniquity	iniquity	v92	active
+tw	kt/innocent	innocent	v92	active
+tw	other/inquire	inquire	v92	active
+tw	other/instruct	instruct	v92	active
+tw	other/integrity	integrity	v92	active
+tw	kt/intercede	intercede	v92	active
+tw	other/interpret	interpret	v92	active
+tw	other/iron	iron	v92	active
+tw	names/isaac	Isaac	v92	active
+tw	names/isaiah	Isaiah	v92	active
+tw	names/ishmael	Ishmael	v92	active
+tw	kt/israel	Israel	v92	active
+tw	names/issachar	Issachar	v92	active
+tw	names/jacob	Jacob	v92	active
+tw	names/jamesbrotherofjesus	James (brother of Jesus)	v92	active
+tw	names/jamessonofalphaeus	James (son of Alphaeus)	v92	active
+tw	names/jamessonofzebedee	James (son of Zebedee)	v92	active
+tw	names/japheth	Japheth	v92	active
+tw	kt/jealous	jealous	v92	active
+tw	names/jebusites	Jebus	v92	active
+tw	names/jehoiachin	Jehoiachin	v92	active
+tw	names/jehoiada	Jehoiada	v92	active
+tw	names/jehoiakim	Jehoiakim	v92	active
+tw	names/jehoram	Jehoram	v92	active
+tw	names/jehoshaphat	Jehoshaphat	v92	active
+tw	names/jehu	Jehu	v92	active
+tw	names/jephthah	Jephthah	v92	active
+tw	names/jeremiah	Jeremiah	v92	active
+tw	names/jericho	Jericho	v92	active
+tw	names/jeroboam	Jeroboam	v92	active
+tw	names/jerusalem	Jerusalem	v92	active
+tw	names/jesse	Jesse	v92	active
+tw	kt/jesus	Jesus	v92	active
+tw	names/jethro	Jethro	v92	active
+tw	kt/jew	Jew	v92	active
+tw	other/jewishleaders	Jewish authorities	v92	active
+tw	names/jezebel	Jezebel	v92	active
+tw	names/jezreel	Jezreel	v92	active
+tw	names/joab	Joab	v92	active
+tw	names/joash	Joash	v92	active
+tw	names/job	Job	v92	active
+tw	names/joel	Joel	v92	active
+tw	names/johntheapostle	John (the apostle)	v92	active
+tw	names/johnthebaptist	John (the Baptist)	v92	active
+tw	names/johnmark	John Mark	v92	active
+tw	names/jonah	Jonah	v92	active
+tw	names/jonathan	Jonathan	v92	active
+tw	names/joppa	Joppa	v92	active
+tw	names/joram	Joram	v92	active
+tw	names/jordanriver	Jordan River	v92	active
+tw	names/josephnt	Joseph (NT)	v92	active
+tw	names/josephot	Joseph (OT)	v92	active
+tw	names/joshua	Joshua	v92	active
+tw	names/josiah	Josiah	v92	active
+tw	names/jotham	Jotham	v92	active
+tw	other/joy	joy	v92	active
+tw	names/judah	Judah	v92	active
+tw	other/judaism	Judaism	v92	active
+tw	names/judasiscariot	Judas Iscariot	v92	active
+tw	names/judassonofjames	Judas son of James	v92	active
+tw	names/judea	Judea	v92	active
+tw	kt/judge	judge (decide)	v92	active
+tw	other/judgeposition	judge (official)	v92	active
+tw	kt/justice	justice	v92	active
+tw	names/kadesh	Kadesh	v92	active
+tw	names/kedar	Kedar	v92	active
+tw	names/kedesh	Kedesh	v92	active
+tw	names/kidronvalley	Kidron Valley	v92	active
+tw	other/kin	kin	v92	active
+tw	other/king	king	v92	active
+tw	kt/kingofthejews	King of the Jews	v92	active
+tw	other/kingdom	kingdom	v92	active
+tw	kt/kingdomofgod	kingdom of God	v92	active
+tw	names/kingdomofisrael	kingdom of Israel	v92	active
+tw	names/kingdomofjudah	kingdom of Judah	v92	active
+tw	other/kiss	kiss	v92	active
+tw	other/know-relationship	know (relationship)	v92	active
+tw	other/know	know (understand)	v92	active
+tw	names/korah	Korah	v92	active
+tw	names/laban	Laban	v92	active
+tw	other/labor-birthing	labor (giving birth)	v92	active
+tw	other/labor	labor (work)	v92	active
+tw	kt/lamb	lamb	v92	active
+tw	names/lamech	Lamech	v92	active
+tw	kt/lament	lament	v92	active
+tw	other/lamp	lamp	v92	active
+tw	other/lampstand	lampstand	v92	active
+tw	kt/lastday	last day	v92	active
+tw	other/law	law	v92	active
+tw	kt/lawofmoses	law of Moses	v92	active
+tw	other/lawful	lawful	v92	active
+tw	names/lazarus	Lazarus	v92	active
+tw	names/leah	Leah	v92	active
+tw	names/lebanon	Lebanon	v92	active
+tw	other/leopard	leopard	v92	active
+tw	other/leprosy	leprosy	v92	active
+tw	names/leviathan	Leviathan	v92	active
+tw	names/levite	Levite	v92	active
+tw	other/likeness	likeness	v92	active
+tw	other/lion	lion	v92	active
+tw	other/livestock	livestock	v92	active
+tw	other/locust	locust	v92	active
+tw	other/loins	loins	v92	active
+tw	kt/lord	lord	v92	active
+tw	kt/lordyahweh	Lord Yahweh	v92	active
+tw	kt/lordssupper	Lord’s Supper	v92	active
+tw	names/lot	Lot	v92	active
+tw	other/lots	lots	v92	active
+tw	kt/love	love	v92	active
+tw	other/lover	lover	v92	active
+tw	other/lowly	lowly	v92	active
+tw	names/luke	Luke	v92	active
+tw	other/lust	lust	v92	active
+tw	other/lute	lute	v92	active
+tw	names/lystra	Lystra	v92	active
+tw	names/maacah	Maacah	v92	active
+tw	names/macedonia	Macedonia	v92	active
+tw	other/magic	magic	v92	active
+tw	other/magistrate	magistrate	v92	active
+tw	kt/majesty	majesty	v92	active
+tw	names/maker	Maker	v92	active
+tw	names/malachi	Malachi	v92	active
+tw	names/manofgod	man of God	v92	active
+tw	other/manager	manager	v92	active
+tw	names/manasseh	Manasseh	v92	active
+tw	kt/manna	manna	v92	active
+tw	other/marriage	marriage	v92	active
+tw	names/martha	Martha	v92	active
+tw	names/marysisterofmartha	Mary (sister of Martha)	v92	active
+tw	names/mary	Mary (the mother of Jesus)	v92	active
+tw	names/marymagdalene	Mary Magdalene	v92	active
+tw	names/matthew	Matthew	v92	active
+tw	other/mealoffering	meal offering	v92	active
+tw	names/mede	Mede	v92	active
+tw	other/mediator	mediator	v92	active
+tw	other/meditate	meditate	v92	active
+tw	other/meek	meek	v92	active
+tw	names/melchizedek	Melchizedek	v92	active
+tw	other/member	member	v92	active
+tw	other/memorialoffering	memorial offering	v92	active
+tw	names/memphis	Memphis	v92	active
+tw	kt/mercy	mercy	v92	active
+tw	names/meshech	Meshech	v92	active
+tw	names/mesopotamia	Mesopotamia	v92	active
+tw	other/messenger	messenger	v92	active
+tw	names/micah	Micah	v92	active
+tw	names/michael	Michael	v92	active
+tw	names/midian	Midian	v92	active
+tw	other/mighty	mighty	v92	active
+tw	other/mind	mind	v92	active
+tw	kt/miracle	miracle	v92	active
+tw	names/miriam	Miriam	v92	active
+tw	names/mishael	Mishael	v92	active
+tw	names/mizpah	Mizpah	v92	active
+tw	names/moab	Moab	v92	active
+tw	other/mock	mock	v92	active
+tw	other/mold	mold	v92	active
+tw	names/molech	Molech	v92	active
+tw	other/biblicaltimemonth	month	v92	active
+tw	names/mordecai	Mordecai	v92	active
+tw	names/moses	Moses	v92	active
+tw	kt/mosthigh	Most High	v92	active
+tw	names/mounthermon	Mount Hermon	v92	active
+tw	names/mountofolives	Mount of Olives	v92	active
+tw	other/mourn	mourn	v92	active
+tw	other/multiply	multiply	v92	active
+tw	kt/myrrh	myrrh	v92	active
+tw	other/mystery	mystery	v92	active
+tw	names/naaman	Naaman	v92	active
+tw	names/nahor	Nahor	v92	active
+tw	names/nahum	Nahum	v92	active
+tw	names/naphtali	Naphtali	v92	active
+tw	names/nathan	Nathan	v92	active
+tw	other/nation	nation	v92	active
+tw	names/nazareth	Nazareth	v92	active
+tw	kt/nazirite	Nazirite	v92	active
+tw	names/nebuchadnezzar	Nebuchadnezzar	v92	active
+tw	names/negev	Negev	v92	active
+tw	names/nehemiah	Nehemiah	v92	active
+tw	other/neighbor	neighbor	v92	active
+tw	names/nephils	Nephils	v92	active
+tw	other/newmoon	new moon	v92	active
+tw	names/nileriver	Nile River	v92	active
+tw	names/nineveh	Nineveh	v92	active
+tw	names/noah	Noah	v92	active
+tw	other/noble	noble	v92	active
+tw	other/oak	oak	v92	active
+tw	other/oath	oath	v92	active
+tw	names/obadiah	Obadiah	v92	active
+tw	names/og	Og	v92	active
+tw	other/oil	oil	v92	active
+tw	other/olive	olive	v92	active
+tw	names/omri	Omri	v92	active
+tw	other/ordain	ordain	v92	active
+tw	other/ordinance	ordinance	v92	active
+tw	other/overseer	overseer	v92	active
+tw	other/overtake	overtake	v92	active
+tw	names/paddanaram	Paddan Aram	v92	active
+tw	other/pagan	pagan	v92	active
+tw	other/palace	palace	v92	active
+tw	other/palm	palm	v92	active
+tw	kt/parable	parable	v92	active
+tw	names/paran	Paran	v92	active
+tw	other/partial	partial	v92	active
+tw	kt/passover	Passover	v92	active
+tw	other/patient	patient	v92	active
+tw	other/patriarchs	patriarch	v92	active
+tw	names/paul	Paul	v92	active
+tw	other/peace	peace	v92	active
+tw	other/peaceoffering	peace offering	v92	active
+tw	kt/pentecost	Pentecost	v92	active
+tw	kt/peopleofgod	people of God	v92	active
+tw	names/peor	Peor	v92	active
+tw	other/perfect	perfect	v92	active
+tw	kt/perish	perish	v92	active
+tw	names/perizzite	Perizzite	v92	active
+tw	other/persecute	persecute	v92	active
+tw	other/perseverance	perseverance	v92	active
+tw	names/persia	Persia	v92	active
+tw	other/perverse	perverse	v92	active
+tw	names/peter	Peter	v92	active
+tw	names/pharaoh	Pharaoh	v92	active
+tw	kt/pharisee	Pharisee	v92	active
+tw	names/philiptheapostle	Philip (the apostle)	v92	active
+tw	names/philip	Philip (the evangelist)	v92	active
+tw	names/philippi	Philippi	v92	active
+tw	names/philistia	Philistia	v92	active
+tw	names/philistines	Philistines	v92	active
+tw	names/phinehas	Phinehas	v92	active
+tw	names/phonecia	Phoenicia	v92	active
+tw	other/pig	pig	v92	active
+tw	names/pilate	Pilate	v92	active
+tw	other/pillar	pillar	v92	active
+tw	other/pit	pit	v92	active
+tw	other/plague	plague	v92	active
+tw	other/plead	plead	v92	active
+tw	other/pledge	pledge	v92	active
+tw	other/plow	plow	v92	active
+tw	other/plunder	plunder	v92	active
+tw	other/pomegranate	pomegranate	v92	active
+tw	names/pontus	Pontus	v92	active
+tw	other/possess	possess	v92	active
+tw	names/potiphar	Potiphar	v92	active
+tw	other/praise	praise	v92	active
+tw	kt/pray	pray	v92	active
+tw	other/preach	preach	v92	active
+tw	kt/predestine	predestine	v92	active
+tw	other/prey	prey	v92	active
+tw	other/proud-positivesense	pride	v92	active
+tw	kt/priest	priest	v92	active
+tw	other/prince	prince	v92	active
+tw	names/priscilla	Priscilla	v92	active
+tw	other/profane	profane	v92	active
+tw	other/profit	profit (material)	v92	active
+tw	other/profit-spiritual	profit (spiritual)	v92	active
+tw	kt/promise	promise	v92	active
+tw	kt/promisedland	Promised Land	v92	active
+tw	kt/prophet	prophet	v92	active
+tw	kt/propitiation	propitiation	v92	active
+tw	other/prosper	prosper	v92	active
+tw	other/prostitute	prostitute	v92	active
+tw	other/prostrate	prostrate	v92	active
+tw	other/proud	proud	v92	active
+tw	other/proverb	proverb	v92	active
+tw	other/province	province	v92	active
+tw	other/provoke	provoke	v92	active
+tw	other/prudent	prudent	v92	active
+tw	kt/psalm	psalm	v92	active
+tw	other/punish	punish	v92	active
+tw	kt/purify	purify	v92	active
+tw	other/purple	purple	v92	active
+tw	other/qualify	qualify	v92	active
+tw	other/queen	queen	v92	active
+tw	other/quench	quench	v92	active
+tw	names/rabbah	Rabbah	v92	active
+tw	kt/rabbi	Rabbi	v92	active
+tw	names/rachel	Rachel	v92	active
+tw	other/rage	rage	v92	active
+tw	names/rahab	Rahab	v92	active
+tw	names/ramah	Ramah	v92	active
+tw	names/ramoth	Ramoth	v92	active
+tw	kt/ransom	ransom	v92	active
+tw	names/rapha	Rapha	v92	active
+tw	names/rebekah	Rebekah	v92	active
+tw	other/rebel	rebel	v92	active
+tw	other/rebuke	rebuke	v92	active
+tw	other/receive	receive	v92	active
+tw	kt/reconcile	reconcile	v92	active
+tw	names/redsea	Red Sea	v92	active
+tw	kt/redeem	redeem	v92	active
+tw	other/reed	reed	v92	active
+tw	other/refuge	refuge	v92	active
+tw	names/rehoboam	Rehoboam	v92	active
+tw	other/reign	reign	v92	active
+tw	other/reject	reject	v92	active
+tw	kt/remnant	remnant	v92	active
+tw	other/renown	renown	v92	active
+tw	kt/repent	repent	v92	active
+tw	other/report	report	v92	active
+tw	kt/restore	restore	v92	active
+tw	kt/resurrection	resurrection	v92	active
+tw	names/reuben	Reuben	v92	active
+tw	other/reverence	reverence	v92	active
+tw	other/reward	reward	v92	active
+tw	kt/righteous	righteous	v92	active
+tw	names/rimmon	Rimmon	v92	active
+tw	other/robe	robe	v92	active
+tw	other/rod	rod	v92	active
+tw	names/rome	Rome	v92	active
+tw	other/royal	royal	v92	active
+tw	other/ruin	ruin	v92	active
+tw	other/ruler	ruler	v92	active
+tw	names/ruth	Ruth	v92	active
+tw	kt/sabbath	Sabbath	v92	active
+tw	other/sackcloth	sackcloth	v92	active
+tw	other/sacrifice	sacrifice	v92	active
+tw	kt/sadducee	Sadducee	v92	active
+tw	kt/saint	saint	v92	active
+tw	names/saltsea	Salt Sea	v92	active
+tw	names/samaria	Samaria	v92	active
+tw	names/samson	Samson	v92	active
+tw	names/samuel	Samuel	v92	active
+tw	kt/sanctify	sanctify	v92	active
+tw	kt/sanctuary	sanctuary	v92	active
+tw	other/sandal	sandal	v92	active
+tw	names/sarah	Sarah	v92	active
+tw	kt/satan	Satan	v92	active
+tw	names/saul	Saul (OT)	v92	active
+tw	kt/save	save	v92	active
+tw	kt/savior	Savior	v92	active
+tw	other/scepter	scepter	v92	active
+tw	kt/scribe	scribe	v92	active
+tw	other/scroll	scroll	v92	active
+tw	names/seaofgalilee	Sea of Galilee	v92	active
+tw	other/seal	seal	v92	active
+tw	other/seed	seed	v92	active
+tw	other/seek	seek	v92	active
+tw	names/seir	Seir	v92	active
+tw	other/seize	seize	v92	active
+tw	other/selah	selah	v92	active
+tw	other/selfcontrol	self-control	v92	active
+tw	names/sennacherib	Sennacherib	v92	active
+tw	other/seraphim	seraphim	v92	active
+tw	other/serpent	serpent	v92	active
+tw	other/servant	servant	v92	active
+tw	names/seth	Seth	v92	active
+tw	kt/shaddai	Shaddai	v92	active
+tw	other/shame	shame	v92	active
+tw	names/sharon	Sharon	v92	active
+tw	names/sheba	Sheba	v92	active
+tw	names/shechem	Shechem	v92	active
+tw	other/sheep	sheep	v92	active
+tw	names/shem	Shem	v92	active
+tw	other/shepherd	shepherd	v92	active
+tw	other/shield	shield	v92	active
+tw	names/shiloh	Shiloh	v92	active
+tw	names/shimei	Shimei	v92	active
+tw	names/shinar	Shinar	v92	active
+tw	other/shrewd	shrewd	v92	active
+tw	names/sidon	Sidon	v92	active
+tw	other/siege	siege	v92	active
+tw	kt/sign	sign	v92	active
+tw	names/sihon	Sihon	v92	active
+tw	names/silas	Silas	v92	active
+tw	other/silver	silver	v92	active
+tw	names/simeon	Simeon	v92	active
+tw	names/simonthezealot	Simon the Zealot	v92	active
+tw	kt/sin	sin	v92	active
+tw	other/sinoffering	sin offering	v92	active
+tw	names/sinai	Sinai	v92	active
+tw	other/slain	slain	v92	active
+tw	other/slander	slander	v92	active
+tw	other/slaughter	slaughter	v92	active
+tw	other/snare	snare	v92	active
+tw	other/snow	snow	v92	active
+tw	names/sodom	Sodom	v92	active
+tw	names/solomon	Solomon	v92	active
+tw	kt/sonofgod	Son of God	v92	active
+tw	kt/sonofman	Son of Man	v92	active
+tw	kt/sonsofgod	sons of God	v92	active
+tw	other/sorcery	sorcery	v92	active
+tw	kt/soul	soul	v92	active
+tw	other/sow	sow	v92	active
+tw	other/spear	spear	v92	active
+tw	kt/spirit	spirit	v92	active
+tw	other/splendor	splendor	v92	active
+tw	other/staff	staff	v92	active
+tw	other/statute	statute	v92	active
+tw	names/stephen	Stephen	v92	active
+tw	kt/stone	stone	v92	active
+tw	other/storehouse	storehouse	v92	active
+tw	other/strife	strife	v92	active
+tw	other/strongdrink	strong drink	v92	active
+tw	other/stronghold	stronghold	v92	active
+tw	other/stumble	stumble	v92	active
+tw	other/subject	subject (ruled by)	v92	active
+tw	other/subject-topic	subject (topic)	v92	active
+tw	other/submit	submit	v92	active
+tw	names/succoth	Succoth	v92	active
+tw	other/suffer	suffer	v92	active
+tw	other/sulfur	sulfur	v92	active
+tw	other/sweep	sweep	v92	active
+tw	other/sword	sword	v92	active
+tw	kt/synagogue	synagogue	v92	active
+tw	names/syria	Syria	v92	active
+tw	kt/tabernacle	tabernacle	v92	active
+tw	names/tamar	Tamar	v92	active
+tw	names/tarshish	Tarshish	v92	active
+tw	names/tarsus	Tarsus	v92	active
+tw	other/tax	tax	v92	active
+tw	other/teacher	teacher	v92	active
+tw	kt/temple	temple	v92	active
+tw	kt/tempt	tempt	v92	active
+tw	other/tencommandments	Ten Commandments	v92	active
+tw	other/tent	tent	v92	active
+tw	other/tentofmeeting	tent of meeting	v92	active
+tw	other/tenth	tenth	v92	active
+tw	names/terah	Terah	v92	active
+tw	other/terror	terror	v92	active
+tw	kt/test	test	v92	active
+tw	kt/testimony	testimony	v92	active
+tw	kt/tetrarch	tetrarch	v92	active
+tw	names/thegreatsea	the Great Sea	v92	active
+tw	kt/thetwelve	the twelve	v92	active
+tw	names/thessalonica	Thessalonica	v92	active
+tw	other/thief	thief	v92	active
+tw	names/thomas	Thomas	v92	active
+tw	other/thorn	thorn	v92	active
+tw	other/thresh	thresh	v92	active
+tw	other/threshold	threshold	v92	active
+tw	other/throne	throne	v92	active
+tw	names/timothy	Timothy	v92	active
+tw	names/tirzah	Tirzah	v92	active
+tw	names/titus	Titus	v92	active
+tw	kt/minister	to minister	v92	active
+tw	other/tomb	tomb	v92	active
+tw	other/tongue	tongue	v92	active
+tw	other/torment	torment	v92	active
+tw	other/tradition	tradition	v92	active
+tw	other/trample	trample	v92	active
+tw	kt/transgression	transgression	v92	active
+tw	other/tremble	tremble	v92	active
+tw	kt/trespass	trespass	v92	active
+tw	other/trial	trial	v92	active
+tw	other/tribe	tribe	v92	active
+tw	other/tribulation	tribulation	v92	active
+tw	other/tribute	tribute	v92	active
+tw	names/troas	Troas	v92	active
+tw	other/trouble	trouble	v92	active
+tw	other/trumpet	trumpet	v92	active
+tw	kt/trust	trust	v92	active
+tw	names/tubal	Tubal	v92	active
+tw	other/tunic	tunic	v92	active
+tw	other/12tribesofisrael	twelve tribes of Israel	v92	active
+tw	names/tychicus	Tychicus	v92	active
+tw	names/tyre	Tyre	v92	active
+tw	other/understand	understand	v92	active
+tw	kt/unleavenedbread	unleavened bread	v92	active
+tw	names/ur	Ur	v92	active
+tw	names/uriah	Uriah	v92	active
+tw	names/uzziah	Uzziah	v92	active
+tw	other/vain	vain	v92	active
+tw	names/vashti	Vashti	v92	active
+tw	other/veil	veil	v92	active
+tw	other/vine	vine	v92	active
+tw	other/vineyard	vineyard	v92	active
+tw	other/virgin	virgin	v92	active
+tw	other/vision	vision	v92	active
+tw	other/wadi	wadi	v92	active
+tw	other/warrior	warrior	v92	active
+tw	other/waste	waste	v92	active
+tw	other/watch	watch	v92	active
+tw	other/biblicaltimewatch	watch (biblical time)	v92	active
+tw	other/watchtower	watchtower	v92	active
+tw	other/biblicaltimeweek	week	v92	active
+tw	other/well	well	v92	active
+tw	other/wheat	wheat	v92	active
+tw	kt/willofgod	will of God	v92	active
+tw	other/wine	wine	v92	active
+tw	other/winepress	winepress	v92	active
+tw	other/winnow	winnow	v92	active
+tw	kt/wise	wise	v92	active
+tw	other/wisemen	wise men	v92	active
+tw	kt/woe	woe	v92	active
+tw	other/wolf	wolf	v92	active
+tw	other/womb	womb	v92	active
+tw	kt/wordofgod	word of God	v92	active
+tw	kt/world	world	v92	active
+tw	kt/worship	worship	v92	active
+tw	kt/wrath	wrath	v92	active
+tw	other/wrong	wrong	v92	active
+tw	kt/yahweh	Yahweh	v92	active
+tw	kt/yahwehofhosts	Yahweh of hosts	v92	active
+tw	other/biblicaltimeyear	year	v92	active
+tw	other/yeast	yeast	v92	active
+tw	other/yoke	yoke	v92	active
+tw	names/zacchaeus	Zacchaeus	v92	active
+tw	names/zadok	Zadok	v92	active
+tw	kt/zealous	zealous	v92	active
+tw	names/zebedee	Zebedee	v92	active
+tw	names/zebulun	Zebulun	v92	active
+tw	names/zechariahnt	Zechariah (NT)	v92	active
+tw	names/zechariahot	Zechariah (OT)	v92	active
+tw	names/zedekiah	Zedekiah	v92	active
+tw	names/zephaniah	Zephaniah	v92	active
+tw	names/zerubbabel	Zerubbabel	v92	active
+tw	names/zilpah	Zilpah	v92	active
+tw	kt/zion	Zion	v92	active
+tw	names/zoar	Zoar	v92	active

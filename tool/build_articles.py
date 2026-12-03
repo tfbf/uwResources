@@ -48,19 +48,9 @@ def tw_tocs(cfg, tw_arts):
             tocs[book].append((2, a.title, a.key))
     return tocs
 
-def main(argv):
-    if not argv or argv[0] not in ('ta', 'tw'):
-        print(__doc__); return 2
-    coll = argv[0]
-    cfg = tomllib.load(open(os.path.join(ROOT, 'config', 'en.toml'), 'rb'))
-    ctx = Context(cfg, ROOT)
-    ccfg = cfg[coll]
-    tag = ctx.lock[coll]['tag']
-    out_dir = os.path.join(ROOT, 'build', 'en', ccfg['project'])
-    if argv[1:2] == ['install']:
-        state = json.load(open(os.path.join(out_dir, 'build_state.json'), encoding='utf-8'))
-        return 0 if install_files(ROOT, ccfg['paratext'], out_dir, state) else 1
-
+def load_articles(ctx):
+    """tA and tW articles with the documented upstream corrections applied (also used by build_dicts.py).
+    Returns (upstream rules, ta_arts, tw_arts, ta_problems, tw_problems, fix_failures)."""
     with open(os.path.join(ROOT, 'rules', 'ta_upstream.toml'), 'rb') as f: upstream = tomllib.load(f)
     ta_alias = {k.split(':', 1)[1]: v.split(':', 1)[1] for k, v in upstream.get('aliases', {}).items() if k.startswith('ta:')}
     ta_arts, ta_probs = articles.load_ta(ctx.S('ta'), ta_alias)
@@ -74,6 +64,22 @@ def main(argv):
             fix_fail.append(f'UPSTREAM-FIX {fx["key"]}: text to correct not found (stale rule?)'); continue
         a.body = a.body.replace(fx['old'], fx['new'])
         (ta_probs if a.coll == 'ta' else tw_probs).append(f'UPSTREAM {fx["key"]}: text corrected ({fx["reason"]})')
+    return upstream, ta_arts, tw_arts, ta_probs, tw_probs, fix_fail
+
+def main(argv):
+    if not argv or argv[0] not in ('ta', 'tw'):
+        print(__doc__); return 2
+    coll = argv[0]
+    cfg = tomllib.load(open(os.path.join(ROOT, 'config', 'en.toml'), 'rb'))
+    ctx = Context(cfg, ROOT)
+    ccfg = cfg[coll]
+    tag = ctx.lock[coll]['tag']
+    out_dir = os.path.join(ROOT, 'build', 'en', ccfg['project'])
+    if argv[1:2] == ['install']:
+        state = json.load(open(os.path.join(out_dir, 'build_state.json'), encoding='utf-8'))
+        return 0 if install_files(ROOT, ccfg['paratext'], out_dir, state) else 1
+
+    upstream, ta_arts, tw_arts, ta_probs, tw_probs, fix_fail = load_articles(ctx)
     reg_path = os.path.join(ROOT, 'rules', 'article_chapters.tsv')
     registry = articles.load_registry(reg_path)
     new_ta, ret_ta, p1 = articles.assign_chapters(ta_arts, cfg['ta']['books'], registry, 'ta', ctx.lock['ta']['tag'])

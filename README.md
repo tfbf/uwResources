@@ -42,6 +42,26 @@ python -I -X utf8 tool/build_fos.py        # Major/All Figures of Speech term li
 - **Checks:** QA1 (every article exactly once), QA2 (every link lands on an existing chapter), QA3 (wording unchanged), plus the en_utn line checks.
 - **Literal backslashes** in tA text (USFM samples such as `\c 1`) are shown as `＼`, so Paratext never reads them as markers.
 
+**tA and tW as XML dictionaries (`en_uta_d`, `en_utw_d`).** Build with `python -I -X utf8 tool/build_dicts.py`, then `tool/build_dicts.py install` (Paratext closed).
+- These are Paratext dictionary projects (type XmlDictionary, like KTOTxml): one entry per article, an alphabetical index, and Paratext's search. They are for browsing and searching. en_utn's links still go to en_uta and en_utw, because a USFM project can't link to a dictionary entry (tested in Paratext 9.5).
+- Links inside the dictionaries:
+  - articles: `prj:en_utw_d,faith`
+  - Bible verses: `GEN.1.1`, which scrolls the windows in your scroll group
+  - citations labelled UST: `prj:en_ust,GEN.1.1`
+  - Open Bible Stories, the five unreleased books and other versions (ESV/ASV) stay plain text.
+- **Entry keys:**
+  - tA: the title. tW: the title term that matches the file name, otherwise the first term ("worship", "Abraham").
+  - Clashes and titles with commas get a qualifier in `rules/dict_key_overrides.toml`.
+  - `rules/dict_keys.tsv` fixes every key permanently, like the chapter registry.
+- **Checks:**
+  - QD1: every article is one entry, and the index matches
+  - QD2: every link lands on an existing key or verse
+  - QD3: the wording is unchanged (XML text vs Markdown text)
+  - QD4: well-formed XML, NFC, no leftovers
+  - QD5: keys contain no comma and are unique
+- The installer writes Settings.xml only when the project is new, so registering the dictionary in Paratext later is never undone.
+- The Markdown conversion and upstream fixes are the same as for en_uta and en_utw: `articles.Converter`, `build_articles.load_articles`.
+
 **tQ in Paratext (`en_utq`, auxiliary of en_utn).** Build it with `python -I -X utf8 tool/build_tq.py`, then `tool/build_tq.py install` (Paratext closed).
 - Every verse of eng.vrs is present, so en_utq scrolls with the Bible. Each question is `\zq …\zq*` (with its `\zid`), and its response is a `\pi1` paragraph.
 - A question on several verses sits at the first one, with its Reference shown as `\zrg 1:1-3\zrg*`.
